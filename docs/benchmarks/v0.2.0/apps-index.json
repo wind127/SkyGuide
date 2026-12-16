@@ -1,0 +1,394 @@
+[
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找加粗图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      101,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找斜体图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      129,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找下划线图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      157,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找中划线图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      185,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找引用图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      228,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找编号列表图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      271,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找无序列表图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      299,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找减少缩进图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      327,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找增加缩进图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      355,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找插入链接图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      398,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找插入图片图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      426,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "quill",
+    "img_filename": "quill.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找插入视频图标",
+    "sha256": "a3f877aa82864ae69350ffe55ce41ad5d12326819c18cf00f9a3ff47c585bec3",
+    "bbox": [
+      454,
+      57,
+      28,
+      24
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找标题样式图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      123,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找加粗图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      165,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找斜体图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      207,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找中划线图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      249,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找引用图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      358,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找无序列表图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      425,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找有序列表图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      467,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找任务列表图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      509,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找插入表格图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      660,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找插入图片图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      702,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找插入链接图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      744,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "toast",
+    "img_filename": "toast.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找行内代码图标",
+    "sha256": "2034094bd4eba25995dfa1d8b912f5fb9f0d0127a3901bc03e5d31437fce3b06",
+    "bbox": [
+      811,
+      56,
+      32,
+      32
+    ]
+  },
+  {
+    "app": "photoswipe",
+    "img_filename": "photoswipe.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找上一张照片图标",
+    "sha256": "6c950d43df0b00c7199c90996aac9c276f71fbe094a546b5276453bfd48b1085",
+    "bbox": [
+      0,
+      310,
+      75,
+      100
+    ]
+  },
+  {
+    "app": "photoswipe",
+    "img_filename": "photoswipe.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找下一张照片图标",
+    "sha256": "6c950d43df0b00c7199c90996aac9c276f71fbe094a546b5276453bfd48b1085",
+    "bbox": [
+      1125,
+      310,
+      75,
+      100
+    ]
+  },
+  {
+    "app": "photoswipe",
+    "img_filename": "photoswipe.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找放大图标",
+    "sha256": "6c950d43df0b00c7199c90996aac9c276f71fbe094a546b5276453bfd48b1085",
+    "bbox": [
+      1094,
+      0,
+      50,
+      60
+    ]
+  },
+  {
+    "app": "photoswipe",
+    "img_filename": "photoswipe.png",
+    "data_source": "windows",
+    "data_type": "icon",
+    "instruction": "请帮我找关闭相册图标",
+    "sha256": "6c950d43df0b00c7199c90996aac9c276f71fbe094a546b5276453bfd48b1085",
+    "bbox": [
+      1144,
+      0,
+      50,
+      60
+    ]
+  }
+]

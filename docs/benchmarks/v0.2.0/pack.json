@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4"
+  },
+  "stats": [
+    {
+      "suite": "Pack lifecycle",
+      "hits": 4,
+      "total": 4,
+      "p50ms": 36.28,
+      "p95ms": 23033.35
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Pack lifecycle",
+      "name": "Private frame bypasses startup",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 23.89
+    },
+    {
+      "suite": "Pack lifecycle",
+      "name": "Cancel while opening",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 36.28
+    },
+    {
+      "suite": "Pack lifecycle",
+      "name": "Worker ready without inference",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 23033.35
+    },
+    {
+      "suite": "Pack lifecycle",
+      "name": "Exit and remove private runtime",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 541.02
+    }
+  ],
+  "notes": [
+    "Strict checks passed."
+  ],
+  "failed": false
+}

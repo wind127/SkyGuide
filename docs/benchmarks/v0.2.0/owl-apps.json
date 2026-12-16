@@ -1,0 +1,1030 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4",
+    "Verified worker startup": "18.37 s",
+    "Dataset": "Quill, TOAST UI Editor, PhotoSwipe · apps · 28 icons",
+    "Point model": "GUI-Owl-1.5-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 Vulkan · 128-384 · point-2 · loopback only",
+    "Mode": "paired"
+  },
+  "stats": [
+    {
+      "suite": "Local",
+      "hits": 5,
+      "total": 28,
+      "p50ms": 871.1,
+      "p95ms": 1766.21
+    },
+    {
+      "suite": "Hybrid",
+      "hits": 16,
+      "total": 28,
+      "p50ms": 1215.21,
+      "p95ms": 3291.26
+    },
+    {
+      "suite": "Model",
+      "hits": 15,
+      "total": 28,
+      "p50ms": 1353.13,
+      "p95ms": 5019.39
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Local",
+      "name": "app-000",
+      "expected": "center in annotated box",
+      "observed": "point (115.0, 69.0)",
+      "passed": true,
+      "latencyMs": 3288.44,
+      "detail": "shape · quill",
+      "center": {
+        "x": 115,
+        "y": 69
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-000",
+      "expected": "center in annotated box",
+      "observed": "point (115.0, 69.0)",
+      "passed": true,
+      "latencyMs": 3291.26,
+      "detail": "local · quill",
+      "center": {
+        "x": 115,
+        "y": 69
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "app-000",
+      "expected": "center in annotated box",
+      "observed": "point (122.4, 69.1)",
+      "passed": true,
+      "latencyMs": 5309.64,
+      "detail": "model · quill",
+      "center": {
+        "x": 122.39999999999999,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-001",
+      "expected": "center in annotated box",
+      "observed": "point (143.0, 69.0)",
+      "passed": true,
+      "latencyMs": 984.55,
+      "detail": "shape · quill",
+      "center": {
+        "x": 143,
+        "y": 69
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-001",
+      "expected": "center in annotated box",
+      "observed": "point (143.0, 69.0)",
+      "passed": true,
+      "latencyMs": 984.65,
+      "detail": "local · quill",
+      "center": {
+        "x": 143,
+        "y": 69
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "app-001",
+      "expected": "center in annotated box",
+      "observed": "point (126.0, 69.1)",
+      "passed": false,
+      "latencyMs": 1395.4,
+      "detail": "model · quill",
+      "center": {
+        "x": 126,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-002",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1240.07,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-002",
+      "expected": "center in annotated box",
+      "observed": "point (172.8, 69.1)",
+      "passed": true,
+      "latencyMs": 1620.51,
+      "detail": "model · quill",
+      "center": {
+        "x": 172.79999999999998,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-002",
+      "expected": "center in annotated box",
+      "observed": "point (172.8, 69.1)",
+      "passed": true,
+      "latencyMs": 1669.84,
+      "detail": "model · quill",
+      "center": {
+        "x": 172.79999999999998,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-003",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 907.77,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-003",
+      "expected": "center in annotated box",
+      "observed": "abstain (Review)",
+      "passed": false,
+      "latencyMs": 1292.13,
+      "detail": "model · quill"
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-003",
+      "expected": "center in annotated box",
+      "observed": "abstain (Review)",
+      "passed": false,
+      "latencyMs": 1317.53,
+      "detail": "model · quill"
+    },
+    {
+      "suite": "Local",
+      "name": "app-004",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 871.1,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-004",
+      "expected": "center in annotated box",
+      "observed": "point (412.8, 69.1)",
+      "passed": false,
+      "latencyMs": 5019.39,
+      "detail": "model · quill",
+      "center": {
+        "x": 412.79999999999995,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-004",
+      "expected": "center in annotated box",
+      "observed": "point (412.8, 69.1)",
+      "passed": false,
+      "latencyMs": 5043.29,
+      "detail": "model · quill",
+      "center": {
+        "x": 412.79999999999995,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-005",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 910.3,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-005",
+      "expected": "center in annotated box",
+      "observed": "point (330.0, 72.7)",
+      "passed": false,
+      "latencyMs": 1333.74,
+      "detail": "model · quill",
+      "center": {
+        "x": 330.00000000000006,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-005",
+      "expected": "center in annotated box",
+      "observed": "point (330.0, 72.7)",
+      "passed": false,
+      "latencyMs": 1358.29,
+      "detail": "model · quill",
+      "center": {
+        "x": 330.00000000000006,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-006",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1633.31,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-006",
+      "expected": "center in annotated box",
+      "observed": "point (282.0, 72.7)",
+      "passed": false,
+      "latencyMs": 2089.92,
+      "detail": "model · quill",
+      "center": {
+        "x": 282,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-006",
+      "expected": "center in annotated box",
+      "observed": "point (282.0, 72.7)",
+      "passed": false,
+      "latencyMs": 2123.75,
+      "detail": "model · quill",
+      "center": {
+        "x": 282,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-007",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 732.99,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-007",
+      "expected": "center in annotated box",
+      "observed": "point (288.0, 72.7)",
+      "passed": false,
+      "latencyMs": 1163.63,
+      "detail": "model · quill",
+      "center": {
+        "x": 288,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-007",
+      "expected": "center in annotated box",
+      "observed": "point (288.0, 72.7)",
+      "passed": false,
+      "latencyMs": 1182.25,
+      "detail": "model · quill",
+      "center": {
+        "x": 288,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-008",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1283.64,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-008",
+      "expected": "center in annotated box",
+      "observed": "point (282.0, 69.1)",
+      "passed": false,
+      "latencyMs": 1667.34,
+      "detail": "model · quill",
+      "center": {
+        "x": 282,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-008",
+      "expected": "center in annotated box",
+      "observed": "point (282.0, 69.1)",
+      "passed": false,
+      "latencyMs": 1690.27,
+      "detail": "model · quill",
+      "center": {
+        "x": 282,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-009",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 801.76,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-009",
+      "expected": "center in annotated box",
+      "observed": "point (460.8, 69.1)",
+      "passed": false,
+      "latencyMs": 1144.06,
+      "detail": "model · quill",
+      "center": {
+        "x": 460.8,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-009",
+      "expected": "center in annotated box",
+      "observed": "point (460.8, 69.1)",
+      "passed": false,
+      "latencyMs": 1169.55,
+      "detail": "model · quill",
+      "center": {
+        "x": 460.8,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-010",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 700.72,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-010",
+      "expected": "center in annotated box",
+      "observed": "point (465.6, 69.1)",
+      "passed": false,
+      "latencyMs": 983.53,
+      "detail": "model · quill",
+      "center": {
+        "x": 465.6,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-010",
+      "expected": "center in annotated box",
+      "observed": "point (465.6, 69.1)",
+      "passed": false,
+      "latencyMs": 1000.61,
+      "detail": "model · quill",
+      "center": {
+        "x": 465.6,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-011",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 776.05,
+      "detail": "reader · quill"
+    },
+    {
+      "suite": "Model",
+      "name": "app-011",
+      "expected": "center in annotated box",
+      "observed": "point (460.8, 69.1)",
+      "passed": true,
+      "latencyMs": 1079.39,
+      "detail": "model · quill",
+      "center": {
+        "x": 460.8,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-011",
+      "expected": "center in annotated box",
+      "observed": "point (460.8, 69.1)",
+      "passed": true,
+      "latencyMs": 1098.7,
+      "detail": "model · quill",
+      "center": {
+        "x": 460.8,
+        "y": 69.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-012",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 845.11,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-012",
+      "expected": "center in annotated box",
+      "observed": "point (165.6, 70.6)",
+      "passed": false,
+      "latencyMs": 2427.61,
+      "detail": "model · toast",
+      "center": {
+        "x": 165.60000000000002,
+        "y": 70.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-012",
+      "expected": "center in annotated box",
+      "observed": "point (165.6, 70.6)",
+      "passed": false,
+      "latencyMs": 2449.96,
+      "detail": "model · toast",
+      "center": {
+        "x": 165.60000000000002,
+        "y": 70.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-013",
+      "expected": "center in annotated box",
+      "observed": "point (181.0, 72.0)",
+      "passed": true,
+      "latencyMs": 973.96,
+      "detail": "shape · toast",
+      "center": {
+        "x": 181,
+        "y": 72
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-013",
+      "expected": "center in annotated box",
+      "observed": "point (181.0, 72.0)",
+      "passed": true,
+      "latencyMs": 974.01,
+      "detail": "local · toast",
+      "center": {
+        "x": 181,
+        "y": 72
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "app-013",
+      "expected": "center in annotated box",
+      "observed": "point (181.2, 72.7)",
+      "passed": true,
+      "latencyMs": 1373.49,
+      "detail": "model · toast",
+      "center": {
+        "x": 181.2,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-014",
+      "expected": "center in annotated box",
+      "observed": "point (222.5, 72.0)",
+      "passed": true,
+      "latencyMs": 949.73,
+      "detail": "shape · toast",
+      "center": {
+        "x": 222.5,
+        "y": 72
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-014",
+      "expected": "center in annotated box",
+      "observed": "point (222.5, 72.0)",
+      "passed": true,
+      "latencyMs": 949.79,
+      "detail": "local · toast",
+      "center": {
+        "x": 222.5,
+        "y": 72
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "app-014",
+      "expected": "center in annotated box",
+      "observed": "point (220.8, 72.7)",
+      "passed": true,
+      "latencyMs": 1353.13,
+      "detail": "model · toast",
+      "center": {
+        "x": 220.8,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-015",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1159.02,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-015",
+      "expected": "center in annotated box",
+      "observed": "abstain (Review)",
+      "passed": false,
+      "latencyMs": 1592.57,
+      "detail": "model · toast"
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-015",
+      "expected": "center in annotated box",
+      "observed": "abstain (Review)",
+      "passed": false,
+      "latencyMs": 1618.95,
+      "detail": "model · toast"
+    },
+    {
+      "suite": "Local",
+      "name": "app-016",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1125.71,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-016",
+      "expected": "center in annotated box",
+      "observed": "point (765.6, 70.6)",
+      "passed": false,
+      "latencyMs": 1522.29,
+      "detail": "model · toast",
+      "center": {
+        "x": 765.5999999999999,
+        "y": 70.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-016",
+      "expected": "center in annotated box",
+      "observed": "point (765.6, 70.6)",
+      "passed": false,
+      "latencyMs": 1544.92,
+      "detail": "model · toast",
+      "center": {
+        "x": 765.5999999999999,
+        "y": 70.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-017",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 670.14,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-017",
+      "expected": "center in annotated box",
+      "observed": "point (445.2, 72.7)",
+      "passed": true,
+      "latencyMs": 1048.46,
+      "detail": "model · toast",
+      "center": {
+        "x": 445.2,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-017",
+      "expected": "center in annotated box",
+      "observed": "point (445.2, 72.7)",
+      "passed": true,
+      "latencyMs": 1077.22,
+      "detail": "model · toast",
+      "center": {
+        "x": 445.2,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-018",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 715.09,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-018",
+      "expected": "center in annotated box",
+      "observed": "point (445.2, 72.7)",
+      "passed": false,
+      "latencyMs": 1083.65,
+      "detail": "model · toast",
+      "center": {
+        "x": 445.2,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-018",
+      "expected": "center in annotated box",
+      "observed": "point (445.2, 72.7)",
+      "passed": false,
+      "latencyMs": 1104.66,
+      "detail": "model · toast",
+      "center": {
+        "x": 445.2,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-019",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 853.78,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-019",
+      "expected": "center in annotated box",
+      "observed": "point (532.8, 72.7)",
+      "passed": true,
+      "latencyMs": 1233.91,
+      "detail": "model · toast",
+      "center": {
+        "x": 532.8,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-019",
+      "expected": "center in annotated box",
+      "observed": "point (532.8, 72.7)",
+      "passed": true,
+      "latencyMs": 1257.44,
+      "detail": "model · toast",
+      "center": {
+        "x": 532.8,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-020",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 808.56,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-020",
+      "expected": "center in annotated box",
+      "observed": "point (676.8, 72.7)",
+      "passed": true,
+      "latencyMs": 1198.04,
+      "detail": "model · toast",
+      "center": {
+        "x": 676.7999999999998,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-020",
+      "expected": "center in annotated box",
+      "observed": "point (676.8, 72.7)",
+      "passed": true,
+      "latencyMs": 1215.21,
+      "detail": "model · toast",
+      "center": {
+        "x": 676.7999999999998,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-021",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1766.21,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-021",
+      "expected": "center in annotated box",
+      "observed": "point (712.8, 72.7)",
+      "passed": true,
+      "latencyMs": 2280.17,
+      "detail": "model · toast",
+      "center": {
+        "x": 712.8,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-021",
+      "expected": "center in annotated box",
+      "observed": "point (712.8, 72.7)",
+      "passed": true,
+      "latencyMs": 2311.13,
+      "detail": "model · toast",
+      "center": {
+        "x": 712.8,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-022",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1209.12,
+      "detail": "reader · toast"
+    },
+    {
+      "suite": "Model",
+      "name": "app-022",
+      "expected": "center in annotated box",
+      "observed": "point (765.6, 72.7)",
+      "passed": true,
+      "latencyMs": 1613.3,
+      "detail": "model · toast",
+      "center": {
+        "x": 765.5999999999999,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-022",
+      "expected": "center in annotated box",
+      "observed": "point (765.6, 72.7)",
+      "passed": true,
+      "latencyMs": 1647.37,
+      "detail": "model · toast",
+      "center": {
+        "x": 765.5999999999999,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-023",
+      "expected": "center in annotated box",
+      "observed": "point (827.0, 72.0)",
+      "passed": true,
+      "latencyMs": 972.66,
+      "detail": "shape · toast",
+      "center": {
+        "x": 827,
+        "y": 72
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-023",
+      "expected": "center in annotated box",
+      "observed": "point (827.0, 72.0)",
+      "passed": true,
+      "latencyMs": 972.71,
+      "detail": "local · toast",
+      "center": {
+        "x": 827,
+        "y": 72
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "app-023",
+      "expected": "center in annotated box",
+      "observed": "point (829.2, 72.7)",
+      "passed": true,
+      "latencyMs": 1410.49,
+      "detail": "model · toast",
+      "center": {
+        "x": 829.1999999999999,
+        "y": 72.72000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-024",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 342.79,
+      "detail": "reader · photoswipe"
+    },
+    {
+      "suite": "Model",
+      "name": "app-024",
+      "expected": "center in annotated box",
+      "observed": "point (30.0, 364.3)",
+      "passed": true,
+      "latencyMs": 2026.95,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 30,
+        "y": 364.32
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-024",
+      "expected": "center in annotated box",
+      "observed": "point (30.0, 364.3)",
+      "passed": true,
+      "latencyMs": 2027.49,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 30,
+        "y": 364.32
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-025",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 367.05,
+      "detail": "reader · photoswipe"
+    },
+    {
+      "suite": "Model",
+      "name": "app-025",
+      "expected": "center in annotated box",
+      "observed": "point (1161.6, 364.3)",
+      "passed": true,
+      "latencyMs": 716.62,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 1161.6,
+        "y": 364.32
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-025",
+      "expected": "center in annotated box",
+      "observed": "point (1161.6, 364.3)",
+      "passed": true,
+      "latencyMs": 716.92,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 1161.6,
+        "y": 364.32
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-026",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 402.82,
+      "detail": "reader · photoswipe"
+    },
+    {
+      "suite": "Model",
+      "name": "app-026",
+      "expected": "center in annotated box",
+      "observed": "point (1112.4, 32.4)",
+      "passed": true,
+      "latencyMs": 708.28,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 1112.4,
+        "y": 32.4
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-026",
+      "expected": "center in annotated box",
+      "observed": "point (1112.4, 32.4)",
+      "passed": true,
+      "latencyMs": 735.18,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 1112.4,
+        "y": 32.4
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "app-027",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 373.18,
+      "detail": "reader · photoswipe"
+    },
+    {
+      "suite": "Model",
+      "name": "app-027",
+      "expected": "center in annotated box",
+      "observed": "point (1172.4, 34.6)",
+      "passed": true,
+      "latencyMs": 773.71,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 1172.3999999999999,
+        "y": 34.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "app-027",
+      "expected": "center in annotated box",
+      "observed": "point (1172.4, 34.6)",
+      "passed": true,
+      "latencyMs": 773.9,
+      "detail": "model · photoswipe",
+      "center": {
+        "x": 1172.3999999999999,
+        "y": 34.56
+      }
+    }
+  ],
+  "notes": [
+    "Local · 5/28 correct · 0 wrong · 23 abstain · 5 pointers",
+    "Hybrid · 16/28 correct · 10 wrong · 2 abstain · 26 pointers",
+    "Model · 15/28 correct · 11 wrong · 2 abstain · 26 pointers",
+    "Hybrid local decisions 5/28. Model requests 28 including restored records. Restored predictions 0.",
+    "Timed calls only, including JPEG. First 3233 ms, p50 419 ms, p95 3233 ms.",
+    "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+    "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+  ],
+  "failed": false
+}

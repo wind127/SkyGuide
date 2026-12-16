@@ -32,4 +32,12 @@ dotnet run --project src/SkyGuide.Desktop -c Release --no-build
 
 完整评测需要一个可以渲染普通窗口的 Windows 桌面。测试会短暂显示不抢焦点的测试窗口，只读取测试程序自己的窗口。它不会控制其他程序、录制麦克风或通过扬声器播放声音。请阅读 [评测方法](docs/EVALUATION.md) 了解可选的语音、模型和外部基准测试。
 
+改动图标定位时，请对照[图标评测协议](docs/ICON_STUDY.md)区分开发样本和报告样本。改动便携安装脚本时可以单独运行 `.\tools\Test-Install.ps1`。网页演示的 11 帧从内置练习生成。修改主页后，在安装了 Edge 和 Node.js 的 Windows 环境检查窄屏、键盘、故意选错和复制提示词。
+
+```powershell
+npm install --prefix .tools/site --ignore-scripts --no-audit --no-fund --save-exact playwright-core@1.56.1
+$env:NODE_PATH = (Resolve-Path .tools/site/node_modules).Path
+node tools/check-site.cjs artifacts/site
+```
+
 提交 PR 时简述用户可见的变化、测试环境、通过与未通过的检查。涉及 UI 时可附内置练习的截图。贡献代码采用本项目的 [MIT 许可](LICENSE)。敏感问题按 [安全说明](SECURITY.md) 报告。

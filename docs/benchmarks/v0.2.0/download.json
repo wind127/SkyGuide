@@ -1,0 +1,47 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4"
+  },
+  "stats": [
+    {
+      "suite": "Pack lifecycle",
+      "hits": 3,
+      "total": 3,
+      "p50ms": 7841.5,
+      "p95ms": 15217.88
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Pack lifecycle",
+      "name": "Resume llama-b13361-bin-win-cpu-x64.zip",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 6457.96
+    },
+    {
+      "suite": "Pack lifecycle",
+      "name": "Resume GUI-Owl-1.5-2B-Instruct.Q4_K_M.gguf",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 15217.88
+    },
+    {
+      "suite": "Pack lifecycle",
+      "name": "Resume GUI-Owl-1.5-2B-Instruct.mmproj-Q8_0.gguf",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "latencyMs": 7841.5
+    }
+  ],
+  "notes": [
+    "Explicit network probe. Resume the last two ranges from the pinned origins, verify the complete SHA-256. No prompts or screenshots.",
+    "Strict checks passed."
+  ],
+  "failed": false
+}

@@ -1,0 +1,1577 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4",
+    "Dataset": "OS-Copilot/ScreenSpot-v2 Windows · test · 90 instructions"
+  },
+  "stats": [
+    {
+      "suite": "Windows icon",
+      "hits": 6,
+      "total": 37,
+      "p50ms": 0,
+      "p95ms": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "hits": 77,
+      "total": 77,
+      "p50ms": 1564.68,
+      "p95ms": 3779.7
+    },
+    {
+      "suite": "Windows text",
+      "hits": 35,
+      "total": 53,
+      "p50ms": 0,
+      "p95ms": 0
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Windows icon",
+      "name": "pc-000",
+      "expected": "inside annotated box",
+      "observed": "point (929, 94)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 929,
+        "y": 94
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-000",
+      "expected": "readable labels",
+      "observed": "27 labels",
+      "passed": true,
+      "latencyMs": 3779.7
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-003",
+      "expected": "inside annotated box",
+      "observed": "point (228, 293)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 227.50000000000003,
+        "y": 293.3272058823529
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-003",
+      "expected": "readable labels",
+      "observed": "11 labels",
+      "passed": true,
+      "latencyMs": 1123.11
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-004",
+      "expected": "inside annotated box",
+      "observed": "point (659, 405)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 659,
+        "y": 405
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-004",
+      "expected": "readable labels",
+      "observed": "19 labels",
+      "passed": true,
+      "latencyMs": 1344.64
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-005",
+      "expected": "inside annotated box",
+      "observed": "point (583, 80)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 583,
+        "y": 79.90808823529412
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-005",
+      "expected": "readable labels",
+      "observed": "26 labels",
+      "passed": true,
+      "latencyMs": 799.47
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-007",
+      "expected": "inside annotated box",
+      "observed": "point (36, 480)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 35.5,
+        "y": 480.4411764705883
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-007",
+      "expected": "readable labels",
+      "observed": "22 labels",
+      "passed": true,
+      "latencyMs": 1325.67
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-008",
+      "expected": "inside annotated box",
+      "observed": "point (29, 50)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 29,
+        "y": 49.63235294117647
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-008",
+      "expected": "readable labels",
+      "observed": "36 labels",
+      "passed": true,
+      "latencyMs": 2351.16
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-009",
+      "expected": "inside annotated box",
+      "observed": "point (449, 22)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 449,
+        "y": 21.838235294117645
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-009",
+      "expected": "readable labels",
+      "observed": "6 labels",
+      "passed": true,
+      "latencyMs": 904.85
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-010",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-010",
+      "expected": "readable labels",
+      "observed": "7 labels",
+      "passed": true,
+      "latencyMs": 1154.57
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-012",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-012",
+      "expected": "readable labels",
+      "observed": "4 labels",
+      "passed": true,
+      "latencyMs": 566.74
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-014",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-014",
+      "expected": "readable labels",
+      "observed": "1 labels",
+      "passed": true,
+      "latencyMs": 514.16
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-017",
+      "expected": "inside annotated box",
+      "observed": "point (23, 50)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 23,
+        "y": 50
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-017",
+      "expected": "readable labels",
+      "observed": "6 labels",
+      "passed": true,
+      "latencyMs": 1002.81
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-018",
+      "expected": "inside annotated box",
+      "observed": "point (88, 72)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 87.5,
+        "y": 72.46323529411765
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-018",
+      "expected": "readable labels",
+      "observed": "8 labels",
+      "passed": true,
+      "latencyMs": 916.52
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-019",
+      "expected": "inside annotated box",
+      "observed": "point (228, 85)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 228.5,
+        "y": 84.87132352941177
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-019",
+      "expected": "readable labels",
+      "observed": "8 labels",
+      "passed": true,
+      "latencyMs": 819.6
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-020",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-020",
+      "expected": "readable labels",
+      "observed": "4 labels",
+      "passed": true,
+      "latencyMs": 782.76
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-023",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-023",
+      "expected": "readable labels",
+      "observed": "34 labels",
+      "passed": true,
+      "latencyMs": 3661.19
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-024",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-024",
+      "expected": "readable labels",
+      "observed": "19 labels",
+      "passed": true,
+      "latencyMs": 1852
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-028",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-028",
+      "expected": "readable labels",
+      "observed": "31 labels",
+      "passed": true,
+      "latencyMs": 1967.74
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-029",
+      "expected": "inside annotated box",
+      "observed": "point (587, 139)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 587,
+        "y": 139.46691176470586
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-029",
+      "expected": "readable labels",
+      "observed": "48 labels",
+      "passed": true,
+      "latencyMs": 2874.21
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-030",
+      "expected": "inside annotated box",
+      "observed": "point (58, 492)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 57.50000000000001,
+        "y": 492.3529411764706
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-030",
+      "expected": "readable labels",
+      "observed": "2 labels",
+      "passed": true,
+      "latencyMs": 546.28
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-031",
+      "expected": "inside annotated box",
+      "observed": "point (358, 177)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 358.5,
+        "y": 176.69117647058826
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-031",
+      "expected": "readable labels",
+      "observed": "23 labels",
+      "passed": true,
+      "latencyMs": 3239.04
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-032",
+      "expected": "inside annotated box",
+      "observed": "point (607, 111)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 607,
+        "y": 110.68014705882354
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-032",
+      "expected": "readable labels",
+      "observed": "13 labels",
+      "passed": true,
+      "latencyMs": 1466.74
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-033",
+      "expected": "inside annotated box",
+      "observed": "point (675, 373)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 675,
+        "y": 373.2352941176471
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-033",
+      "expected": "readable labels",
+      "observed": "49 labels",
+      "passed": true,
+      "latencyMs": 3358.17
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-035",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-035",
+      "expected": "readable labels",
+      "observed": "29 labels",
+      "passed": true,
+      "latencyMs": 4821.19
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-036",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-036",
+      "expected": "readable labels",
+      "observed": "30 labels",
+      "passed": true,
+      "latencyMs": 3435.46
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-038",
+      "expected": "inside annotated box",
+      "observed": "point (310, 93)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 310.5,
+        "y": 93.30882352941177
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-038",
+      "expected": "readable labels",
+      "observed": "33 labels",
+      "passed": true,
+      "latencyMs": 2460.6
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-039",
+      "expected": "inside annotated box",
+      "observed": "point (328, 118)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 328.5,
+        "y": 117.62867647058823
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-039",
+      "expected": "readable labels",
+      "observed": "27 labels",
+      "passed": true,
+      "latencyMs": 1940.15
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-041",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-041",
+      "expected": "readable labels",
+      "observed": "39 labels",
+      "passed": true,
+      "latencyMs": 3024.55
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-044",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-044",
+      "expected": "readable labels",
+      "observed": "13 labels",
+      "passed": true,
+      "latencyMs": 876.93
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-045",
+      "expected": "inside annotated box",
+      "observed": "point (1114, 540)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 1114,
+        "y": 540
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-045",
+      "expected": "readable labels",
+      "observed": "48 labels",
+      "passed": true,
+      "latencyMs": 2696.53
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-046",
+      "expected": "inside annotated box",
+      "observed": "point (39, 35)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 39,
+        "y": 35
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-046",
+      "expected": "readable labels",
+      "observed": "33 labels",
+      "passed": true,
+      "latencyMs": 2249.98
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-048",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-048",
+      "expected": "readable labels",
+      "observed": "31 labels",
+      "passed": true,
+      "latencyMs": 1671.88
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-052",
+      "expected": "inside annotated box",
+      "observed": "point (38, 67)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 38,
+        "y": 67.00367647058823
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-052",
+      "expected": "readable labels",
+      "observed": "7 labels",
+      "passed": true,
+      "latencyMs": 752.26
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-054",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-054",
+      "expected": "readable labels",
+      "observed": "57 labels",
+      "passed": true,
+      "latencyMs": 2519.79
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-055",
+      "expected": "inside annotated box",
+      "observed": "point (70, 273)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 70.5,
+        "y": 273.4742647058824
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-055",
+      "expected": "readable labels",
+      "observed": "12 labels",
+      "passed": true,
+      "latencyMs": 930.6
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-056",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-056",
+      "expected": "readable labels",
+      "observed": "4 labels",
+      "passed": true,
+      "latencyMs": 730.22
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-057",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-057",
+      "expected": "readable labels",
+      "observed": "38 labels",
+      "passed": true,
+      "latencyMs": 2038.57
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-059",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-059",
+      "expected": "readable labels",
+      "observed": "7 labels",
+      "passed": true,
+      "latencyMs": 1418.36
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-062",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-062",
+      "expected": "readable labels",
+      "observed": "6 labels",
+      "passed": true,
+      "latencyMs": 1564.68
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-064",
+      "expected": "inside annotated box",
+      "observed": "point (660, 371)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 659.5,
+        "y": 371.25
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-064",
+      "expected": "readable labels",
+      "observed": "35 labels",
+      "passed": true,
+      "latencyMs": 6062.65
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-066",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-066",
+      "expected": "readable labels",
+      "observed": "12 labels",
+      "passed": true,
+      "latencyMs": 2134.23
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-071",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-071",
+      "expected": "readable labels",
+      "observed": "23 labels",
+      "passed": true,
+      "latencyMs": 2231.77
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-072",
+      "expected": "inside annotated box",
+      "observed": "point (242, 46)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 242.5,
+        "y": 45.66176470588235
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-072",
+      "expected": "readable labels",
+      "observed": "19 labels",
+      "passed": true,
+      "latencyMs": 3558.48
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-073",
+      "expected": "inside annotated box",
+      "observed": "point (569, 171)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 569,
+        "y": 171.23161764705878
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-073",
+      "expected": "readable labels",
+      "observed": "22 labels",
+      "passed": true,
+      "latencyMs": 2608.65
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-075",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-075",
+      "expected": "readable labels",
+      "observed": "47 labels",
+      "passed": true,
+      "latencyMs": 4535.08
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-076",
+      "expected": "inside annotated box",
+      "observed": "point (127, 64)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 127,
+        "y": 63.5
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-076",
+      "expected": "readable labels",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 2965.86
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-078",
+      "expected": "inside annotated box",
+      "observed": "point (650, 107)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 649.5,
+        "y": 106.70955882352942
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-078",
+      "expected": "readable labels",
+      "observed": "13 labels",
+      "passed": true,
+      "latencyMs": 1922.09
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-079",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-079",
+      "expected": "readable labels",
+      "observed": "13 labels",
+      "passed": true,
+      "latencyMs": 1491.48
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-080",
+      "expected": "inside annotated box",
+      "observed": "point (87, 420)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 87,
+        "y": 420.3860294117647
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-080",
+      "expected": "readable labels",
+      "observed": "9 labels",
+      "passed": true,
+      "latencyMs": 1948.69
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-083",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-083",
+      "expected": "readable labels",
+      "observed": "8 labels",
+      "passed": true,
+      "latencyMs": 463.46
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-084",
+      "expected": "inside annotated box",
+      "observed": "point (574, 264)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 573.5,
+        "y": 264.04411764705884
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-084",
+      "expected": "readable labels",
+      "observed": "20 labels",
+      "passed": true,
+      "latencyMs": 1916.36
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-085",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-085",
+      "expected": "readable labels",
+      "observed": "7 labels",
+      "passed": true,
+      "latencyMs": 550.95
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-086",
+      "expected": "inside annotated box",
+      "observed": "point (62, 477)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 62.5,
+        "y": 477.4632352941177
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-086",
+      "expected": "readable labels",
+      "observed": "22 labels",
+      "passed": true,
+      "latencyMs": 1623.49
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-087",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-087",
+      "expected": "readable labels",
+      "observed": "3 labels",
+      "passed": true,
+      "latencyMs": 461.1
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-088",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-088",
+      "expected": "readable labels",
+      "observed": "50 labels",
+      "passed": true,
+      "latencyMs": 2360.13
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-090",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-090",
+      "expected": "readable labels",
+      "observed": "73 labels",
+      "passed": true,
+      "latencyMs": 2595.28
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-091",
+      "expected": "inside annotated box",
+      "observed": "point (126, 113)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 126.5,
+        "y": 113.16176470588235
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-091",
+      "expected": "readable labels",
+      "observed": "26 labels",
+      "passed": true,
+      "latencyMs": 1804.2
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-092",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-092",
+      "expected": "readable labels",
+      "observed": "17 labels",
+      "passed": true,
+      "latencyMs": 1645.74
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-094",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-094",
+      "expected": "readable labels",
+      "observed": "14 labels",
+      "passed": true,
+      "latencyMs": 966.98
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-095",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-095",
+      "expected": "readable labels",
+      "observed": "11 labels",
+      "passed": true,
+      "latencyMs": 566.76
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-096",
+      "expected": "inside annotated box",
+      "observed": "point (38, 165)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 38,
+        "y": 165.27573529411765
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-096",
+      "expected": "readable labels",
+      "observed": "7 labels",
+      "passed": true,
+      "latencyMs": 444.94
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-100",
+      "expected": "inside annotated box",
+      "observed": "point (660, 254)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 660,
+        "y": 253.62132352941177
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-100",
+      "expected": "readable labels",
+      "observed": "16 labels",
+      "passed": true,
+      "latencyMs": 1114.16
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-102",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-102",
+      "expected": "readable labels",
+      "observed": "13 labels",
+      "passed": true,
+      "latencyMs": 627.88
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-104",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-104",
+      "expected": "readable labels",
+      "observed": "42 labels",
+      "passed": true,
+      "latencyMs": 1962.53
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-106",
+      "expected": "inside annotated box",
+      "observed": "point (309, 41)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 309,
+        "y": 40.6985294117647
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-106",
+      "expected": "readable labels",
+      "observed": "29 labels",
+      "passed": true,
+      "latencyMs": 1105.28
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-107",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-107",
+      "expected": "readable labels",
+      "observed": "5 labels",
+      "passed": true,
+      "latencyMs": 418.5
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-109",
+      "expected": "inside annotated box",
+      "observed": "point (489, 207)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 489,
+        "y": 206.96691176470586
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-109",
+      "expected": "readable labels",
+      "observed": "29 labels",
+      "passed": true,
+      "latencyMs": 1234.94
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-110",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-110",
+      "expected": "readable labels",
+      "observed": "7 labels",
+      "passed": true,
+      "latencyMs": 418.86
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-111",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-111",
+      "expected": "readable labels",
+      "observed": "24 labels",
+      "passed": true,
+      "latencyMs": 865.9
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-113",
+      "expected": "inside annotated box",
+      "observed": "point (115, 98)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 115.39453125,
+        "y": 97.73046874999999
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-114",
+      "expected": "inside annotated box",
+      "observed": "point (369, 241)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 368.859375,
+        "y": 241.1015625
+      }
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-115",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-113",
+      "expected": "readable labels",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 825.83
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-123",
+      "expected": "inside annotated box",
+      "observed": "point (184, 139)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 184.03545673076923,
+        "y": 139.06406249999998
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-124",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-125",
+      "expected": "inside annotated box",
+      "observed": "point (389, 106)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 388.7433894230769,
+        "y": 106.16718750000001
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-126",
+      "expected": "inside annotated box",
+      "observed": "point (184, 139)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 184.03545673076923,
+        "y": 139.06406249999998
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-123",
+      "expected": "readable labels",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 752
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-131",
+      "expected": "inside annotated box",
+      "observed": "point (258, 459)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 257.9291666666666,
+        "y": 458.60733695652175
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-132",
+      "expected": "inside annotated box",
+      "observed": "point (688, 279)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 688.0197916666666,
+        "y": 278.8485054347826
+      }
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-133",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-131",
+      "expected": "readable labels",
+      "observed": "57 labels",
+      "passed": true,
+      "latencyMs": 1781.91
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-134",
+      "expected": "inside annotated box",
+      "observed": "point (123, 265)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 123.125,
+        "y": 265.2255434782609
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-135",
+      "expected": "inside annotated box",
+      "observed": "point (1023, 81)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 1023.1250000000001,
+        "y": 81.21739130434781
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-134",
+      "expected": "readable labels",
+      "observed": "50 labels",
+      "passed": true,
+      "latencyMs": 3088.43
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-136",
+      "expected": "inside annotated box",
+      "observed": "point (78, 138)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 77.5,
+        "y": 137.63051470588235
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-137",
+      "expected": "inside annotated box",
+      "observed": "point (73, 418)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 73,
+        "y": 418.26011029411757
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-136",
+      "expected": "readable labels",
+      "observed": "20 labels",
+      "passed": true,
+      "latencyMs": 1106.48
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-138",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-139",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-138",
+      "expected": "readable labels",
+      "observed": "3 labels",
+      "passed": true,
+      "latencyMs": 296.38
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-147",
+      "expected": "inside annotated box",
+      "observed": "point (98, 882)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 97.66250000000002,
+        "y": 881.970108695652
+      }
+    },
+    {
+      "suite": "Windows icon",
+      "name": "pc-148",
+      "expected": "inside annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-147",
+      "expected": "readable labels",
+      "observed": "14 labels",
+      "passed": true,
+      "latencyMs": 1571.11
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-153",
+      "expected": "inside annotated box",
+      "observed": "point (445, 413)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 445.115625,
+        "y": 412.8152173913044
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-154",
+      "expected": "inside annotated box",
+      "observed": "point (442, 614)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 441.98541666666665,
+        "y": 614.1576086956522
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-153",
+      "expected": "readable labels",
+      "observed": "39 labels",
+      "passed": true,
+      "latencyMs": 2332.22
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-157",
+      "expected": "inside annotated box",
+      "observed": "point (108, 109)",
+      "passed": true,
+      "latencyMs": 0,
+      "center": {
+        "x": 107.54296875,
+        "y": 109.44642857142857
+      }
+    },
+    {
+      "suite": "Windows text",
+      "name": "pc-158",
+      "expected": "inside annotated box",
+      "observed": "point (38, 15)",
+      "passed": false,
+      "latencyMs": 0,
+      "center": {
+        "x": 37.92578124999999,
+        "y": 15.200892857142856
+      }
+    },
+    {
+      "suite": "Public frame OCR",
+      "name": "pc-157",
+      "expected": "readable labels",
+      "observed": "20 labels",
+      "passed": true,
+      "latencyMs": 1281.28
+    }
+  ],
+  "notes": [
+    "text · 35/53 correct · 38 pointers · 3 misses among pointers · 15 abstentions.",
+    "icon · 6/37 correct · 12 pointers · 6 misses among pointers · 25 abstentions.",
+    "combined · 41/90 correct · 50 pointers · 9 misses among pointers · 40 abstentions.",
+    "All Windows instructions from the selected split count, including risk reviews, unsupported icon requests and abstentions. The predicted center must be inside the original pixel box. OCR timing is per unique screenshot. No access to live applications or accessibility metadata.",
+    "The split groups instructions by screenshot. Development filenames start with pc_0 through pc_5. Held-out filenames start with pc_6 through pc_f. The annotation file is pinned to OS-Copilot/ScreenSpot-v2 revision 5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c."
+  ],
+  "failed": false
+}

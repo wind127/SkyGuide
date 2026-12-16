@@ -1,0 +1,111 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4"
+  },
+  "stats": [
+    {
+      "suite": "Web walkthrough",
+      "hits": 11,
+      "total": 11,
+      "p50ms": 0,
+      "p95ms": 0
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Web walkthrough",
+      "name": "export",
+      "expected": "导出",
+      "observed": "选择「导出」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "format",
+      "expected": "PNG",
+      "observed": "选择「PNG」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "correct",
+      "expected": "PNG",
+      "observed": "请把 JPG 改为 PNG",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "confirm",
+      "expected": "导出为 PNG",
+      "observed": "选择「导出为 PNG」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "exported",
+      "expected": "Done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "network",
+      "expected": "重试",
+      "observed": "连接没有建立",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "online",
+      "expected": "Done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "theme",
+      "expected": "设置",
+      "observed": "选择「设置」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "settings",
+      "expected": "外观",
+      "observed": "选择「外观」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "colors",
+      "expected": "深色",
+      "observed": "选择「深色」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Web walkthrough",
+      "name": "dark",
+      "expected": "Done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 0
+    }
+  ],
+  "notes": [
+    "The website replays these captured application states without reading the visitor's screen.",
+    "Strict checks passed."
+  ],
+  "failed": false
+}

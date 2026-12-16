@@ -1,0 +1,2282 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4",
+    "Verified worker startup": "13.77 s",
+    "Dataset": "ScreenSpot-Pro Windows · pro-zh · 64 icons",
+    "Point model": "GUI-Owl-1.5-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 Vulkan · 128-384 · point-2 · loopback only",
+    "Mode": "paired"
+  },
+  "stats": [
+    {
+      "suite": "Local",
+      "hits": 1,
+      "total": 64,
+      "p50ms": 377.11,
+      "p95ms": 1369.74
+    },
+    {
+      "suite": "Model",
+      "hits": 0,
+      "total": 64,
+      "p50ms": 1782.66,
+      "p95ms": 2872.89
+    },
+    {
+      "suite": "Hybrid",
+      "hits": 1,
+      "total": 64,
+      "p50ms": 1769.03,
+      "p95ms": 2859.26
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Local",
+      "name": "pro-000",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 981.31,
+      "detail": "reader · autocad"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-000",
+      "expected": "center in annotated box",
+      "observed": "point (1793.3, 864.0)",
+      "passed": false,
+      "latencyMs": 3438.2,
+      "detail": "model · autocad",
+      "center": {
+        "x": 1793.28,
+        "y": 864
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-000",
+      "expected": "center in annotated box",
+      "observed": "point (1793.3, 864.0)",
+      "passed": false,
+      "latencyMs": 3496.15,
+      "detail": "model · autocad",
+      "center": {
+        "x": 1793.28,
+        "y": 864
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-001",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 194.42,
+      "detail": "reader · autocad"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-001",
+      "expected": "center in annotated box",
+      "observed": "point (1105.9, 386.6)",
+      "passed": false,
+      "latencyMs": 1590.14,
+      "detail": "model · autocad",
+      "center": {
+        "x": 1105.9199999999998,
+        "y": 386.64
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-001",
+      "expected": "center in annotated box",
+      "observed": "point (1105.9, 386.6)",
+      "passed": false,
+      "latencyMs": 1590.77,
+      "detail": "model · autocad",
+      "center": {
+        "x": 1105.9199999999998,
+        "y": 386.64
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-002",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 310.34,
+      "detail": "reader · autocad"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-002",
+      "expected": "center in annotated box",
+      "observed": "point (821.8, 616.7)",
+      "passed": false,
+      "latencyMs": 1734.03,
+      "detail": "model · autocad",
+      "center": {
+        "x": 821.7599999999999,
+        "y": 616.68
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-002",
+      "expected": "center in annotated box",
+      "observed": "point (821.8, 616.7)",
+      "passed": false,
+      "latencyMs": 1736.15,
+      "detail": "model · autocad",
+      "center": {
+        "x": 821.7599999999999,
+        "y": 616.68
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-003",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 772.79,
+      "detail": "reader · autocad"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-003",
+      "expected": "center in annotated box",
+      "observed": "point (2515.2, 114.5)",
+      "passed": false,
+      "latencyMs": 1532.01,
+      "detail": "model · autocad",
+      "center": {
+        "x": 2515.2,
+        "y": 114.48
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-003",
+      "expected": "center in annotated box",
+      "observed": "point (2515.2, 114.5)",
+      "passed": false,
+      "latencyMs": 2199.44,
+      "detail": "model · autocad",
+      "center": {
+        "x": 2515.2,
+        "y": 114.48
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-004",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 245.65,
+      "detail": "reader · blender"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-004",
+      "expected": "center in annotated box",
+      "observed": "point (916.5, 610.6)",
+      "passed": false,
+      "latencyMs": 1713.3,
+      "detail": "model · blender",
+      "center": {
+        "x": 916.4799999999999,
+        "y": 610.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-004",
+      "expected": "center in annotated box",
+      "observed": "point (916.5, 610.6)",
+      "passed": false,
+      "latencyMs": 1713.58,
+      "detail": "model · blender",
+      "center": {
+        "x": 916.4799999999999,
+        "y": 610.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-005",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 199.5,
+      "detail": "reader · blender"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-005",
+      "expected": "center in annotated box",
+      "observed": "point (1251.8, 509.8)",
+      "passed": false,
+      "latencyMs": 1682.16,
+      "detail": "model · blender",
+      "center": {
+        "x": 1251.84,
+        "y": 509.76
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-005",
+      "expected": "center in annotated box",
+      "observed": "point (1251.8, 509.8)",
+      "passed": false,
+      "latencyMs": 1683.05,
+      "detail": "model · blender",
+      "center": {
+        "x": 1251.84,
+        "y": 509.76
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-006",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 573.22,
+      "detail": "reader · blender"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-006",
+      "expected": "center in annotated box",
+      "observed": "point (2188.8, 177.1)",
+      "passed": false,
+      "latencyMs": 2048.5,
+      "detail": "model · blender",
+      "center": {
+        "x": 2188.7999999999997,
+        "y": 177.12
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-006",
+      "expected": "center in annotated box",
+      "observed": "point (2188.8, 177.1)",
+      "passed": false,
+      "latencyMs": 2052.57,
+      "detail": "model · blender",
+      "center": {
+        "x": 2188.7999999999997,
+        "y": 177.12
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-007",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 221.46,
+      "detail": "reader · blender"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-007",
+      "expected": "center in annotated box",
+      "observed": "point (2301.4, 743.0)",
+      "passed": false,
+      "latencyMs": 1711.03,
+      "detail": "model · blender",
+      "center": {
+        "x": 2301.44,
+        "y": 743.04
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-007",
+      "expected": "center in annotated box",
+      "observed": "point (2301.4, 743.0)",
+      "passed": false,
+      "latencyMs": 1713.33,
+      "detail": "model · blender",
+      "center": {
+        "x": 2301.44,
+        "y": 743.04
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-008",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 550.01,
+      "detail": "reader · eviews"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-008",
+      "expected": "center in annotated box",
+      "observed": "point (972.0, 918.7)",
+      "passed": false,
+      "latencyMs": 2050.66,
+      "detail": "model · eviews",
+      "center": {
+        "x": 972,
+        "y": 918.7199999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-008",
+      "expected": "center in annotated box",
+      "observed": "point (972.0, 918.7)",
+      "passed": false,
+      "latencyMs": 2051.07,
+      "detail": "model · eviews",
+      "center": {
+        "x": 972,
+        "y": 918.7199999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-009",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 487.45,
+      "detail": "reader · eviews"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-009",
+      "expected": "center in annotated box",
+      "observed": "point (874.8, 600.5)",
+      "passed": false,
+      "latencyMs": 1994.57,
+      "detail": "model · eviews",
+      "center": {
+        "x": 874.8,
+        "y": 600.4799999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-009",
+      "expected": "center in annotated box",
+      "observed": "point (874.8, 600.5)",
+      "passed": false,
+      "latencyMs": 1994.93,
+      "detail": "model · eviews",
+      "center": {
+        "x": 874.8,
+        "y": 600.4799999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-010",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 280.5,
+      "detail": "reader · eviews"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-010",
+      "expected": "center in annotated box",
+      "observed": "point (1131.8, 639.4)",
+      "passed": false,
+      "latencyMs": 1738.81,
+      "detail": "model · eviews",
+      "center": {
+        "x": 1131.8400000000001,
+        "y": 639.36
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-010",
+      "expected": "center in annotated box",
+      "observed": "point (1131.8, 639.4)",
+      "passed": false,
+      "latencyMs": 1739.02,
+      "detail": "model · eviews",
+      "center": {
+        "x": 1131.8400000000001,
+        "y": 639.36
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-011",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 485.29,
+      "detail": "reader · eviews"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-011",
+      "expected": "center in annotated box",
+      "observed": "point (889.9, 924.5)",
+      "passed": false,
+      "latencyMs": 1982.75,
+      "detail": "model · eviews",
+      "center": {
+        "x": 889.9199999999998,
+        "y": 924.48
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-011",
+      "expected": "center in annotated box",
+      "observed": "point (889.9, 924.5)",
+      "passed": false,
+      "latencyMs": 1983.01,
+      "detail": "model · eviews",
+      "center": {
+        "x": 889.9199999999998,
+        "y": 924.48
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-012",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 419.16,
+      "detail": "reader · fruitloops"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-012",
+      "expected": "center in annotated box",
+      "observed": "point (1216.0, 217.4)",
+      "passed": false,
+      "latencyMs": 1929.89,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1216,
+        "y": 217.43999999999997
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-012",
+      "expected": "center in annotated box",
+      "observed": "point (1216.0, 217.4)",
+      "passed": false,
+      "latencyMs": 1930.25,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1216,
+        "y": 217.43999999999997
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-013",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 394.36,
+      "detail": "reader · fruitloops"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-013",
+      "expected": "center in annotated box",
+      "observed": "point (1402.9, 455.0)",
+      "passed": false,
+      "latencyMs": 1897.21,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1402.88,
+        "y": 455.04
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-013",
+      "expected": "center in annotated box",
+      "observed": "point (1402.9, 455.0)",
+      "passed": false,
+      "latencyMs": 1898.24,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1402.88,
+        "y": 455.04
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-014",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1346.22,
+      "detail": "reader · fruitloops"
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-014",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1346.34,
+      "detail": "local · fruitloops"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-014",
+      "expected": "center in annotated box",
+      "observed": "point (1272.3, 1028.2)",
+      "passed": false,
+      "latencyMs": 2872.89,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1272.32,
+        "y": 1028.1599999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-015",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 718.55,
+      "detail": "reader · fruitloops"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-015",
+      "expected": "center in annotated box",
+      "observed": "point (1221.1, 944.6)",
+      "passed": false,
+      "latencyMs": 2229.33,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1221.12,
+        "y": 944.64
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-015",
+      "expected": "center in annotated box",
+      "observed": "point (1221.1, 944.6)",
+      "passed": false,
+      "latencyMs": 2229.65,
+      "detail": "model · fruitloops",
+      "center": {
+        "x": 1221.12,
+        "y": 944.64
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-016",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 117.89,
+      "detail": "reader · illustrator"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-016",
+      "expected": "center in annotated box",
+      "observed": "point (4229.1, 980.6)",
+      "passed": false,
+      "latencyMs": 1577.57,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 4229.12,
+        "y": 980.64
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-016",
+      "expected": "center in annotated box",
+      "observed": "point (4229.1, 980.6)",
+      "passed": false,
+      "latencyMs": 1577.83,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 4229.12,
+        "y": 980.64
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-017",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 158.88,
+      "detail": "reader · illustrator"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-017",
+      "expected": "center in annotated box",
+      "observed": "point (2764.8, 596.2)",
+      "passed": false,
+      "latencyMs": 1595.38,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 2764.8,
+        "y": 596.16
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-017",
+      "expected": "center in annotated box",
+      "observed": "point (2764.8, 596.2)",
+      "passed": false,
+      "latencyMs": 1595.77,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 2764.8,
+        "y": 596.16
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-018",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 145.31,
+      "detail": "reader · illustrator"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-018",
+      "expected": "center in annotated box",
+      "observed": "point (2785.3, 534.2)",
+      "passed": false,
+      "latencyMs": 1571.11,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 2785.28,
+        "y": 534.2399999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-018",
+      "expected": "center in annotated box",
+      "observed": "point (2785.3, 534.2)",
+      "passed": false,
+      "latencyMs": 1571.2,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 2785.28,
+        "y": 534.2399999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-019",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 95,
+      "detail": "reader · illustrator"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-019",
+      "expected": "center in annotated box",
+      "observed": "point (4966.4, 743.0)",
+      "passed": false,
+      "latencyMs": 1493.41,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 4966.4,
+        "y": 743.04
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-019",
+      "expected": "center in annotated box",
+      "observed": "point (4966.4, 743.0)",
+      "passed": false,
+      "latencyMs": 1493.64,
+      "detail": "model · illustrator",
+      "center": {
+        "x": 4966.4,
+        "y": 743.04
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-020",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 365.69,
+      "detail": "reader · inventor"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-020",
+      "expected": "center in annotated box",
+      "observed": "point (418.6, 124.2)",
+      "passed": false,
+      "latencyMs": 1761.55,
+      "detail": "model · inventor",
+      "center": {
+        "x": 418.56,
+        "y": 124.20000000000002
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-020",
+      "expected": "center in annotated box",
+      "observed": "point (418.6, 124.2)",
+      "passed": false,
+      "latencyMs": 1761.8,
+      "detail": "model · inventor",
+      "center": {
+        "x": 418.56,
+        "y": 124.20000000000002
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-021",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 209.26,
+      "detail": "reader · inventor"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-021",
+      "expected": "center in annotated box",
+      "observed": "point (637.4, 231.1)",
+      "passed": false,
+      "latencyMs": 1604.92,
+      "detail": "model · inventor",
+      "center": {
+        "x": 637.4399999999999,
+        "y": 231.11999999999998
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-021",
+      "expected": "center in annotated box",
+      "observed": "point (637.4, 231.1)",
+      "passed": false,
+      "latencyMs": 1605.13,
+      "detail": "model · inventor",
+      "center": {
+        "x": 637.4399999999999,
+        "y": 231.11999999999998
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-022",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 384.97,
+      "detail": "reader · inventor"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-022",
+      "expected": "center in annotated box",
+      "observed": "point (1908.5, 195.5)",
+      "passed": false,
+      "latencyMs": 1782.66,
+      "detail": "model · inventor",
+      "center": {
+        "x": 1908.48,
+        "y": 195.48
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-022",
+      "expected": "center in annotated box",
+      "observed": "point (1908.5, 195.5)",
+      "passed": false,
+      "latencyMs": 1782.89,
+      "detail": "model · inventor",
+      "center": {
+        "x": 1908.48,
+        "y": 195.48
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-023",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 530.1,
+      "detail": "reader · inventor"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-023",
+      "expected": "center in annotated box",
+      "observed": "point (3256.3, 46.4)",
+      "passed": false,
+      "latencyMs": 1948.73,
+      "detail": "model · inventor",
+      "center": {
+        "x": 3256.3199999999997,
+        "y": 46.44
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-023",
+      "expected": "center in annotated box",
+      "observed": "point (3256.3, 46.4)",
+      "passed": false,
+      "latencyMs": 1990.57,
+      "detail": "model · inventor",
+      "center": {
+        "x": 3256.3199999999997,
+        "y": 46.44
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-024",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 228.81,
+      "detail": "reader · origin"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-024",
+      "expected": "center in annotated box",
+      "observed": "point (1225.0, 769.0)",
+      "passed": false,
+      "latencyMs": 1716.34,
+      "detail": "model · origin",
+      "center": {
+        "x": 1224.96,
+        "y": 768.9599999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-024",
+      "expected": "center in annotated box",
+      "observed": "point (1225.0, 769.0)",
+      "passed": false,
+      "latencyMs": 1716.51,
+      "detail": "model · origin",
+      "center": {
+        "x": 1224.96,
+        "y": 768.9599999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-025",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 327.31,
+      "detail": "reader · origin"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-025",
+      "expected": "center in annotated box",
+      "observed": "point (3433.0, 2093.0)",
+      "passed": false,
+      "latencyMs": 1791.14,
+      "detail": "model · origin",
+      "center": {
+        "x": 3432.96,
+        "y": 2093.0399999999995
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-025",
+      "expected": "center in annotated box",
+      "observed": "point (3433.0, 2093.0)",
+      "passed": false,
+      "latencyMs": 1791.33,
+      "detail": "model · origin",
+      "center": {
+        "x": 3432.96,
+        "y": 2093.0399999999995
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-026",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 275.96,
+      "detail": "reader · origin"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-026",
+      "expected": "center in annotated box",
+      "observed": "point (1194.2, 1542.2)",
+      "passed": false,
+      "latencyMs": 1744.23,
+      "detail": "model · origin",
+      "center": {
+        "x": 1194.24,
+        "y": 1542.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-026",
+      "expected": "center in annotated box",
+      "observed": "point (1194.2, 1542.2)",
+      "passed": false,
+      "latencyMs": 1744.93,
+      "detail": "model · origin",
+      "center": {
+        "x": 1194.24,
+        "y": 1542.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-027",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 266.08,
+      "detail": "reader · origin"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-027",
+      "expected": "center in annotated box",
+      "observed": "point (1205.8, 1542.2)",
+      "passed": false,
+      "latencyMs": 1757.41,
+      "detail": "model · origin",
+      "center": {
+        "x": 1205.76,
+        "y": 1542.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-027",
+      "expected": "center in annotated box",
+      "observed": "point (1205.8, 1542.2)",
+      "passed": false,
+      "latencyMs": 1757.68,
+      "detail": "model · origin",
+      "center": {
+        "x": 1205.76,
+        "y": 1542.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-028",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 408.77,
+      "detail": "reader · photoshop"
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-028",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 408.81,
+      "detail": "local · photoshop"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-028",
+      "expected": "center in annotated box",
+      "observed": "point (43.5, 362.9)",
+      "passed": false,
+      "latencyMs": 1919.48,
+      "detail": "model · photoshop",
+      "center": {
+        "x": 43.52,
+        "y": 362.88
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-029",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 256.31,
+      "detail": "reader · photoshop"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-029",
+      "expected": "center in annotated box",
+      "observed": "point (1190.4, 499.7)",
+      "passed": false,
+      "latencyMs": 1768.83,
+      "detail": "model · photoshop",
+      "center": {
+        "x": 1190.4,
+        "y": 499.67999999999995
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-029",
+      "expected": "center in annotated box",
+      "observed": "point (1190.4, 499.7)",
+      "passed": false,
+      "latencyMs": 1769.03,
+      "detail": "model · photoshop",
+      "center": {
+        "x": 1190.4,
+        "y": 499.67999999999995
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-030",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 282.95,
+      "detail": "reader · photoshop"
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-030",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 282.99,
+      "detail": "local · photoshop"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-030",
+      "expected": "center in annotated box",
+      "observed": "point (28.2, 263.5)",
+      "passed": false,
+      "latencyMs": 1808.57,
+      "detail": "model · photoshop",
+      "center": {
+        "x": 28.16,
+        "y": 263.52
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-031",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 282.36,
+      "detail": "reader · photoshop"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-031",
+      "expected": "center in annotated box",
+      "observed": "point (2301.4, 599.0)",
+      "passed": false,
+      "latencyMs": 1754.04,
+      "detail": "model · photoshop",
+      "center": {
+        "x": 2301.44,
+        "y": 599.04
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-031",
+      "expected": "center in annotated box",
+      "observed": "point (2301.4, 599.0)",
+      "passed": false,
+      "latencyMs": 1754.23,
+      "detail": "model · photoshop",
+      "center": {
+        "x": 2301.44,
+        "y": 599.04
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-032",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 296.77,
+      "detail": "reader · powerpoint"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-032",
+      "expected": "center in annotated box",
+      "observed": "point (656.6, 745.2)",
+      "passed": false,
+      "latencyMs": 1775,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 656.64,
+        "y": 745.1999999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-032",
+      "expected": "center in annotated box",
+      "observed": "point (656.6, 745.2)",
+      "passed": false,
+      "latencyMs": 1775.22,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 656.64,
+        "y": 745.1999999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-033",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 303.2,
+      "detail": "reader · powerpoint"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-033",
+      "expected": "center in annotated box",
+      "observed": "point (734.4, 79.2)",
+      "passed": false,
+      "latencyMs": 1751.74,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 734.4,
+        "y": 79.2
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-033",
+      "expected": "center in annotated box",
+      "observed": "point (734.4, 79.2)",
+      "passed": false,
+      "latencyMs": 1751.87,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 734.4,
+        "y": 79.2
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-034",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1047.23,
+      "detail": "reader · powerpoint"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-034",
+      "expected": "center in annotated box",
+      "observed": "point (751.7, 381.6)",
+      "passed": false,
+      "latencyMs": 2529.03,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 751.68,
+        "y": 381.59999999999997
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-034",
+      "expected": "center in annotated box",
+      "observed": "point (751.7, 381.6)",
+      "passed": false,
+      "latencyMs": 2529.32,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 751.68,
+        "y": 381.59999999999997
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-035",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1058.62,
+      "detail": "reader · powerpoint"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-035",
+      "expected": "center in annotated box",
+      "observed": "point (895.7, 570.6)",
+      "passed": false,
+      "latencyMs": 2436.57,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 895.68,
+        "y": 570.6
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-035",
+      "expected": "center in annotated box",
+      "observed": "point (895.7, 570.6)",
+      "passed": false,
+      "latencyMs": 2538.56,
+      "detail": "model · powerpoint",
+      "center": {
+        "x": 895.68,
+        "y": 570.6
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-036",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 235.09,
+      "detail": "reader · premiere"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-036",
+      "expected": "center in annotated box",
+      "observed": "point (256.0, 145.4)",
+      "passed": false,
+      "latencyMs": 1730.93,
+      "detail": "model · premiere",
+      "center": {
+        "x": 256.00000000000006,
+        "y": 145.44000000000003
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-036",
+      "expected": "center in annotated box",
+      "observed": "point (256.0, 145.4)",
+      "passed": false,
+      "latencyMs": 1731.13,
+      "detail": "model · premiere",
+      "center": {
+        "x": 256.00000000000006,
+        "y": 145.44000000000003
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-037",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 265.42,
+      "detail": "reader · premiere"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-037",
+      "expected": "center in annotated box",
+      "observed": "point (1264.6, 1038.2)",
+      "passed": false,
+      "latencyMs": 1736.15,
+      "detail": "model · premiere",
+      "center": {
+        "x": 1264.6399999999999,
+        "y": 1038.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-037",
+      "expected": "center in annotated box",
+      "observed": "point (1264.6, 1038.2)",
+      "passed": false,
+      "latencyMs": 1736.31,
+      "detail": "model · premiere",
+      "center": {
+        "x": 1264.6399999999999,
+        "y": 1038.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-038",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 411.63,
+      "detail": "reader · premiere"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-038",
+      "expected": "center in annotated box",
+      "observed": "point (547.8, 249.1)",
+      "passed": false,
+      "latencyMs": 1864.69,
+      "detail": "model · premiere",
+      "center": {
+        "x": 547.8399999999999,
+        "y": 249.11999999999995
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-038",
+      "expected": "center in annotated box",
+      "observed": "point (547.8, 249.1)",
+      "passed": false,
+      "latencyMs": 1864.85,
+      "detail": "model · premiere",
+      "center": {
+        "x": 547.8399999999999,
+        "y": 249.11999999999995
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-039",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 266.47,
+      "detail": "reader · premiere"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-039",
+      "expected": "center in annotated box",
+      "observed": "point (1684.5, 1052.6)",
+      "passed": false,
+      "latencyMs": 1729.55,
+      "detail": "model · premiere",
+      "center": {
+        "x": 1684.48,
+        "y": 1052.64
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-039",
+      "expected": "center in annotated box",
+      "observed": "point (1684.5, 1052.6)",
+      "passed": false,
+      "latencyMs": 1729.7,
+      "detail": "model · premiere",
+      "center": {
+        "x": 1684.48,
+        "y": 1052.64
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-040",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 377.11,
+      "detail": "reader · quartus"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-040",
+      "expected": "center in annotated box",
+      "observed": "point (524.8, 121.0)",
+      "passed": false,
+      "latencyMs": 1779.91,
+      "detail": "model · quartus",
+      "center": {
+        "x": 524.8,
+        "y": 120.96000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-040",
+      "expected": "center in annotated box",
+      "observed": "point (524.8, 121.0)",
+      "passed": false,
+      "latencyMs": 1818.56,
+      "detail": "model · quartus",
+      "center": {
+        "x": 524.8,
+        "y": 120.96000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-041",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 440.19,
+      "detail": "reader · quartus"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-041",
+      "expected": "center in annotated box",
+      "observed": "point (396.8, 368.6)",
+      "passed": false,
+      "latencyMs": 1858.9,
+      "detail": "model · quartus",
+      "center": {
+        "x": 396.8,
+        "y": 368.64000000000004
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-041",
+      "expected": "center in annotated box",
+      "observed": "point (396.8, 368.6)",
+      "passed": false,
+      "latencyMs": 1895.75,
+      "detail": "model · quartus",
+      "center": {
+        "x": 396.8,
+        "y": 368.64000000000004
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-042",
+      "expected": "center in annotated box",
+      "observed": "point (820.0, 200.5)",
+      "passed": false,
+      "latencyMs": 1369.38,
+      "detail": "reader · quartus",
+      "center": {
+        "x": 820,
+        "y": 200.51470588235293
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pro-042",
+      "expected": "center in annotated box",
+      "observed": "point (1505.3, 294.8)",
+      "passed": false,
+      "latencyMs": 2856.03,
+      "detail": "model · quartus",
+      "center": {
+        "x": 1505.28,
+        "y": 294.84000000000003
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-042",
+      "expected": "center in annotated box",
+      "observed": "point (1505.3, 294.8)",
+      "passed": false,
+      "latencyMs": 2859.26,
+      "detail": "model · quartus",
+      "center": {
+        "x": 1505.28,
+        "y": 294.84000000000003
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-043",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 402.04,
+      "detail": "reader · quartus"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-043",
+      "expected": "center in annotated box",
+      "observed": "point (524.8, 260.6)",
+      "passed": false,
+      "latencyMs": 1890.95,
+      "detail": "model · quartus",
+      "center": {
+        "x": 524.8,
+        "y": 260.64
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-043",
+      "expected": "center in annotated box",
+      "observed": "point (524.8, 260.6)",
+      "passed": false,
+      "latencyMs": 1891.21,
+      "detail": "model · quartus",
+      "center": {
+        "x": 524.8,
+        "y": 260.64
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-044",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 799.04,
+      "detail": "reader · solidworks"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-044",
+      "expected": "center in annotated box",
+      "observed": "point (1513.0, 154.4)",
+      "passed": false,
+      "latencyMs": 2232.89,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 1512.96,
+        "y": 154.43999999999997
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-044",
+      "expected": "center in annotated box",
+      "observed": "point (1513.0, 154.4)",
+      "passed": false,
+      "latencyMs": 2233.15,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 1512.96,
+        "y": 154.43999999999997
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-045",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 66.6,
+      "detail": "reader · solidworks"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-045",
+      "expected": "center in annotated box",
+      "observed": "point (898.6, 447.1)",
+      "passed": false,
+      "latencyMs": 1464.1,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 898.56,
+        "y": 447.11999999999995
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-045",
+      "expected": "center in annotated box",
+      "observed": "point (898.6, 447.1)",
+      "passed": false,
+      "latencyMs": 1464.16,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 898.56,
+        "y": 447.11999999999995
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-046",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 463.21,
+      "detail": "reader · solidworks"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-046",
+      "expected": "center in annotated box",
+      "observed": "point (1132.8, 379.1)",
+      "passed": false,
+      "latencyMs": 1851.86,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 1132.8,
+        "y": 379.08
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-046",
+      "expected": "center in annotated box",
+      "observed": "point (1132.8, 379.1)",
+      "passed": false,
+      "latencyMs": 1852.08,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 1132.8,
+        "y": 379.08
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-047",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 789.32,
+      "detail": "reader · solidworks"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-047",
+      "expected": "center in annotated box",
+      "observed": "point (1674.2, 425.5)",
+      "passed": false,
+      "latencyMs": 2217.17,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 1674.24,
+        "y": 425.52
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-047",
+      "expected": "center in annotated box",
+      "observed": "point (1674.2, 425.5)",
+      "passed": false,
+      "latencyMs": 2217.48,
+      "detail": "model · solidworks",
+      "center": {
+        "x": 1674.24,
+        "y": 425.52
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-048",
+      "expected": "center in annotated box",
+      "observed": "point (194.1, 65.8)",
+      "passed": true,
+      "latencyMs": 450.74,
+      "detail": "shape · stata",
+      "center": {
+        "x": 194.0625,
+        "y": 65.8125
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-048",
+      "expected": "center in annotated box",
+      "observed": "point (194.1, 65.8)",
+      "passed": true,
+      "latencyMs": 451.01,
+      "detail": "local · stata",
+      "center": {
+        "x": 194.0625,
+        "y": 65.8125
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pro-048",
+      "expected": "center in annotated box",
+      "observed": "point (216.0, 74.9)",
+      "passed": false,
+      "latencyMs": 1887.18,
+      "detail": "model · stata",
+      "center": {
+        "x": 216.00000000000003,
+        "y": 74.88
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-049",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1369.74,
+      "detail": "reader · stata"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-049",
+      "expected": "center in annotated box",
+      "observed": "point (216.0, 1439.3)",
+      "passed": false,
+      "latencyMs": 2839.06,
+      "detail": "model · stata",
+      "center": {
+        "x": 216.00000000000003,
+        "y": 1439.2800000000002
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-049",
+      "expected": "center in annotated box",
+      "observed": "point (216.0, 1439.3)",
+      "passed": false,
+      "latencyMs": 2839.61,
+      "detail": "model · stata",
+      "center": {
+        "x": 216.00000000000003,
+        "y": 1439.2800000000002
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-050",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1689.8,
+      "detail": "reader · stata"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-050",
+      "expected": "center in annotated box",
+      "observed": "point (235.4, 1439.3)",
+      "passed": false,
+      "latencyMs": 3338.39,
+      "detail": "model · stata",
+      "center": {
+        "x": 235.44,
+        "y": 1439.2800000000002
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-050",
+      "expected": "center in annotated box",
+      "observed": "point (235.4, 1439.3)",
+      "passed": false,
+      "latencyMs": 3338.68,
+      "detail": "model · stata",
+      "center": {
+        "x": 235.44,
+        "y": 1439.2800000000002
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-051",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1551.81,
+      "detail": "reader · stata"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-051",
+      "expected": "center in annotated box",
+      "observed": "point (399.6, 240.5)",
+      "passed": false,
+      "latencyMs": 3055.49,
+      "detail": "model · stata",
+      "center": {
+        "x": 399.59999999999997,
+        "y": 240.48
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-051",
+      "expected": "center in annotated box",
+      "observed": "point (399.6, 240.5)",
+      "passed": false,
+      "latencyMs": 3056.67,
+      "detail": "model · stata",
+      "center": {
+        "x": 399.59999999999997,
+        "y": 240.48
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-052",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 163.07,
+      "detail": "reader · unreal_engine"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-052",
+      "expected": "center in annotated box",
+      "observed": "point (3433.0, 1002.2)",
+      "passed": false,
+      "latencyMs": 1621.9,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 3432.96,
+        "y": 1002.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-052",
+      "expected": "center in annotated box",
+      "observed": "point (3433.0, 1002.2)",
+      "passed": false,
+      "latencyMs": 1621.96,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 3432.96,
+        "y": 1002.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-053",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 173.91,
+      "detail": "reader · unreal_engine"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-053",
+      "expected": "center in annotated box",
+      "observed": "point (2089.0, 1049.8)",
+      "passed": false,
+      "latencyMs": 1646.2,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 2088.96,
+        "y": 1049.76
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-053",
+      "expected": "center in annotated box",
+      "observed": "point (2089.0, 1049.8)",
+      "passed": false,
+      "latencyMs": 1646.26,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 2088.96,
+        "y": 1049.76
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-054",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 160.65,
+      "detail": "reader · unreal_engine"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-054",
+      "expected": "center in annotated box",
+      "observed": "point (3125.8, 105.8)",
+      "passed": false,
+      "latencyMs": 1645.91,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 3125.7599999999998,
+        "y": 105.84
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-054",
+      "expected": "center in annotated box",
+      "observed": "point (3125.8, 105.8)",
+      "passed": false,
+      "latencyMs": 1645.98,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 3125.7599999999998,
+        "y": 105.84
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-055",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 173.38,
+      "detail": "reader · unreal_engine"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-055",
+      "expected": "center in annotated box",
+      "observed": "point (3838.1, 67.0)",
+      "passed": false,
+      "latencyMs": 1676.27,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 3838.08,
+        "y": 66.96000000000001
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-055",
+      "expected": "center in annotated box",
+      "observed": "point (3838.1, 67.0)",
+      "passed": false,
+      "latencyMs": 1676.4,
+      "detail": "model · unreal_engine",
+      "center": {
+        "x": 3838.08,
+        "y": 66.96000000000001
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-056",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1346.53,
+      "detail": "reader · vivado"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-056",
+      "expected": "center in annotated box",
+      "observed": "point (803.8, 525.6)",
+      "passed": false,
+      "latencyMs": 2843.04,
+      "detail": "model · vivado",
+      "center": {
+        "x": 803.8399999999999,
+        "y": 525.5999999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-056",
+      "expected": "center in annotated box",
+      "observed": "point (803.8, 525.6)",
+      "passed": false,
+      "latencyMs": 2843.48,
+      "detail": "model · vivado",
+      "center": {
+        "x": 803.8399999999999,
+        "y": 525.5999999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-057",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1394.38,
+      "detail": "reader · vivado"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-057",
+      "expected": "center in annotated box",
+      "observed": "point (1564.2, 355.7)",
+      "passed": false,
+      "latencyMs": 2849.76,
+      "detail": "model · vivado",
+      "center": {
+        "x": 1564.1599999999999,
+        "y": 355.68
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-057",
+      "expected": "center in annotated box",
+      "observed": "point (1564.2, 355.7)",
+      "passed": false,
+      "latencyMs": 2850.27,
+      "detail": "model · vivado",
+      "center": {
+        "x": 1564.1599999999999,
+        "y": 355.68
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-058",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1024.66,
+      "detail": "reader · vivado"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-058",
+      "expected": "center in annotated box",
+      "observed": "point (681.0, 807.8)",
+      "passed": false,
+      "latencyMs": 2507.84,
+      "detail": "model · vivado",
+      "center": {
+        "x": 680.96,
+        "y": 807.84
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-058",
+      "expected": "center in annotated box",
+      "observed": "point (681.0, 807.8)",
+      "passed": false,
+      "latencyMs": 2508.2,
+      "detail": "model · vivado",
+      "center": {
+        "x": 680.96,
+        "y": 807.84
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-059",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1136.37,
+      "detail": "reader · vivado"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-059",
+      "expected": "center in annotated box",
+      "observed": "point (1272.3, 447.8)",
+      "passed": false,
+      "latencyMs": 2590.48,
+      "detail": "model · vivado",
+      "center": {
+        "x": 1272.32,
+        "y": 447.84000000000003
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-059",
+      "expected": "center in annotated box",
+      "observed": "point (1272.3, 447.8)",
+      "passed": false,
+      "latencyMs": 2590.83,
+      "detail": "model · vivado",
+      "center": {
+        "x": 1272.32,
+        "y": 447.84000000000003
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-060",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 512.77,
+      "detail": "reader · windows_common"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-060",
+      "expected": "center in annotated box",
+      "observed": "point (2592.0, 2125.4)",
+      "passed": false,
+      "latencyMs": 1962.51,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 2592,
+        "y": 2125.4399999999996
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-060",
+      "expected": "center in annotated box",
+      "observed": "point (2592.0, 2125.4)",
+      "passed": false,
+      "latencyMs": 1962.71,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 2592,
+        "y": 2125.4399999999996
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-061",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 428.4,
+      "detail": "reader · windows_common"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-061",
+      "expected": "center in annotated box",
+      "observed": "point (1747.2, 758.2)",
+      "passed": false,
+      "latencyMs": 1922.78,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 1747.2,
+        "y": 758.16
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-061",
+      "expected": "center in annotated box",
+      "observed": "point (1747.2, 758.2)",
+      "passed": false,
+      "latencyMs": 1922.99,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 1747.2,
+        "y": 758.16
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-062",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 97.58,
+      "detail": "reader · windows_common"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-062",
+      "expected": "center in annotated box",
+      "observed": "point (3338.2, 459.4)",
+      "passed": false,
+      "latencyMs": 1532.86,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 3338.24,
+        "y": 459.36
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-062",
+      "expected": "center in annotated box",
+      "observed": "point (3338.2, 459.4)",
+      "passed": false,
+      "latencyMs": 1532.98,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 3338.24,
+        "y": 459.36
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pro-063",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 321.96,
+      "detail": "reader · windows_common"
+    },
+    {
+      "suite": "Model",
+      "name": "pro-063",
+      "expected": "center in annotated box",
+      "observed": "point (3655.7, 884.2)",
+      "passed": false,
+      "latencyMs": 1752.86,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 3655.68,
+        "y": 884.16
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pro-063",
+      "expected": "center in annotated box",
+      "observed": "point (3655.7, 884.2)",
+      "passed": false,
+      "latencyMs": 1753,
+      "detail": "model · windows_common",
+      "center": {
+        "x": 3655.68,
+        "y": 884.16
+      }
+    }
+  ],
+  "notes": [
+    "Local · 1/64 correct · 1 wrong · 62 abstain · 2 pointers",
+    "Model · 0/64 correct · 64 wrong · 0 abstain · 64 pointers",
+    "Hybrid · 1/64 correct · 60 wrong · 3 abstain · 61 pointers",
+    "Hybrid local decisions 4/64. Model requests 64 including restored records. Restored predictions 0.",
+    "Timed calls only, including JPEG. First 2513 ms, p50 1471 ms, p95 1526 ms.",
+    "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+    "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+  ],
+  "failed": false
+}

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEXES = {
     "pc": ("screenspot/desktop.json", "96f494e0b28eead9187c67794b02bde63350b9cb753acc5fc0384fa77c7182a4"),
-    "pro": ("screenspot-pro/pro.json", "5f0aebeff9d4ba4e54d7b8b9a0434caeb5d7b8b9a1a0e3fc40e72894aecab6c"),
+    "pro": ("screenspot-pro/pro.json", "5f0aebeff9d4ba4e54d7b8b9a0434caebf41982d3a1a0e3fc40e72894aecab6c"),
     "app": ("editors/frames/apps.json", None),
 }
 
@@ -20,7 +20,10 @@ def validate(path):
     dataset = info.get("Dataset", "")
     prefix = rows[0]["name"].split("-")[0]
     index, expected_hash = INDEXES[prefix]
-    raw = (ROOT / ".local" / index).read_bytes()
+    index_path = ROOT / ".local" / index
+    if prefix == "app" and (path.parent / "apps-index.json").is_file():
+        index_path = path.parent / "apps-index.json"
+    raw = index_path.read_bytes()
     if expected_hash and hashlib.sha256(raw).hexdigest() != expected_hash:
         raise ValueError("Unexpected public benchmark revision")
     items = json.loads(raw)

@@ -1,0 +1,1385 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4",
+    "Verified worker startup": "33.54 s",
+    "Dataset": "ScreenSpot-v2 Windows · test · 37 icons",
+    "Point model": "GUI-Owl-1.5-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 Vulkan · 128-384 · point-2 · loopback only",
+    "Mode": "paired"
+  },
+  "stats": [
+    {
+      "suite": "Local",
+      "hits": 6,
+      "total": 37,
+      "p50ms": 1210.91,
+      "p95ms": 3243.83
+    },
+    {
+      "suite": "Hybrid",
+      "hits": 28,
+      "total": 37,
+      "p50ms": 2278.36,
+      "p95ms": 5400.67
+    },
+    {
+      "suite": "Model",
+      "hits": 27,
+      "total": 37,
+      "p50ms": 2787.03,
+      "p95ms": 8654.69
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Local",
+      "name": "pc-000",
+      "expected": "center in annotated box",
+      "observed": "point (929.0, 94.0)",
+      "passed": true,
+      "latencyMs": 3607.4,
+      "detail": "shape",
+      "center": {
+        "x": 929,
+        "y": 94
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-000",
+      "expected": "center in annotated box",
+      "observed": "point (929.0, 94.0)",
+      "passed": true,
+      "latencyMs": 3609.9,
+      "detail": "local",
+      "center": {
+        "x": 929,
+        "y": 94
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-000",
+      "expected": "center in annotated box",
+      "observed": "point (928.3, 93.4)",
+      "passed": true,
+      "latencyMs": 8654.69,
+      "detail": "model",
+      "center": {
+        "x": 928.3199999999999,
+        "y": 93.41999999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-005",
+      "expected": "center in annotated box",
+      "observed": "point (583.0, 79.9)",
+      "passed": false,
+      "latencyMs": 817.96,
+      "detail": "reader",
+      "center": {
+        "x": 583,
+        "y": 79.90808823529412
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-005",
+      "expected": "center in annotated box",
+      "observed": "point (721.9, 84.2)",
+      "passed": true,
+      "latencyMs": 2436.49,
+      "detail": "model",
+      "center": {
+        "x": 721.92,
+        "y": 84.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-005",
+      "expected": "center in annotated box",
+      "observed": "point (721.9, 84.2)",
+      "passed": true,
+      "latencyMs": 2482.77,
+      "detail": "model",
+      "center": {
+        "x": 721.92,
+        "y": 84.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-008",
+      "expected": "center in annotated box",
+      "observed": "point (29.0, 49.6)",
+      "passed": false,
+      "latencyMs": 1701.68,
+      "detail": "reader",
+      "center": {
+        "x": 29,
+        "y": 49.63235294117647
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-008",
+      "expected": "center in annotated box",
+      "observed": "point (49.9, 19.4)",
+      "passed": false,
+      "latencyMs": 3304.61,
+      "detail": "model",
+      "center": {
+        "x": 49.919999999999995,
+        "y": 19.439999999999998
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-008",
+      "expected": "center in annotated box",
+      "observed": "point (49.9, 19.4)",
+      "passed": false,
+      "latencyMs": 3306.29,
+      "detail": "model",
+      "center": {
+        "x": 49.919999999999995,
+        "y": 19.439999999999998
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-010",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 708.63,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-010",
+      "expected": "center in annotated box",
+      "observed": "point (904.3, 25.4)",
+      "passed": true,
+      "latencyMs": 2153.9,
+      "detail": "model",
+      "center": {
+        "x": 904.3199999999999,
+        "y": 25.380000000000003
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-010",
+      "expected": "center in annotated box",
+      "observed": "point (904.3, 25.4)",
+      "passed": true,
+      "latencyMs": 2164,
+      "detail": "model",
+      "center": {
+        "x": 904.3199999999999,
+        "y": 25.380000000000003
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-012",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 383.25,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-012",
+      "expected": "center in annotated box",
+      "observed": "point (897.6, 520.6)",
+      "passed": true,
+      "latencyMs": 1855.85,
+      "detail": "model",
+      "center": {
+        "x": 897.6,
+        "y": 520.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-012",
+      "expected": "center in annotated box",
+      "observed": "point (897.6, 520.6)",
+      "passed": true,
+      "latencyMs": 1856.42,
+      "detail": "model",
+      "center": {
+        "x": 897.6,
+        "y": 520.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-014",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 320.69,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-014",
+      "expected": "center in annotated box",
+      "observed": "point (928.3, 520.6)",
+      "passed": true,
+      "latencyMs": 1938.61,
+      "detail": "model",
+      "center": {
+        "x": 928.3199999999999,
+        "y": 520.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-014",
+      "expected": "center in annotated box",
+      "observed": "point (928.3, 520.6)",
+      "passed": true,
+      "latencyMs": 1943.04,
+      "detail": "model",
+      "center": {
+        "x": 928.3199999999999,
+        "y": 520.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-017",
+      "expected": "center in annotated box",
+      "observed": "point (23.0, 50.0)",
+      "passed": true,
+      "latencyMs": 2773.09,
+      "detail": "shape",
+      "center": {
+        "x": 23,
+        "y": 50
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-017",
+      "expected": "center in annotated box",
+      "observed": "point (23.0, 50.0)",
+      "passed": true,
+      "latencyMs": 2773.12,
+      "detail": "local",
+      "center": {
+        "x": 23,
+        "y": 50
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-017",
+      "expected": "center in annotated box",
+      "observed": "point (49.9, 49.7)",
+      "passed": false,
+      "latencyMs": 3044.76,
+      "detail": "model",
+      "center": {
+        "x": 49.919999999999995,
+        "y": 49.68
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-020",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 470.74,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-020",
+      "expected": "center in annotated box",
+      "observed": "point (915.8, 516.2)",
+      "passed": true,
+      "latencyMs": 2114.67,
+      "detail": "model",
+      "center": {
+        "x": 915.8399999999999,
+        "y": 516.2399999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-020",
+      "expected": "center in annotated box",
+      "observed": "point (915.8, 516.2)",
+      "passed": true,
+      "latencyMs": 2115.05,
+      "detail": "model",
+      "center": {
+        "x": 915.8399999999999,
+        "y": 516.2399999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-023",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 2943.17,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-023",
+      "expected": "center in annotated box",
+      "observed": "point (801.6, 22.1)",
+      "passed": false,
+      "latencyMs": 4810.25,
+      "detail": "model",
+      "center": {
+        "x": 801.5999999999999,
+        "y": 22.14
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-023",
+      "expected": "center in annotated box",
+      "observed": "point (801.6, 22.1)",
+      "passed": false,
+      "latencyMs": 4858.12,
+      "detail": "model",
+      "center": {
+        "x": 801.5999999999999,
+        "y": 22.14
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-024",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1911.48,
+      "detail": "reader"
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-024",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1911.72,
+      "detail": "local"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-024",
+      "expected": "center in annotated box",
+      "observed": "point (830.4, 118.3)",
+      "passed": false,
+      "latencyMs": 3871.2,
+      "detail": "model",
+      "center": {
+        "x": 830.4,
+        "y": 118.25999999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-030",
+      "expected": "center in annotated box",
+      "observed": "point (57.5, 492.4)",
+      "passed": true,
+      "latencyMs": 380.03,
+      "detail": "reader",
+      "center": {
+        "x": 57.50000000000001,
+        "y": 492.3529411764706
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-030",
+      "expected": "center in annotated box",
+      "observed": "point (96.0, 492.5)",
+      "passed": true,
+      "latencyMs": 1973.89,
+      "detail": "model",
+      "center": {
+        "x": 96.00000000000001,
+        "y": 492.48
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-030",
+      "expected": "center in annotated box",
+      "observed": "point (96.0, 492.5)",
+      "passed": true,
+      "latencyMs": 1974.11,
+      "detail": "model",
+      "center": {
+        "x": 96.00000000000001,
+        "y": 492.48
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-032",
+      "expected": "center in annotated box",
+      "observed": "point (607.0, 110.7)",
+      "passed": false,
+      "latencyMs": 612.88,
+      "detail": "reader",
+      "center": {
+        "x": 607,
+        "y": 110.68014705882354
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-032",
+      "expected": "center in annotated box",
+      "observed": "point (593.3, 273.2)",
+      "passed": false,
+      "latencyMs": 2210.18,
+      "detail": "model",
+      "center": {
+        "x": 593.28,
+        "y": 273.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-032",
+      "expected": "center in annotated box",
+      "observed": "point (593.3, 273.2)",
+      "passed": false,
+      "latencyMs": 2210.59,
+      "detail": "model",
+      "center": {
+        "x": 593.28,
+        "y": 273.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-033",
+      "expected": "center in annotated box",
+      "observed": "point (675.0, 373.2)",
+      "passed": true,
+      "latencyMs": 1601.01,
+      "detail": "reader",
+      "center": {
+        "x": 675,
+        "y": 373.2352941176471
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-033",
+      "expected": "center in annotated box",
+      "observed": "point (675.0, 373.2)",
+      "passed": true,
+      "latencyMs": 1601.93,
+      "detail": "local",
+      "center": {
+        "x": 675,
+        "y": 373.2352941176471
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-033",
+      "expected": "center in annotated box",
+      "observed": "point (672.0, 372.1)",
+      "passed": true,
+      "latencyMs": 3320.52,
+      "detail": "model",
+      "center": {
+        "x": 671.9999999999999,
+        "y": 372.05999999999995
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-039",
+      "expected": "center in annotated box",
+      "observed": "point (328.5, 117.6)",
+      "passed": false,
+      "latencyMs": 1210.91,
+      "detail": "reader",
+      "center": {
+        "x": 328.5,
+        "y": 117.62867647058823
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-039",
+      "expected": "center in annotated box",
+      "observed": "point (395.5, 196.6)",
+      "passed": true,
+      "latencyMs": 2787.03,
+      "detail": "model",
+      "center": {
+        "x": 395.52,
+        "y": 196.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-039",
+      "expected": "center in annotated box",
+      "observed": "point (395.5, 196.6)",
+      "passed": true,
+      "latencyMs": 2787.41,
+      "detail": "model",
+      "center": {
+        "x": 395.52,
+        "y": 196.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-046",
+      "expected": "center in annotated box",
+      "observed": "point (39.0, 35.0)",
+      "passed": true,
+      "latencyMs": 1503.39,
+      "detail": "shape",
+      "center": {
+        "x": 39,
+        "y": 35
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-046",
+      "expected": "center in annotated box",
+      "observed": "point (39.0, 35.0)",
+      "passed": true,
+      "latencyMs": 1503.56,
+      "detail": "local",
+      "center": {
+        "x": 39,
+        "y": 35
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-046",
+      "expected": "center in annotated box",
+      "observed": "point (48.0, 42.7)",
+      "passed": true,
+      "latencyMs": 3046.35,
+      "detail": "model",
+      "center": {
+        "x": 48,
+        "y": 42.660000000000004
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-048",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1323.66,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-048",
+      "expected": "center in annotated box",
+      "observed": "point (920.6, 57.2)",
+      "passed": false,
+      "latencyMs": 2927.22,
+      "detail": "model",
+      "center": {
+        "x": 920.64,
+        "y": 57.24
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-048",
+      "expected": "center in annotated box",
+      "observed": "point (920.6, 57.2)",
+      "passed": false,
+      "latencyMs": 2928.97,
+      "detail": "model",
+      "center": {
+        "x": 920.64,
+        "y": 57.24
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-056",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 509.51,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-056",
+      "expected": "center in annotated box",
+      "observed": "point (107.5, 520.6)",
+      "passed": true,
+      "latencyMs": 2278.01,
+      "detail": "model",
+      "center": {
+        "x": 107.52000000000001,
+        "y": 520.56
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-056",
+      "expected": "center in annotated box",
+      "observed": "point (107.5, 520.6)",
+      "passed": true,
+      "latencyMs": 2278.36,
+      "detail": "model",
+      "center": {
+        "x": 107.52000000000001,
+        "y": 520.56
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-057",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1885.05,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-057",
+      "expected": "center in annotated box",
+      "observed": "point (23.0, 222.5)",
+      "passed": true,
+      "latencyMs": 3613.13,
+      "detail": "model",
+      "center": {
+        "x": 23.04,
+        "y": 222.48
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-057",
+      "expected": "center in annotated box",
+      "observed": "point (23.0, 222.5)",
+      "passed": true,
+      "latencyMs": 3613.63,
+      "detail": "model",
+      "center": {
+        "x": 23.04,
+        "y": 222.48
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-059",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 536.81,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-059",
+      "expected": "center in annotated box",
+      "observed": "point (766.1, 50.8)",
+      "passed": true,
+      "latencyMs": 2183.97,
+      "detail": "model",
+      "center": {
+        "x": 766.08,
+        "y": 50.760000000000005
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-059",
+      "expected": "center in annotated box",
+      "observed": "point (766.1, 50.8)",
+      "passed": true,
+      "latencyMs": 2184.42,
+      "detail": "model",
+      "center": {
+        "x": 766.08,
+        "y": 50.760000000000005
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-064",
+      "expected": "center in annotated box",
+      "observed": "point (659.5, 371.2)",
+      "passed": false,
+      "latencyMs": 1535.65,
+      "detail": "reader",
+      "center": {
+        "x": 659.5,
+        "y": 371.25
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-064",
+      "expected": "center in annotated box",
+      "observed": "point (615.4, 370.4)",
+      "passed": false,
+      "latencyMs": 3147.58,
+      "detail": "model",
+      "center": {
+        "x": 615.36,
+        "y": 370.44
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-064",
+      "expected": "center in annotated box",
+      "observed": "point (615.4, 370.4)",
+      "passed": false,
+      "latencyMs": 3148.02,
+      "detail": "model",
+      "center": {
+        "x": 615.36,
+        "y": 370.44
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-076",
+      "expected": "center in annotated box",
+      "observed": "point (127.0, 63.5)",
+      "passed": true,
+      "latencyMs": 1258.05,
+      "detail": "shape",
+      "center": {
+        "x": 127,
+        "y": 63.5
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-076",
+      "expected": "center in annotated box",
+      "observed": "point (127.0, 63.5)",
+      "passed": true,
+      "latencyMs": 1258.1,
+      "detail": "local",
+      "center": {
+        "x": 127,
+        "y": 63.5
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-076",
+      "expected": "center in annotated box",
+      "observed": "point (127.7, 66.4)",
+      "passed": true,
+      "latencyMs": 2818.05,
+      "detail": "model",
+      "center": {
+        "x": 127.68,
+        "y": 66.42
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-079",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 516.74,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-079",
+      "expected": "center in annotated box",
+      "observed": "point (940.8, 523.3)",
+      "passed": true,
+      "latencyMs": 2061.25,
+      "detail": "model",
+      "center": {
+        "x": 940.8,
+        "y": 523.2599999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-079",
+      "expected": "center in annotated box",
+      "observed": "point (940.8, 523.3)",
+      "passed": true,
+      "latencyMs": 2061.57,
+      "detail": "model",
+      "center": {
+        "x": 940.8,
+        "y": 523.2599999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-083",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 364.57,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-083",
+      "expected": "center in annotated box",
+      "observed": "point (187.2, 42.1)",
+      "passed": true,
+      "latencyMs": 1837.42,
+      "detail": "model",
+      "center": {
+        "x": 187.2,
+        "y": 42.120000000000005
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-083",
+      "expected": "center in annotated box",
+      "observed": "point (187.2, 42.1)",
+      "passed": true,
+      "latencyMs": 1837.7,
+      "detail": "model",
+      "center": {
+        "x": 187.2,
+        "y": 42.120000000000005
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-085",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 461.4,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-085",
+      "expected": "center in annotated box",
+      "observed": "point (805.4, 465.5)",
+      "passed": true,
+      "latencyMs": 1923.54,
+      "detail": "model",
+      "center": {
+        "x": 805.4399999999999,
+        "y": 465.47999999999996
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-085",
+      "expected": "center in annotated box",
+      "observed": "point (805.4, 465.5)",
+      "passed": true,
+      "latencyMs": 1923.83,
+      "detail": "model",
+      "center": {
+        "x": 805.4399999999999,
+        "y": 465.47999999999996
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-087",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 376.36,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-087",
+      "expected": "center in annotated box",
+      "observed": "point (858.2, 414.7)",
+      "passed": true,
+      "latencyMs": 1841.37,
+      "detail": "model",
+      "center": {
+        "x": 858.24,
+        "y": 414.72
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-087",
+      "expected": "center in annotated box",
+      "observed": "point (858.2, 414.7)",
+      "passed": true,
+      "latencyMs": 1842.45,
+      "detail": "model",
+      "center": {
+        "x": 858.24,
+        "y": 414.72
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-090",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 2440.45,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-090",
+      "expected": "center in annotated box",
+      "observed": "point (197.8, 13.0)",
+      "passed": false,
+      "latencyMs": 4512.2,
+      "detail": "model",
+      "center": {
+        "x": 197.76,
+        "y": 12.96
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-090",
+      "expected": "center in annotated box",
+      "observed": "point (197.8, 13.0)",
+      "passed": false,
+      "latencyMs": 4512.87,
+      "detail": "model",
+      "center": {
+        "x": 197.76,
+        "y": 12.96
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-092",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1145.21,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-092",
+      "expected": "center in annotated box",
+      "observed": "point (848.6, 35.6)",
+      "passed": true,
+      "latencyMs": 2589.63,
+      "detail": "model",
+      "center": {
+        "x": 848.64,
+        "y": 35.64
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-092",
+      "expected": "center in annotated box",
+      "observed": "point (848.6, 35.6)",
+      "passed": true,
+      "latencyMs": 2590.01,
+      "detail": "model",
+      "center": {
+        "x": 848.64,
+        "y": 35.64
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-104",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1876.2,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-104",
+      "expected": "center in annotated box",
+      "observed": "point (28.8, 43.7)",
+      "passed": true,
+      "latencyMs": 3602.19,
+      "detail": "model",
+      "center": {
+        "x": 28.799999999999997,
+        "y": 43.74
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-104",
+      "expected": "center in annotated box",
+      "observed": "point (28.8, 43.7)",
+      "passed": true,
+      "latencyMs": 3602.97,
+      "detail": "model",
+      "center": {
+        "x": 28.799999999999997,
+        "y": 43.74
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-107",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 599.01,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-107",
+      "expected": "center in annotated box",
+      "observed": "point (929.3, 523.3)",
+      "passed": true,
+      "latencyMs": 2115.37,
+      "detail": "model",
+      "center": {
+        "x": 929.28,
+        "y": 523.2599999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-107",
+      "expected": "center in annotated box",
+      "observed": "point (929.3, 523.3)",
+      "passed": true,
+      "latencyMs": 2115.71,
+      "detail": "model",
+      "center": {
+        "x": 929.28,
+        "y": 523.2599999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-110",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 584.44,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-110",
+      "expected": "center in annotated box",
+      "observed": "point (30.7, 43.7)",
+      "passed": true,
+      "latencyMs": 2111.61,
+      "detail": "model",
+      "center": {
+        "x": 30.72,
+        "y": 43.74
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-110",
+      "expected": "center in annotated box",
+      "observed": "point (30.7, 43.7)",
+      "passed": true,
+      "latencyMs": 2111.97,
+      "detail": "model",
+      "center": {
+        "x": 30.72,
+        "y": 43.74
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-111",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 1268.69,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-111",
+      "expected": "center in annotated box",
+      "observed": "point (30.7, 413.1)",
+      "passed": true,
+      "latencyMs": 2742.28,
+      "detail": "model",
+      "center": {
+        "x": 30.72,
+        "y": 413.1
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-111",
+      "expected": "center in annotated box",
+      "observed": "point (30.7, 413.1)",
+      "passed": true,
+      "latencyMs": 2742.69,
+      "detail": "model",
+      "center": {
+        "x": 30.72,
+        "y": 413.1
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-115",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 2018.24,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-115",
+      "expected": "center in annotated box",
+      "observed": "point (32.2, 614.0)",
+      "passed": true,
+      "latencyMs": 3765.4,
+      "detail": "model",
+      "center": {
+        "x": 32.25,
+        "y": 614.045
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-115",
+      "expected": "center in annotated box",
+      "observed": "point (32.2, 614.0)",
+      "passed": true,
+      "latencyMs": 3765.81,
+      "detail": "model",
+      "center": {
+        "x": 32.25,
+        "y": 614.045
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-123",
+      "expected": "center in annotated box",
+      "observed": "point (184.0, 139.1)",
+      "passed": false,
+      "latencyMs": 1468.89,
+      "detail": "reader",
+      "center": {
+        "x": 184.03545673076923,
+        "y": 139.06406249999998
+      }
+    },
+    {
+      "suite": "Model",
+      "name": "pc-123",
+      "expected": "center in annotated box",
+      "observed": "point (168.6, 94.4)",
+      "passed": false,
+      "latencyMs": 3805.43,
+      "detail": "model",
+      "center": {
+        "x": 168.63899999999998,
+        "y": 94.42399999999999
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-123",
+      "expected": "center in annotated box",
+      "observed": "point (168.6, 94.4)",
+      "passed": false,
+      "latencyMs": 3805.8,
+      "detail": "model",
+      "center": {
+        "x": 168.63899999999998,
+        "y": 94.42399999999999
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-133",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 3221.35,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-133",
+      "expected": "center in annotated box",
+      "observed": "point (38.5, 117.8)",
+      "passed": false,
+      "latencyMs": 5096.06,
+      "detail": "model",
+      "center": {
+        "x": 38.464,
+        "y": 117.81
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-133",
+      "expected": "center in annotated box",
+      "observed": "point (38.5, 117.8)",
+      "passed": false,
+      "latencyMs": 5096.8,
+      "detail": "model",
+      "center": {
+        "x": 38.464,
+        "y": 117.81
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-138",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 239.94,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-138",
+      "expected": "center in annotated box",
+      "observed": "point (18.1, 15.7)",
+      "passed": true,
+      "latencyMs": 2276.84,
+      "detail": "model",
+      "center": {
+        "x": 18.1,
+        "y": 15.65
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-138",
+      "expected": "center in annotated box",
+      "observed": "point (18.1, 15.7)",
+      "passed": true,
+      "latencyMs": 2277.85,
+      "detail": "model",
+      "center": {
+        "x": 18.1,
+        "y": 15.65
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-139",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 212.2,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-139",
+      "expected": "center in annotated box",
+      "observed": "point (233.1, 297.3)",
+      "passed": true,
+      "latencyMs": 9619.05,
+      "detail": "model",
+      "center": {
+        "x": 233.12800000000001,
+        "y": 297.34999999999997
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-139",
+      "expected": "center in annotated box",
+      "observed": "point (233.1, 297.3)",
+      "passed": true,
+      "latencyMs": 9619.41,
+      "detail": "model",
+      "center": {
+        "x": 233.12800000000001,
+        "y": 297.34999999999997
+      }
+    },
+    {
+      "suite": "Local",
+      "name": "pc-148",
+      "expected": "center in annotated box",
+      "observed": "abstain (Wait)",
+      "passed": false,
+      "latencyMs": 3243.83,
+      "detail": "reader"
+    },
+    {
+      "suite": "Model",
+      "name": "pc-148",
+      "expected": "center in annotated box",
+      "observed": "point (545.7, 892.9)",
+      "passed": true,
+      "latencyMs": 5400.38,
+      "detail": "model",
+      "center": {
+        "x": 545.708,
+        "y": 892.904
+      }
+    },
+    {
+      "suite": "Hybrid",
+      "name": "pc-148",
+      "expected": "center in annotated box",
+      "observed": "point (545.7, 892.9)",
+      "passed": true,
+      "latencyMs": 5400.67,
+      "detail": "model",
+      "center": {
+        "x": 545.708,
+        "y": 892.904
+      }
+    }
+  ],
+  "notes": [
+    "Local · 6/37 correct · 6 wrong · 25 abstain · 12 pointers",
+    "Hybrid · 28/37 correct · 8 wrong · 1 abstain · 36 pointers",
+    "Model · 27/37 correct · 10 wrong · 0 abstain · 37 pointers",
+    "Hybrid local decisions 6/37. Model requests 37 including restored records. Restored predictions 0.",
+    "Timed calls only, including JPEG. First 5206 ms, p50 1622 ms, p95 5206 ms.",
+    "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+    "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+  ],
+  "failed": false
+}

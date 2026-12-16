@@ -32,7 +32,11 @@ Select a window in SkyGuide, type `Find “Crop”`, `Where is the undo button?`
 
 ## What runs on your PC
 
-The default coach combines the included OCR models, Windows accessibility names and icon shape matching. An optional **GUI-Owl** package (~1.58 GB) can suggest a point for unresolved requests on the local CPU. Inference may take tens of seconds. Check the tooltip before acting. Small professional icons, duplicated controls and separate pop-up windows can be difficult. The [icon study](docs/ICON_STUDY.md) counts misses and abstentions.
+The default coach combines the included OCR models, Windows accessibility names and icon shape matching. For unresolved requests you can add **GUI-Owl** or **Qwen3-VL** locally (~1.58 GB per pack). Compatible GPUs can use Vulkan. CPU inference may take tens of seconds.
+
+On 37 ScreenSpot-v2 Windows icon requests, the original coach hit 3 targets. The new default hit 6, with 6 wrong pointers and 25 abstentions. With GUI-Owl it hit **28 of 37**, with 8 wrong pointers and one abstention. With Qwen3-VL it hit 24, with 12 wrong pointers and one abstention. Check the tooltip before acting, especially on dense toolbars. See the [icon study](docs/ICON_STUDY.md) for the separate professional software test.
+
+On 64 separate ScreenSpot-Pro Windows screenshots, the GUI-Owl hybrid hit just 2 targets with English instructions and 1 with Chinese instructions. Avoid relying on pointers for small professional controls.
 
 Speech recognition and synthesis run locally. You can install a separate Mandarin speech pack (~82 MB) or type instead. Continuous conversation takes turns. For broader questions, configure an OpenAI or compatible vision endpoint. External requests require your approval and the service may retain data or charge fees. Hide private information first.
 

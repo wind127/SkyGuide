@@ -13,7 +13,13 @@
 7. [LessonSession](../src/SkyGuide.Core/LessonSession.cs) 给每次观察一个序号和取消令牌。下一帧、追问、暂停、结束都会使旧序号失效。请求返回后还要再次检查当前窗口和序号。即使服务没有响应取消，过期建议也不会替换新结果。
 8. [Annotation](../src/SkyGuide.Core/Geometry.cs) 将归一化框映射到屏幕像素，再换算为 WPF 逻辑像素。四个候选位置会避开目标和助手面板。空间太小时只画框。独立的 [透明窗口](../src/SkyGuide.Desktop/Views/Overlay.cs) 使用不激活、分层与鼠标穿透样式，文字与箭头由 [GuideInk](../src/SkyGuide.Desktop/Views/GuideInk.cs) 绘制。
 
-## 模型约定
+## 本机图标定位
+
+[IconReader](../src/SkyGuide.Desktop/Platform/IconReader.cs) 从中英文请求提取目标，核对可访问名称、可见文字和标题栏，必要时再找轮廓。[IconLocator](../src/SkyGuide.Core/IconLocator.cs) 对比归一化图形与 [IconAtlas](../src/SkyGuide.Desktop/Platform/IconAtlas.cs) 中的 Segoe 和 Lucide 模板。出现多个难以区分的候选时，本地匹配可以放弃指示。
+
+选择图标增强后，[GrounderPack](../src/SkyGuide.Desktop/Platform/GrounderPack.cs) 校验本机模型、投影器和运行库。[LocalGrounder](../src/SkyGuide.Desktop/Platform/LocalGrounder.cs) 按需启动绑定回环地址的推理进程，使用临时凭据和 Windows 作业对象管理生命周期。[PointCoach](../src/SkyGuide.Core/PointCoach.cs) 只发送一张图与当前目标。模型只能回答 0 到 1000 之间的二维位置或空值，结果仍需检查。详见[图标评测](ICON_STUDY.md)。
+
+## 开放式问答模型约定
 
 协议使用 Chat Completions。每个请求只有系统消息和当前问题消息，无工具定义。用户消息含有限的上下文、识别出的标签和可选 JPEG。当前问题放在背景材料之后。启用结构化输出时，控件名称被限制在当前可见文字中，包含空值。
 

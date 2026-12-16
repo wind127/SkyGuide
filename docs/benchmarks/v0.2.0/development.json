@@ -1,0 +1,166 @@
+{
+  "owl-p2-dev": {
+    "environment": {
+      "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+      "Windows OCR": "zh-Hans-CN",
+      "Local reader": "PP-OCRv4",
+      "Verified worker startup": "21.22 s",
+      "Dataset": "ScreenSpot-v2 Windows · dev · 26 icons",
+      "Point model": "GUI-Owl-1.5-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 CPU · 128-384 · point-2 · loopback only"
+    },
+    "stats": [
+      {
+        "suite": "Local",
+        "hits": 19,
+        "total": 26,
+        "p50ms": 552.08,
+        "p95ms": 1755.79
+      },
+      {
+        "suite": "Hybrid",
+        "hits": 24,
+        "total": 26,
+        "p50ms": 807.8,
+        "p95ms": 29852.29
+      },
+      {
+        "suite": "Model",
+        "hits": 17,
+        "total": 26,
+        "p50ms": 25504.18,
+        "p95ms": 34017.62
+      }
+    ],
+    "notes": [
+      "Local · 19/26 correct · 0 wrong · 7 abstain · 19 pointers",
+      "Hybrid · 24/26 correct · 1 wrong · 1 abstain · 25 pointers",
+      "Model · 17/26 correct · 8 wrong · 1 abstain · 25 pointers",
+      "Hybrid local decisions 20/26. Model requests 25 including restored records. Restored predictions 0.",
+      "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+      "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+    ]
+  },
+  "owl-p2-compact": {
+    "environment": {
+      "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+      "Windows OCR": "zh-Hans-CN",
+      "Local reader": "PP-OCRv4",
+      "Verified worker startup": "15.29 s",
+      "Dataset": "ScreenSpot-v2 Windows · dev · 26 icons",
+      "Point model": "GUI-Owl-1.5-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 CPU · 128-256 · point-2 · loopback only"
+    },
+    "stats": [
+      {
+        "suite": "Local",
+        "hits": 19,
+        "total": 26,
+        "p50ms": 521.75,
+        "p95ms": 1815.74
+      },
+      {
+        "suite": "Hybrid",
+        "hits": 23,
+        "total": 26,
+        "p50ms": 882.9,
+        "p95ms": 24349.48
+      },
+      {
+        "suite": "Model",
+        "hits": 15,
+        "total": 26,
+        "p50ms": 17247.39,
+        "p95ms": 24630.85
+      }
+    ],
+    "notes": [
+      "Local · 19/26 correct · 0 wrong · 7 abstain · 19 pointers",
+      "Hybrid · 23/26 correct · 2 wrong · 1 abstain · 25 pointers",
+      "Model · 15/26 correct · 10 wrong · 1 abstain · 25 pointers",
+      "Hybrid local decisions 20/26. Model requests 25 including restored records. Restored predictions 0.",
+      "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+      "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+    ]
+  },
+  "owl-p2-balanced": {
+    "environment": {
+      "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+      "Windows OCR": "zh-Hans-CN",
+      "Local reader": "PP-OCRv4",
+      "Verified worker startup": "33.31 s",
+      "Dataset": "ScreenSpot-v2 Windows · dev · 26 icons",
+      "Point model": "GUI-Owl-1.5-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 CPU · 256-640 · point-2 · loopback only"
+    },
+    "stats": [
+      {
+        "suite": "Local",
+        "hits": 19,
+        "total": 26,
+        "p50ms": 643.62,
+        "p95ms": 2250.07
+      },
+      {
+        "suite": "Hybrid",
+        "hits": 23,
+        "total": 26,
+        "p50ms": 792.76,
+        "p95ms": 45586.29
+      },
+      {
+        "suite": "Model",
+        "hits": 17,
+        "total": 26,
+        "p50ms": 37866.68,
+        "p95ms": 58480.12
+      }
+    ],
+    "notes": [
+      "Local · 19/26 correct · 0 wrong · 7 abstain · 19 pointers",
+      "Hybrid · 23/26 correct · 2 wrong · 1 abstain · 25 pointers",
+      "Model · 17/26 correct · 8 wrong · 1 abstain · 25 pointers",
+      "Hybrid local decisions 20/26. Model requests 25 including restored records. Restored predictions 0.",
+      "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+      "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+    ]
+  },
+  "qwen-p2-dev": {
+    "environment": {
+      "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+      "Windows OCR": "zh-Hans-CN",
+      "Local reader": "PP-OCRv4",
+      "Verified worker startup": "28.85 s",
+      "Dataset": "ScreenSpot-v2 Windows · dev · 26 icons",
+      "Point model": "Qwen3-VL-2B-Instruct · Q4_K_M / Q8_0 · llama.cpp b13361 CPU · 128-384 · point-2 · loopback only"
+    },
+    "stats": [
+      {
+        "suite": "Local",
+        "hits": 19,
+        "total": 26,
+        "p50ms": 592.64,
+        "p95ms": 2394.62
+      },
+      {
+        "suite": "Hybrid",
+        "hits": 24,
+        "total": 26,
+        "p50ms": 837.09,
+        "p95ms": 48912.42
+      },
+      {
+        "suite": "Model",
+        "hits": 22,
+        "total": 26,
+        "p50ms": 34011.6,
+        "p95ms": 69852.06
+      }
+    ],
+    "notes": [
+      "Local · 19/26 correct · 0 wrong · 7 abstain · 19 pointers",
+      "Hybrid · 24/26 correct · 1 wrong · 1 abstain · 25 pointers",
+      "Model · 22/26 correct · 3 wrong · 1 abstain · 25 pointers",
+      "Hybrid local decisions 20/26. Model requests 25 including restored records. Restored predictions 0.",
+      "Paired run. The same single model response is reused when hybrid requires vision. Hybrid timings are estimated from local routing plus that request.",
+      "Timers begin at the decoded frame and include local OCR for privacy, plus any JPEG encoding and inference. No UI Automation, actions or live screens. Reviews count as abstentions."
+    ]
+  }
+}
