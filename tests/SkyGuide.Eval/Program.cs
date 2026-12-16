@@ -52,7 +52,8 @@ internal static class Program
         if (suite == "icons")
             await PointAudit.Run(report, Option("--input"), Option("--split") ?? "dev", Option("--model-url"),
                 Option("--model-name"), args.Contains("--hybrid-only"), args.Contains("--resume"), args.Contains("--inspect"),
-                Option("--provider"), Option("--model-folder") ?? ".local/grounders", Option("--resolution") ?? "standard");
+                Option("--provider"), Option("--model-folder") ?? ".local/grounders", Option("--resolution") ?? "standard",
+                args.Contains("--vulkan"));
         if (suite == "screenspot")
         {
             if (args.Contains("--model-url")) throw new ArgumentException("The public benchmark is local-only.");

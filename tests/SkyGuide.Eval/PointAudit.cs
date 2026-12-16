@@ -19,12 +19,6 @@ internal static class PointAudit
     private sealed record Prediction(Box? At, string Status, double Ms, bool Called);
     private sealed record Checkpoint(string Key, Prediction Result);
     private sealed record Case(string Name, Item Item, string Digest);
-    private const string QwenRepo = "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/";
-    private static readonly GrounderPack.ModelFiles Qwen = new("Qwen3-VL-2B-Instruct",
-        new("Qwen3VL-2B-Instruct-Q4_K_M.gguf", QwenRepo + "Qwen3VL-2B-Instruct-Q4_K_M.gguf", 1107409952,
-            "089D75C52F4B7FFC56BA998FFC50AAE89FCAFC755F9E7208AACCA281DCA6C2AE"),
-        new("mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf", QwenRepo + "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf", 445053216,
-            "F9A68FABBA69C3B81E153367B2C7521030B0FA8BB0DE400C9599C8E6725F9C82"));
 
     private static async Task<Case[]> Load(string dir, string split, bool pro)
     {
@@ -66,7 +60,7 @@ internal static class PointAudit
     }
 
     public static async Task Run(Report report, string? folder, string split, string? endpoint, string? model,
-        bool hybridOnly, bool resume, bool inspect, string? provider, string modelFolder, string resolution)
+        bool hybridOnly, bool resume, bool inspect, string? provider, string modelFolder, string resolution, bool vulkan)
     {
         if (split is not ("dev" or "test" or "pro" or "pro-zh" or "apps") || inspect && split != "dev")
             throw new ArgumentException("Use dev, test, pro, pro-zh or apps. --inspect is for dev only.");
@@ -80,7 +74,7 @@ internal static class PointAudit
         var cases = await Load(folder, split, pro);
         var files = provider switch
         {
-            "owl" => GrounderPack.Default, "qwen" => Qwen, null => null,
+            "owl" => GrounderPack.Default, "qwen" => GrounderPack.Qwen, null => null,
             _ => throw new ArgumentException("Use --provider owl or qwen.")
         };
         var (min, max) = resolution switch
@@ -97,7 +91,8 @@ internal static class PointAudit
             PointCoach? coach = null;
             if (files != null)
             {
-                model = files.Alias + $" · Q4_K_M / Q8_0 · llama.cpp b13361 CPU · {min}-{max}";
+                files = files with { Vulkan = vulkan };
+                model = files.Alias + $" · Q4_K_M / Q8_0 · llama.cpp b13361 {(vulkan ? "Vulkan" : "CPU")} · {min}-{max}";
                 var watch = Stopwatch.StartNew();
                 worker = new LocalGrounder(modelFolder, files, min, max);
                 if (!hybridOnly)

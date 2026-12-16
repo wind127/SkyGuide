@@ -10,7 +10,7 @@ using SkyGuide.Core;
 
 namespace SkyGuide.Desktop.Platform;
 
-/// <summary>One optional, verified CPU worker per lesson. There is no shell and no user-provided executable or arguments.</summary>
+/// <summary>One optional, verified worker per lesson. No shell or user-provided executable or arguments.</summary>
 internal sealed class LocalGrounder : ICoach, IDisposable
 {
     private static readonly HttpClient Http = new(new HttpClientHandler
@@ -87,7 +87,7 @@ internal sealed class LocalGrounder : ICoach, IDisposable
         [
             "--model", Path.GetFullPath(Path.Combine(_folder, _model.Language.Name)),
             "--mmproj", Path.GetFullPath(Path.Combine(_folder, _model.Vision.Name)),
-            "--alias", _model.Alias, "-c", "4096", "-np", "1", "-ngl", "0", "-t", "3",
+            "--alias", _model.Alias, "-c", "4096", "-np", "1", "-ngl", _model.Vulkan ? "99" : "0", "-t", "3",
             "--threads-batch", "4", "--threads-http", "2", "--flash-attn", "on", "--cache-ram", "0", "--no-webui", "--no-slots",
             "--host", "127.0.0.1", "--port", port.ToString(System.Globalization.CultureInfo.InvariantCulture),
             "--reasoning", "off", "--image-min-tokens", _minTokens.ToString(System.Globalization.CultureInfo.InvariantCulture),
@@ -98,7 +98,9 @@ internal sealed class LocalGrounder : ICoach, IDisposable
         var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _worker.StartInfo = info;
         _worker.EnableRaisingEvents = true;
-        _worker.Exited += (_, _) => ready.TrySetException(new CoachException("本机视觉服务没有启动，请检查内存或重装增强包。"));
+        _worker.Exited += (_, _) => ready.TrySetException(new CoachException(_model.Vulkan ?
+            "显卡模式启动失败。请关闭 Vulkan 加速，下载 CPU 运行库后再试。" :
+            "本机视觉服务没有启动，请检查内存或重装增强包。"));
         // Trust readiness from this exact worker, never a different listener already using the port.
         _worker.ErrorDataReceived += (_, e) =>
         {

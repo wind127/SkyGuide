@@ -141,9 +141,9 @@ public partial class MainWindow : Window
     private void UpdateDisclosure()
     {
         var model = _options.Model;
-        if (_options.BuiltinVision || model?.PointOnly == true)
+        if (_options.Worker != null || model?.PointOnly == true)
         {
-            string source = _options.BuiltinVision ? "本机 GUI-Owl" : model!.Endpoint.Authority;
+            string source = _options.Worker != null ? _options.WorkerName : model!.Endpoint.Authority;
             EngineSummary.Text = $"图标增强 · {source}";
             Consent.Visibility = Visibility.Visible;
             Consent.IsChecked = false;
@@ -340,7 +340,7 @@ public partial class MainWindow : Window
     {
         if (_lesson == null) return;
         string mode = _lesson.ModelEnabled
-            ? $"{_options.Model?.Endpoint.Host ?? "本机 GUI-Owl"} · 剩余 {_lesson.Remaining} 次" : "本机处理";
+            ? $"{_options.Model?.Endpoint.Host ?? _options.WorkerName} · 剩余 {_lesson.Remaining} 次" : "本机处理";
         if (!ShowInTaskbar)
         {
             SessionNote.Text = mode;

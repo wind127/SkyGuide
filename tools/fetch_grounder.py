@@ -105,22 +105,26 @@ def download(folder, repo, revision, name, size, digest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=MODELS, default="owl")
+    parser.add_argument("--vulkan", action="store_true", help="Use the pinned Vulkan build for the GPU comparison")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / ".local" / "grounders")
     args = parser.parse_args()
     repo, revision, files = MODELS[args.model]
     args.out.mkdir(exist_ok=True, parents=True)
-    runtime = args.out / RUNTIME
+    filename, size, digest = ("llama-b13361-bin-win-vulkan-x64.zip", 30597316,
+                              "987b5fc2058fdbefac6cd17eeafb3cc64304ecb3a9a829ea9f1f3b88ed7467e4") if args.vulkan else (
+                                  RUNTIME, 27350584, RUNTIME_HASH)
+    runtime = args.out / filename
     if not runtime.exists():
-        url = "https://github.com/ggml-org/llama.cpp/releases/download/b13361/" + RUNTIME
+        url = "https://github.com/ggml-org/llama.cpp/releases/download/b13361/" + filename
         with urlopen(Request(url, headers={"User-Agent": "SkyGuide-Eval/0.2"}), timeout=180) as response:
-            raw = response.read(27350585)
-        if len(raw) != 27350584 or hashlib.sha256(raw).hexdigest() != RUNTIME_HASH:
+            raw = response.read(size + 1)
+        if len(raw) != size or hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError("Unexpected llama.cpp archive")
         with runtime.open("xb") as f:
             f.write(raw)
-    if checksum(runtime) != RUNTIME_HASH:
-        raise ValueError("CPU archive failed SHA-256 verification")
-    print(f"Verified {RUNTIME}", flush=True)
+    if checksum(runtime) != digest:
+        raise ValueError("Runtime archive failed SHA-256 verification")
+    print(f"Verified {filename}", flush=True)
     for metadata in files:
         download(args.out, repo, revision, *metadata)
 

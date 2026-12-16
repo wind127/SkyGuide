@@ -9,12 +9,14 @@
     <TextBlock x:Name="LocalDescription" Text="离线查找控件、文字和常见图标。可试「播放下一首」或「帮我找齿轮图标」。陌生图标可选图标增强。"
                Style="{StaticResource Small}" Margin="0,7,0,0"/>
     <StackPanel x:Name="GrounderOptions" Visibility="Collapsed">
-      <TextBlock Text="先用本地文字、控件名和图标形状匹配。找不到时，在本机运行 GUI-Owl 视觉模型，给出一个可能的位置。"
+        <TextBlock Text="先找文字、控件名和图标轮廓。找不到时，让所选模型在本机看图定位。"
                  Style="{StaticResource Small}" Margin="0,8,0,6"/>
+        <ComboBox x:Name="GrounderChoice" AutomationProperties.Name="本机定位模型" Margin="0,2,0,8"/>
+        <CheckBox x:Name="UseVulkan" Content="使用 Vulkan 显卡加速" Margin="0,2,0,3"/>
       <Button x:Name="InstallGrounder" HorizontalAlignment="Left" Style="{StaticResource Link}"
               Click="GetGrounder" Padding="0,6" Content="下载图标增强包（约 1.58 GB）"/>
       <TextBlock x:Name="GrounderStatus" Style="{StaticResource Small}"/>
-      <TextBlock Text="从 Hugging Face 和 GitHub 下载模型及 llama.cpp CPU 运行库。校验后，仅在需要时启动。推理可能要几十秒，暂停后释放内存。开放式问答请用通用视觉模型。"
+        <TextBlock Text="从 Hugging Face 和 GitHub 按需下载模型和运行库。每种模型约 1.58 GB，切换加速方式只需补齐运行库。CPU 可能需要几十秒。显卡模式需兼容 Vulkan，失败时可改用 CPU。"
                  Style="{StaticResource Small}" Margin="0,5,0,0"/>
     </StackPanel>
     <StackPanel x:Name="RemoteOptions" Visibility="Collapsed">

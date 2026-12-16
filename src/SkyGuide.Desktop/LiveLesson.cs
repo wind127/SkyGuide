@@ -29,7 +29,8 @@ internal sealed class LiveLesson : IDisposable
     }) { Timeout = TimeSpan.FromSeconds(150) };
 
     private readonly ICoach? _coach;
-    private readonly bool _builtin;
+    private readonly GrounderPack.ModelFiles? _workerFiles;
+    private bool _builtin => _workerFiles != null;
     private bool PointOnly => _builtin || _model?.PointOnly == true;
     private LocalGrounder? _worker;
     private readonly CoachRouter _router = new();
@@ -69,7 +70,7 @@ internal sealed class LiveLesson : IDisposable
         if (practice == null)
         {
             _model = options.Model;
-            _builtin = options.BuiltinVision;
+            _workerFiles = options.Worker;
             _reader = new(options.Ocr);
         }
         else practice.Updated += PracticeChanged;
@@ -332,7 +333,7 @@ internal sealed class LiveLesson : IDisposable
                 }
                 Status?.Invoke(PointOnly ? "本机定位中，可随时暂停" : "正在询问模型");
                 _lastModelCall = _clock.Elapsed;
-                ICoach coach = _builtin ? _worker ??= new LocalGrounder() : _coach!;
+                ICoach coach = _builtin ? _worker ??= new LocalGrounder(model: _workerFiles) : _coach!;
                 guidance = await coach.AdviseAsync(observation.Lesson, scene, ct);
             }
             if (!_session.IsCurrent(observation) || !Ready()) return;

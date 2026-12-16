@@ -6,7 +6,7 @@ using SkyGuide.Core;
 
 namespace SkyGuide.Desktop.Platform;
 
-/// <summary>Optional, version-pinned CPU model. Never touched by the default offline mode.</summary>
+/// <summary>Optional, version-pinned models. Never touched by the default offline mode.</summary>
 internal static class GrounderPack
 {
     public const string Model = "GUI-Owl-1.5-2B-Instruct";
@@ -18,7 +18,10 @@ internal static class GrounderPack
     public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "SkyGuide", "models", "owl-1.5-2b-b13361");
     internal sealed record Part(string Name, string Source, long Length, string Hash);
-    internal sealed record ModelFiles(string Alias, Part Language, Part Vision);
+    internal sealed record ModelFiles(string Alias, Part Language, Part Vision, bool Vulkan = false);
+    private const string GpuRuntime = "llama-b13361-bin-win-vulkan-x64.zip";
+    private static readonly Part Vulkan = new(GpuRuntime, Binaries + GpuRuntime, 30597316,
+        "987B5FC2058FDBEFAC6CD17EEAFB3CC64304ECB3A9A829EA9F1F3B88ED7467E4");
 
     private static readonly Part[] Parts =
     [
@@ -31,20 +34,26 @@ internal static class GrounderPack
     ];
 
     public static readonly ModelFiles Default = new(Model, Parts[1], Parts[2]);
+    private const string QwenRepo = "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/";
+    public static readonly ModelFiles Qwen = new("Qwen3-VL-2B-Instruct",
+        new("Qwen3VL-2B-Instruct-Q4_K_M.gguf", QwenRepo + "Qwen3VL-2B-Instruct-Q4_K_M.gguf", 1107409952,
+            "089D75C52F4B7FFC56BA998FFC50AAE89FCAFC755F9E7208AACCA281DCA6C2AE"),
+        new("mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf", QwenRepo + "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf", 445053216,
+            "F9A68FABBA69C3B81E153367B2C7521030B0FA8BB0DE400C9599C8E6725F9C82"));
 
-    public static bool Installed => Available(Folder);
     internal static bool Available(string folder, ModelFiles? model = null) =>
         Required(model ?? Default).All(p => new FileInfo(Path.Combine(folder, p.Name)) is { Exists: true } file && file.Length == p.Length);
 
-    internal static Part[] Required(ModelFiles model) => [Parts[0], model.Language, model.Vision];
+    internal static Part[] Required(ModelFiles model) => [model.Vulkan ? Vulkan : Parts[0], model.Language, model.Vision];
 
     // Each part resumes independently. Final hashes are also verified at launch, with read locks held.
-    internal static async Task DownloadAsync(string folder, IProgress<int> progress, CancellationToken ct)
+    internal static async Task DownloadAsync(string folder, ModelFiles model, IProgress<int> progress, CancellationToken ct)
     {
         Directory.CreateDirectory(folder);
-        long total = Parts.Sum(p => p.Length), offset = 0;
+        var parts = Required(model);
+        long total = parts.Sum(p => p.Length), offset = 0;
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(4) };
-        foreach (var part in Parts)
+        foreach (var part in parts)
         {
             string path = Path.Combine(folder, part.Name), partial = path + ".partial";
             if (File.Exists(path) && await IsValid(path, part, ct))
@@ -91,6 +100,7 @@ internal static class GrounderPack
         using var zip = new ZipArchive(locks[0], ZipArchiveMode.Read, leaveOpen: true);
         string[] binaries = ["llama-server.exe", "llama-server-impl.dll", "llama.dll", "llama-common.dll",
             "ggml.dll", "ggml-base.dll", "libomp.dll", "mtmd.dll"];
+        if (model.Vulkan) binaries = [.. binaries, "ggml-vulkan.dll"];
         foreach (var entry in zip.Entries)
         {
             if (entry.FullName != entry.Name || Path.GetFileName(entry.Name) != entry.Name) continue;
@@ -105,6 +115,6 @@ internal static class GrounderPack
             }
             locks.Add(File.OpenRead(path));
         }
-        if (binaries.Any(b => !File.Exists(Path.Combine(output, b)))) throw new InvalidDataException("Incomplete CPU runtime.");
+        if (binaries.Any(b => !File.Exists(Path.Combine(output, b)))) throw new InvalidDataException("Incomplete model runtime.");
     }
 }

@@ -8,7 +8,9 @@ namespace SkyGuide.Desktop.Views;
 internal sealed class Preferences
 {
     public VisionOptions? Model { get; init; }
-    public bool BuiltinVision { get; init; }
+    public GrounderPack.ModelFiles? Worker { get; init; }
+    public string WorkerName => "本机 " + (Worker?.Alias == GrounderPack.Qwen.Alias ? "Qwen3-VL" : "GUI-Owl") +
+        (Worker?.Vulkan == true ? " · Vulkan" : " · CPU");
     public string? Ocr { get; init; }
     public string? SpeechCulture { get; init; }
     public bool Enhanced { get; init; }
@@ -28,15 +30,20 @@ public partial class SettingsPanel : UserControl
     public SettingsPanel()
     {
         InitializeComponent();
-        EngineChoice.ItemsSource = new[] { "本地指导 · 无需密钥", "图标增强 · 本机 GUI-Owl", "OpenAI 视觉模型",
+        EngineChoice.ItemsSource = new[] { "本地指导 · 无需密钥", "图标增强 · 本机模型", "OpenAI 视觉模型",
             "兼容 Chat Completions 的模型", "自定义本机定位服务" };
         Address.TextChanged += (_, _) => Secret.Clear();
+        GrounderChoice.ItemsSource = new[] { "GUI-Owl 1.5 · 2B", "Qwen3-VL · 2B" };
+        GrounderChoice.SelectionChanged += (_, _) => ShowGrounder();
+        UseVulkan.Click += (_, _) => ShowGrounder();
     }
 
     internal void Open(Preferences preferences)
     {
-        EngineChoice.SelectedIndex = preferences.BuiltinVision ? 1 : preferences.Model == null ? 0 :
+        EngineChoice.SelectedIndex = preferences.Worker != null ? 1 : preferences.Model == null ? 0 :
             preferences.Model.PointOnly ? 4 : preferences.Model.IsOpenAi ? 2 : 3;
+        GrounderChoice.SelectedIndex = preferences.Worker?.Alias == GrounderPack.Qwen.Alias ? 1 : 0;
+        UseVulkan.IsChecked = preferences.Worker?.Vulkan == true;
         ShowGrounder();
         if (preferences.Model is { } model)
         {
@@ -83,9 +90,12 @@ public partial class SettingsPanel : UserControl
         Images.IsChecked = true;
     }
 
+    private GrounderPack.ModelFiles SelectedWorker => (GrounderChoice.SelectedIndex == 1
+        ? GrounderPack.Qwen : GrounderPack.Default) with { Vulkan = UseVulkan.IsChecked == true };
+
     private void ShowGrounder()
     {
-        bool ready = GrounderPack.Installed;
+        bool ready = GrounderPack.Available(GrounderPack.Folder, SelectedWorker);
         InstallGrounder.Content = ready ? "重新检查图标增强包" : "下载图标增强包（约 1.58 GB）";
         GrounderStatus.Text = ready ? "增强包已就绪，点「应用设置」启用。" : "无需密钥，下载可暂停后续传。";
     }
@@ -94,7 +104,7 @@ public partial class SettingsPanel : UserControl
     {
         if (_download != null) { _download.Cancel(); return; }
         var source = _download = new();
-        Install.IsEnabled = EngineChoice.IsEnabled = false;
+        GrounderChoice.IsEnabled = UseVulkan.IsEnabled = Install.IsEnabled = EngineChoice.IsEnabled = false;
         try
         {
             InstallGrounder.Content = "正在连接… 点击取消";
@@ -103,7 +113,7 @@ public partial class SettingsPanel : UserControl
             {
                 if (_download == source) InstallGrounder.Content = $"已下载 {p}% · 点击取消";
             });
-            await GrounderPack.DownloadAsync(GrounderPack.Folder, progress, source.Token);
+            await GrounderPack.DownloadAsync(GrounderPack.Folder, SelectedWorker, progress, source.Token);
             ShowGrounder();
         }
         catch (OperationCanceledException) when (source.IsCancellationRequested)
@@ -120,7 +130,7 @@ public partial class SettingsPanel : UserControl
         {
             source.Dispose();
             _download = null;
-            Install.IsEnabled = EngineChoice.IsEnabled = true;
+            GrounderChoice.IsEnabled = UseVulkan.IsEnabled = Install.IsEnabled = EngineChoice.IsEnabled = true;
         }
     }
 
@@ -178,14 +188,15 @@ public partial class SettingsPanel : UserControl
         if (_download != null) { Notice?.Invoke("请等待下载完成，或点击下载进度取消。"); return; }
         bool builtin = EngineChoice.SelectedIndex == 1;
         bool point = EngineChoice.SelectedIndex == 4;
-        if (builtin && !GrounderPack.Installed) { Notice?.Invoke("请先下载图标增强包，或选择本地指导。"); return; }
+        if (builtin && !GrounderPack.Available(GrounderPack.Folder, SelectedWorker))
+        { Notice?.Invoke("请先下载图标增强包，或选择本地指导。"); return; }
         try
         {
             var preferences = new Preferences
             {
                 Model = EngineChoice.SelectedIndex <= 1 ? null : new VisionOptions(Address.Text, Model.Text, Secret.Password,
                     point || Images.IsChecked == true, !point && Structured.IsChecked == true, point),
-                BuiltinVision = builtin,
+                Worker = builtin ? SelectedWorker : null,
                 Ocr = OcrChoice.SelectedIndex <= 0 ? null : OcrChoice.SelectedItem as string,
                 SpeechCulture = VoiceChoice.SelectedIndex <= 0 ? null : VoiceChoice.SelectedItem as string,
                 Enhanced = VoiceChoice.SelectedItem as string == Pack,
