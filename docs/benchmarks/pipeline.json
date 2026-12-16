@@ -1,0 +1,68 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4"
+  },
+  "stats": [
+    {
+      "suite": "Window pipeline",
+      "hits": 5,
+      "total": 5,
+      "p50ms": 1739.95,
+      "p95ms": 3522.18
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Window pipeline",
+      "name": "01-open",
+      "expected": "导出",
+      "observed": "选择「导出」",
+      "passed": true,
+      "latencyMs": 3522.18,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "02-format",
+      "expected": "PNG",
+      "observed": "选择「PNG」",
+      "passed": true,
+      "latencyMs": 1962.98,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出选项 | 图片格式 | PNG | JPG | 请选择上方的图片格式 | 确认格式 | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "03-recovery",
+      "expected": "PNG",
+      "observed": "请把 JPG 改为 PNG",
+      "passed": true,
+      "latencyMs": 1739.95,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出选项 | 图片格式 | JPG | PNG | 晴空与湖jpg | 800 × 500 | 导出为 JPG | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "04-confirm",
+      "expected": "导出为 PNG",
+      "observed": "选择「导出为 PNG」",
+      "passed": true,
+      "latencyMs": 1610.71,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出选项 | 图片格式 | PNG | JPG | 晴空与湖.png | 800 × 500 | 导出为 PNG | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "05-finish",
+      "expected": "Done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 1667.05,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出成功 | 晴空与湖.png·演练完成，没有生成实际文件 | 练习画布不会写入文件或连接网络 | 重新练习"
+    }
+  ],
+  "notes": [
+    "Window pipeline samples the evaluator's own WPF window via Windows Graphics Capture every 230 ms. Inference uses real captured pixels, the frame gate, local OCR and planner, without accessibility labels. Latency includes sample delay, settling, OCR, routing and rendering to a bitmap. It excludes physical display scanout and user reaction time.",
+    "Strict checks passed."
+  ],
+  "failed": false
+}

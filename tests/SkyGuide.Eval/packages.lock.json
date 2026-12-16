@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows10.0.19041": {
+      "Microsoft.ML.OnnxRuntime.Managed": {
+        "type": "Transitive",
+        "resolved": "1.28.0",
+        "contentHash": "4ecKjwASHhAZXczK/xm5KU6MdvoIGfMd23UAwDbM9vfcfgqZgNqvFWPZPT0Elc1wu5vXWs2Kij1ZBmHCcv1UlA==",
+        "dependencies": {
+          "System.Numerics.Tensors": "9.0.0"
+        }
+      },
+      "NAudio.Core": {
+        "type": "Transitive",
+        "resolved": "2.2.1",
+        "contentHash": "GgkdP6K/7FqXFo7uHvoqGZTJvW4z8g2IffhOO4JHaLzKCdDOUEzVKtveoZkCuUX8eV2HAINqi7VFqlFndrnz/g=="
+      },
+      "NAudio.WinMM": {
+        "type": "Transitive",
+        "resolved": "2.2.1",
+        "contentHash": "xFHRFwH4x6aq3IxRbewvO33ugJRvZFEOfO62i7uQJRUNW2cnu6BeBTHUS0JD5KBucZbHZaYqxQG8dwZ47ezQuQ==",
+        "dependencies": {
+          "NAudio.Core": "2.2.1"
+        }
+      },
+      "org.k2fsa.sherpa.onnx.runtime.win-x64": {
+        "type": "Transitive",
+        "resolved": "2.0.4",
+        "contentHash": "9QKazotTPz5XeuuYV+fz8w7bNyGFZYc5rHjIL/g6/6f5aBwnw9fK45vy8u5YS/0vH0TBW21TevpKn6/ztPpS0w=="
+      },
+      "System.Numerics.Tensors": {
+        "type": "Transitive",
+        "resolved": "9.0.0",
+        "contentHash": "hyJB4UlpAi19Xr9AXzu2NuagKC4lPfHObNMEAA0HmqFz2rX7wKgzeYzO/jM/eBHDhnUGFFEjk5cOoJaxqg5J4A=="
+      },
+      "System.Speech": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "QbTte2DjebKrpVEOA68Z5KkiQcfXCYi7trC5SAzsVduRQt8f92TblzsyOYP7/0vx23vg7+RoXG5dhmEaS9xu5w=="
+      },
+      "SkyGuide": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.ML.OnnxRuntime.Managed": "[1.28.0, )",
+          "NAudio.WinMM": "[2.2.1, )",
+          "SkyGuide.Core": "[0.1.0, )",
+          "System.Speech": "[10.0.16, )",
+          "org.k2fsa.sherpa.onnx.runtime.win-x64": "[2.0.4, )"
+        }
+      },
+      "skyguide.core": {
+        "type": "Project"
+      }
+    }
+  }
+}

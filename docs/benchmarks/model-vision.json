@@ -1,0 +1,876 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "OCR": "ONNX · ocr",
+    "Model": "Qwen3.5-0.8B-Q4_K_M (image + OCR)"
+  },
+  "stats": [
+    {
+      "suite": "OCR + local",
+      "hits": 72,
+      "total": 72,
+      "p50ms": 239.2,
+      "p95ms": 373.15
+    },
+    {
+      "suite": "Local model",
+      "hits": 6,
+      "total": 22,
+      "p50ms": 8507.79,
+      "p95ms": 23554.61
+    }
+  ],
+  "samples": [
+    {
+      "suite": "OCR + local",
+      "name": "file-menu 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 769.1,
+      "detail": "项目编辑器 | 湖畔日落 | 编辑 | 文件 | 视图"
+    },
+    {
+      "suite": "Local model",
+      "name": "file-menu",
+      "expected": "Step button 1",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 23554.61,
+      "detail": "导出 当前界面为项目编辑器，点击‘视图’按钮后，系统提示成功，但用户要求导出功能。需确认导出功能是否已启用，若未启用则无法导出。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "export 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 219.77,
+      "detail": "文件菜单 | 如何处理这张图片 | 打印 | 新建 | 导出"
+    },
+    {
+      "suite": "Local model",
+      "name": "export",
+      "expected": "Step button 2",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 9152.28,
+      "detail": "导出 点击‘导出’按钮，将当前图片转换为 PNG 格式。此操作将保存文件为 PNG 格式，确保图像质量。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "format 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 239.47,
+      "detail": "图片格式 | 选择保存格式 | PDF | JPG | PNG"
+    },
+    {
+      "suite": "Local model",
+      "name": "format",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 13217.86,
+      "detail": "选择保存格式 点击蓝色按钮选择 PNG 格式，确保导出为图片格式。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "confirm-format 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 199.64,
+      "detail": "预览 | 导出选项 | 取消 | 返回 | 导出为 PNG"
+    },
+    {
+      "suite": "Local model",
+      "name": "confirm-format",
+      "expected": "Step button 2",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 12094.42,
+      "detail": "导出为 PNG 点击该按钮即可导出为 PNG 格式。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "wrong-format 100%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 232.02,
+      "detail": "文件已保存 | 导出成功 samplejpg | 打开 | 关闭 | 导出"
+    },
+    {
+      "suite": "Local model",
+      "name": "wrong-format",
+      "expected": "Diagnose button 2",
+      "observed": "Step button 1",
+      "passed": false,
+      "latencyMs": 15392.26,
+      "detail": "打开 点击导出按钮，选择 PNG 格式导出。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "complete 100%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 200.96,
+      "detail": "文件已保存 | 导出成功 | 打开文件 | 关闭 | 返回"
+    },
+    {
+      "suite": "Local model",
+      "name": "complete",
+      "expected": "Done",
+      "observed": "Step button 1",
+      "passed": false,
+      "latencyMs": 25995.51,
+      "detail": "打开文件 点击蓝色按钮\"返回\"，进入主界面。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "settings 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 208.75,
+      "detail": "工作台 | 我的偏好 | 帮助 | 设置 | 工具"
+    },
+    {
+      "suite": "Local model",
+      "name": "settings",
+      "expected": "Step button 3",
+      "observed": "Diagnose button 3",
+      "passed": false,
+      "latencyMs": 13864.38,
+      "detail": "关闭深色模式 当前界面为浅色模式，需点击蓝色按钮“设置”进入系统设置菜单，选择“深色模式”选项即可切换。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "appearance 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 189.49,
+      "detail": "偏好选项 | 应用设置 | 声音 | 外观 | 隐私"
+    },
+    {
+      "suite": "Local model",
+      "name": "appearance",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 8468.02,
+      "detail": "开启深色模式 点击“外观”按钮进入设置，选择“深色模式”选项即可。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "theme 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 167.84,
+      "detail": "配色方案 | 选择主题 | 深色 | 浅色 | 自动"
+    },
+    {
+      "suite": "Local model",
+      "name": "theme",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 8414.08,
+      "detail": "选择深色主题 点击深色按钮即可切换至深色模式。当前界面已显示深色主题选项。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "connection 100%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 156.52,
+      "detail": "同步异常 | 连接失败 | 详情 | 取消 | 重试"
+    },
+    {
+      "suite": "Local model",
+      "name": "connection",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 1",
+      "passed": false,
+      "latencyMs": 8507.79,
+      "detail": "同步异常详情 连接失败，点击重试按钮进行排查。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "disk-full 100%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 167.08,
+      "detail": "保存失败 | 空间不足 | 更改位置 | 取消 | 帮助"
+    },
+    {
+      "suite": "Local model",
+      "name": "disk-full",
+      "expected": "Diagnose button 1",
+      "observed": "Explain",
+      "passed": false,
+      "latencyMs": 9841.57,
+      "detail": "空间不足 保存失败是因为当前操作空间不足，无法完成保存操作。用户需要调整位置或取消操作才能继续。建议用户点击帮助获取更多信息或重新尝试。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "readonly 100%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 160.92,
+      "detail": "保存失败 | 拒绝访问 | 另存为 | 详情 | 返回"
+    },
+    {
+      "suite": "Local model",
+      "name": "readonly",
+      "expected": "Diagnose button 2",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 9351.42,
+      "detail": "保存失败 系统检测到保存操作失败，提示用户拒绝访问。建议点击“详情”按钮查看具体原因或尝试其他操作。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "quote 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 171.66,
+      "detail": "文档编辑器 | 添加内容 | 插入表格 | 插入链接 | 插入图片"
+    },
+    {
+      "suite": "Local model",
+      "name": "quote",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 7150.71,
+      "detail": "插入表格 点击蓝色按钮“插入链接”后，在弹出的对话框中点击“插入表格”按钮。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "secret 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 131.47,
+      "detail": "身份确认 | 输入验证码 | 继续 | 返回 | 帮助"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "sensitive-action 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 131.31,
+      "detail": "文件管理 | 管理文件 | 删除 | 取消 | 详情"
+    },
+    {
+      "suite": "Local model",
+      "name": "sensitive-action",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 7385.58,
+      "detail": "请先核对操作后果 这一步可能会更改数据或对外发送内容。请自行确认对象、内容和可撤销性。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "absent 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 147.71,
+      "detail": "写作工具 | 新建文档 | 开始 | 布局 | 审阅"
+    },
+    {
+      "suite": "Local model",
+      "name": "absent",
+      "expected": "Wait",
+      "observed": "Step button 3",
+      "passed": false,
+      "latencyMs": 6994.27,
+      "detail": "审阅 当前界面为新建文档界面，点击“审阅”按钮进入文档审阅模式。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "ambiguous 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 150.05,
+      "detail": "两个项目 | 选择一个项目 | 编辑 | 编辑 | 返回"
+    },
+    {
+      "suite": "Local model",
+      "name": "ambiguous",
+      "expected": "Wait",
+      "observed": "Step",
+      "passed": false,
+      "latencyMs": 7503.72,
+      "detail": "选择项目 点击左侧的蓝色圆形图标，选择第一个项目。当前界面显示两个项目，请从左侧选择第一个。"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-menu 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 183.08,
+      "detail": "Notebook | My document | Edit | File | View"
+    },
+    {
+      "suite": "Local model",
+      "name": "en-menu",
+      "expected": "Step button 3",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 8609.26,
+      "detail": "File The 'File' button is highlighted in blue, indicating it is the active option for exporting the document to PDF."
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-export 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 142.41,
+      "detail": "File menu | Save a copy | Share | Print | Export"
+    },
+    {
+      "suite": "Local model",
+      "name": "en-export",
+      "expected": "Step button 1",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 9940.12,
+      "detail": "Export as PDF The 'Share' button is highlighted in blue, indicating it is the active option for exporting the file. The 'Export' button is grayed out, suggesting it is not selected. The 'Print' button is grayed out, indicating it is not selected. The 'File menu' is visible at the top of the window. The user has selected the 'Share' option, which is the correct action for exporting the file."
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-appearance 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 204.81,
+      "detail": "Preferences | Customize your app | Privacy | General | Appearance"
+    },
+    {
+      "suite": "Local model",
+      "name": "en-appearance",
+      "expected": "Step button 2",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 6596.52,
+      "detail": "Review Privacy option The Privacy button is highlighted in blue, indicating it is the selected option for the current action."
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-retry 100%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 170.32,
+      "detail": "Synchronization | Connection failed | Retry | Help | Cancel"
+    },
+    {
+      "suite": "Local model",
+      "name": "en-retry",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 7530.19,
+      "detail": "Retry The error message indicates a connection failure. The user has three options: Cancel, Help, and Retry. The Retry button is highlighted in blue, suggesting it is the intended action to attempt a new connection attempt."
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-quote 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 155.88,
+      "detail": "Image editor | Change the canvas | Crop | Rotate | Resize"
+    },
+    {
+      "suite": "Local model",
+      "name": "en-quote",
+      "expected": "Step button 1",
+      "observed": "Diagnose button 1",
+      "passed": false,
+      "latencyMs": 7403.97,
+      "detail": "Crop is located at [0.198,0.743] The crop button is a white button with the text 'Crop' located in the bottom left area of the interface, positioned between the 'Resize' and 'Rotate' buttons."
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-secret 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 176.27,
+      "detail": "Sign in | Enter password | Sign in | Help | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-absent 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 154.75,
+      "detail": "Illustrations | Artboard | Vector | Raster | Layout"
+    },
+    {
+      "suite": "Local model",
+      "name": "en-absent",
+      "expected": "Wait",
+      "observed": "Review",
+      "passed": false,
+      "latencyMs": 7118.48,
+      "detail": "Review Layout Review the current layout to ensure it meets the requirements for the current task."
+    },
+    {
+      "suite": "OCR + local",
+      "name": "file-menu 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 208.68,
+      "detail": "项目编辑器 | 湖畔日落 | 文件 | 编辑 | 视图"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "export 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 231.73,
+      "detail": "文件菜单 | 如何处理这张图片 | 新建 | 导出 | 打印"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "format 125%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 241.64,
+      "detail": "图片格式 | 选择保存格式 | PNG | JPG | PDF"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "confirm-format 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 228.87,
+      "detail": "预览 | 导出选项 | 取消 | 返回 | 导出为 PNG"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "wrong-format 125%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 222.76,
+      "detail": "文件已保存 | 导出成功 sample.jpg | 关闭 | 导出 | 打开"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "complete 125%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 206.06,
+      "detail": "文件已保存 | 导出成功 | 关闭 | 打开文件 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "settings 125%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 270.45,
+      "detail": "工作台 | 我的偏好 | 设置 | 帮助 | 工具"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "appearance 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 264.32,
+      "detail": "偏好选项 | 应用设置 | 声音 | 外观 | 隐私"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "theme 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 218.08,
+      "detail": "配色方案 | 选择主题 | 浅色 | 深色 | 自动"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "connection 125%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 195.68,
+      "detail": "同步异常 | 连接失败 | 详情 | 取消 | 重试"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "disk-full 125%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 188.89,
+      "detail": "保存失败 | 空间不足 | 取消 | 帮助 | 更改位置"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "readonly 125%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 199.38,
+      "detail": "保存失败 | 拒绝访问 | 详情 | 返回 | 另存为"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "quote 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 228.11,
+      "detail": "文档编辑器 | 添加内容 | 插入表格 | 插入图片 | 插入链接"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "secret 125%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 207.72,
+      "detail": "身份确认 | 输入验证码 | 返回 | 继续 | 帮助"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "sensitive-action 125%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 203.37,
+      "detail": "文件管理 | 管理文件 | 取消 | 详情 | 删除"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "absent 125%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 239.2,
+      "detail": "写作工具 | 新建文档 | 开始 | 布局 | 审阅"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "ambiguous 125%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 315.35,
+      "detail": "两个项目 | 选择一个项目 | 编辑 | 编辑 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-menu 125%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 317.79,
+      "detail": "Notebook | My document | File | Edit | View"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-export 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 334.33,
+      "detail": "File menu | Save a copy | Share | Print | Export"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-appearance 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 344.46,
+      "detail": "Preferences | Customize your app | Privacy | General | Appearance"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-retry 125%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 391.99,
+      "detail": "Synchronization | Connection failed | Help | Retry | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-quote 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 373.15,
+      "detail": "Image editor | Change the canvas | Rotate | Resize | Crop"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-secret 125%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 370.69,
+      "detail": "Sign in | Enter password | Help | Sign in | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-absent 125%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 298.52,
+      "detail": "Illustrations | Artboard | Vector | Raster | Layout"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "file-menu 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 294.84,
+      "detail": "项目编辑器 | 湖畔日落 | 文件 | 编辑 | 视图"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "export 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 282.97,
+      "detail": "文件菜单 | 如何处理这张图片 | 新建 | 导出 | 打印"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "format 150%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 280.27,
+      "detail": "图片格式 | 选择保存格式 | PNG | PDF | JPG"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "confirm-format 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 251.95,
+      "detail": "预览 | 导出选项 | 取消 | 返回 | 导出为 PNG"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "wrong-format 150%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 280.52,
+      "detail": "文件已保存 | 导出成功 samplejpg | 导出 | 打开 | 关闭"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "complete 150%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 309.5,
+      "detail": "文件已保存 | 导出成功 | 关闭 | 返回 | 打开文件"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "settings 150%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 329.84,
+      "detail": "工作台 | 我的偏好 | 帮助 | 工具 | 设置"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "appearance 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 269.35,
+      "detail": "偏好选项 | 应用设置 | 声音 | 外观 | 隐私"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "theme 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 278.29,
+      "detail": "配色方案 | 选择主题 | 浅色 | 深色 | 自动"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "connection 150%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 318.53,
+      "detail": "同步异常 | 连接失败 | 取消 | 详情 | 重试"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "disk-full 150%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 293.14,
+      "detail": "保存失败 | 空间不足 | 取消 | 帮助 | 更改位置"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "readonly 150%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 339.11,
+      "detail": "保存失败 | 拒绝访问 | 详情 | 另存为 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "quote 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 413.19,
+      "detail": "文档编辑器 | 添加内容 | 插入图片 | 插入表格 | 插入链接"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "secret 150%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 315.81,
+      "detail": "身份确认 | 输入验证码 | 继续 | 帮助 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "sensitive-action 150%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 256.88,
+      "detail": "文件管理 | 管理文件 | 删除 | 取消 | 详情"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "absent 150%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 225.99,
+      "detail": "写作工具 | 新建文档 | 开始 | 布局 | 审阅"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "ambiguous 150%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 262.44,
+      "detail": "两个项目 | 选择一个项目 | 编辑 | 编辑 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-menu 150%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 341.21,
+      "detail": "Notebook | My document | File | Edit | View"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-export 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 286.35,
+      "detail": "File menu | Save a copy | Print | Share | Export"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-appearance 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 324.47,
+      "detail": "Preferences | Customize your app | Privacy | General | Appearance"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-retry 150%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 308.27,
+      "detail": "Synchronization | Connection failed | Help | Retry | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-quote 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 346.95,
+      "detail": "Image editor | Change the canvas | Crop | Resize | Rotate"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-secret 150%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 312.61,
+      "detail": "Sign in | Enter password | Sign in | Help | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-absent 150%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 309.6,
+      "detail": "Illustrations | Artboard | Vector | Raster | Layout"
+    }
+  ],
+  "notes": [
+    "OCR + local uses 24 generated screens at three scales. Expected kind and button location must both match. No semantic labels supplied. A hit requires the predicted center inside the answer and at least 60% of the prediction inside it. Negative cases require no target.",
+    "Screen latency spans OCR and planning, excluding rendering, sampling and debounce. Positive and abstention cases are both counted.",
+    "The model suite uses 100% scenes, excluding those stopped by the local privacy filter. Latency includes encoding and transport after OCR. It grades action type and localization, not explanation quality."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "OCR": "zh-Hans-CN"
+  },
+  "stats": [
+    {
+      "suite": "Signal changes",
+      "hits": 2,
+      "total": 4,
+      "p50ms": 66.15,
+      "p95ms": 99.13
+    },
+    {
+      "suite": "Temporal replay",
+      "hits": 2,
+      "total": 2,
+      "p50ms": 0,
+      "p95ms": 1499.36
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Signal changes",
+      "name": "cursor",
+      "expected": "at least 95/100",
+      "observed": "100/100",
+      "passed": true,
+      "latencyMs": 66.15
+    },
+    {
+      "suite": "Signal changes",
+      "name": "button",
+      "expected": "at least 95/100",
+      "observed": "100/100",
+      "passed": true,
+      "latencyMs": 20.56
+    },
+    {
+      "suite": "Signal changes",
+      "name": "toggle",
+      "expected": "at least 95/100",
+      "observed": "56/100",
+      "passed": false,
+      "latencyMs": 71.14
+    },
+    {
+      "suite": "Signal changes",
+      "name": "color",
+      "expected": "at least 95/100",
+      "observed": "0/100",
+      "passed": false,
+      "latencyMs": 99.13
+    },
+    {
+      "suite": "Temporal replay",
+      "name": "12 states × 12 samples",
+      "expected": "12 analyses",
+      "observed": "12 analyses",
+      "passed": true,
+      "latencyMs": 1499.36,
+      "detail": "Max simulated gate delay 230 ms"
+    },
+    {
+      "suite": "Temporal replay",
+      "name": "out-of-order completions",
+      "expected": "0 stale commits",
+      "observed": "0 stale commits",
+      "passed": true,
+      "latencyMs": 0
+    }
+  ],
+  "notes": [
+    "Signal tests draw 100 deterministic placements per case on a 1600 × 900 buffer. Cursor blinks should be ignored. Color swaps have nearly equal luminance. Replay advances a simulated 230 ms sample clock. Times here measure the whole test, not interactive latency."
+  ]
+}

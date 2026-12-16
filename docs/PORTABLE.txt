@@ -1,0 +1,23 @@
+SkyGuide
+See your screen. Guide your every step.
+
+适用于 Windows 10 版本 2004 或更高版本、Windows 11，x64 架构。
+
+1. 把压缩包完整解压到本地文件夹，保留 models 和 licenses 子目录。
+2. 双击 SkyGuide.exe。无需安装 .NET 或输入密钥。
+3. 点「跟着箭头导出一张插画」试用。亲自点击画布上的「导出」「PNG」「导出为 PNG」。
+4. 结束练习。选择一个已打开的窗口，输入目标，例如「帮我找到『设置』」。
+   也可以直接输入 文件 → 导出 → PNG，或在英文界面输入 Find “Crop”。
+5. 开始指导后切回目标窗口。按 Ctrl + Alt + G 暂停或继续，按 Ctrl + Alt + 空格 说一句话。
+
+默认在本机处理。练习不会创建文件。若使用模型，先检查服务地址、观察范围和发送内容。
+切换到显示器模式会包含其他窗口与通知。请先关掉含有敏感内容的页面。
+需要结束时点击「结束」。退出应用会清除本次设置。单独下载的语音模型会保留。
+
+使用手册见 docs/USER_GUIDE.md，隐私说明见 SECURITY.md。
+这是未签名的社区构建。请核对发布页的 SHA256SUMS 和下载来源。
+https://github.com/wind127/SkyGuide/releases
+
+Extract the whole archive and open SkyGuide.exe. The interface is in Simplified Chinese.
+Use the landscape tile to try a local tutorial. Press Ctrl + Alt + G to pause an active lesson.
+English documentation is available at https://github.com/wind127/SkyGuide/blob/main/README.en.md

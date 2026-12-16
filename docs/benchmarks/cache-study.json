@@ -1,0 +1,237 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4"
+  },
+  "stats": [
+    {
+      "suite": "Without reuse",
+      "hits": 12,
+      "total": 12,
+      "p50ms": 1353.15,
+      "p95ms": 1799.99
+    },
+    {
+      "suite": "Region reuse",
+      "hits": 12,
+      "total": 12,
+      "p50ms": 667.9,
+      "p95ms": 1374.93
+    },
+    {
+      "suite": "Cache reset",
+      "hits": 1,
+      "total": 1,
+      "p50ms": 1826.8,
+      "p95ms": 1826.8
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Without reuse",
+      "name": "frame 1",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1287.11
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 1",
+      "expected": "identical text and boxes",
+      "observed": "24 reused",
+      "passed": true,
+      "latencyMs": 669.75
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 2",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1295.72
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 2",
+      "expected": "identical text and boxes",
+      "observed": "24 reused",
+      "passed": true,
+      "latencyMs": 650.73
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 3",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1441.05
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 3",
+      "expected": "identical text and boxes",
+      "observed": "25 reused",
+      "passed": true,
+      "latencyMs": 613.2
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 4",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1336.29
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 4",
+      "expected": "identical text and boxes",
+      "observed": "25 reused",
+      "passed": true,
+      "latencyMs": 586.69
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 5",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1335.5
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 5",
+      "expected": "identical text and boxes",
+      "observed": "25 reused",
+      "passed": true,
+      "latencyMs": 632.14
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 6",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1354.63
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 6",
+      "expected": "identical text and boxes",
+      "observed": "25 reused",
+      "passed": true,
+      "latencyMs": 711.79
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 7",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1507.79
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 7",
+      "expected": "identical text and boxes",
+      "observed": "0 reused",
+      "passed": true,
+      "latencyMs": 1374.93
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 8",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1530.22
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 8",
+      "expected": "identical text and boxes",
+      "observed": "24 reused",
+      "passed": true,
+      "latencyMs": 828.84
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 9",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1599.58
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 9",
+      "expected": "identical text and boxes",
+      "observed": "24 reused",
+      "passed": true,
+      "latencyMs": 712.53
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 10",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1268.06
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 10",
+      "expected": "identical text and boxes",
+      "observed": "24 reused",
+      "passed": true,
+      "latencyMs": 667.9
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 11",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1353.15
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 11",
+      "expected": "identical text and boxes",
+      "observed": "25 reused",
+      "passed": true,
+      "latencyMs": 649.66
+    },
+    {
+      "suite": "Without reuse",
+      "name": "frame 12",
+      "expected": "fresh inference",
+      "observed": "28 labels",
+      "passed": true,
+      "latencyMs": 1799.99
+    },
+    {
+      "suite": "Region reuse",
+      "name": "frame 12",
+      "expected": "identical text and boxes",
+      "observed": "21 reused",
+      "passed": true,
+      "latencyMs": 727.7
+    },
+    {
+      "suite": "Cache reset",
+      "name": "same input after reset",
+      "expected": "0 reused",
+      "observed": "0 reused",
+      "passed": true,
+      "latencyMs": 1826.8
+    }
+  ],
+  "notes": [
+    "Twelve paired reads. The canvas dimension and selection change each time, switching to the dark theme on frame seven. Both paths share the same warmed OCR session. The reference reader discards its last-frame cache before every read. Compare exact output strings, order and bounds.",
+    "Strict checks passed."
+  ],
+  "failed": false
+}

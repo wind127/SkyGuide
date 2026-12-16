@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkyGuide.Core/SkyGuide.Core.csproj" />
+    <Project Path="src/SkyGuide.Desktop/SkyGuide.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkyGuide.Tests/SkyGuide.Tests.csproj" />
+    <Project Path="tests/SkyGuide.Eval/SkyGuide.Eval.csproj" />
+  </Folder>
+</Solution>

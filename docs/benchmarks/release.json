@@ -1,0 +1,2024 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "Windows OCR": "zh-Hans-CN",
+    "Local reader": "PP-OCRv4",
+    "Speech zh-CN": "Microsoft Huihui Desktop → Microsoft Speech Recognizer 8.0 for Windows (Chinese Simplified - PRC)",
+    "Screen reader": "PP-OCRv4",
+    "Workbench reader": "PP-OCRv4"
+  },
+  "stats": [
+    {
+      "suite": "Windows TTS",
+      "hits": 20,
+      "total": 20,
+      "p50ms": 77.12,
+      "p95ms": 309.45
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "hits": 9,
+      "total": 10,
+      "p50ms": 412.22,
+      "p95ms": 1464.81
+    },
+    {
+      "suite": "Paraformer commands",
+      "hits": 9,
+      "total": 10,
+      "p50ms": 110.68,
+      "p95ms": 8774.77
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "hits": 5,
+      "total": 10,
+      "p50ms": 629.95,
+      "p95ms": 960.7
+    },
+    {
+      "suite": "Paraformer free questions",
+      "hits": 10,
+      "total": 10,
+      "p50ms": 177.9,
+      "p95ms": 305.28
+    },
+    {
+      "suite": "Desktop checks",
+      "hits": 4,
+      "total": 4,
+      "p50ms": 0,
+      "p95ms": 500
+    },
+    {
+      "suite": "Practice transitions",
+      "hits": 11,
+      "total": 11,
+      "p50ms": 156.58,
+      "p95ms": 302.93
+    },
+    {
+      "suite": "Accessibility",
+      "hits": 2,
+      "total": 2,
+      "p50ms": 102.45,
+      "p95ms": 328.46
+    },
+    {
+      "suite": "Graphics capture",
+      "hits": 1,
+      "total": 1,
+      "p50ms": 5800.99,
+      "p95ms": 5800.99
+    },
+    {
+      "suite": "Native capture",
+      "hits": 1,
+      "total": 1,
+      "p50ms": 896.14,
+      "p95ms": 896.14
+    },
+    {
+      "suite": "Window pipeline",
+      "hits": 5,
+      "total": 5,
+      "p50ms": 1632,
+      "p95ms": 1750.59
+    },
+    {
+      "suite": "OCR + local",
+      "hits": 72,
+      "total": 72,
+      "p50ms": 566.41,
+      "p95ms": 807.16
+    },
+    {
+      "suite": "Local shortcuts",
+      "hits": 24,
+      "total": 24,
+      "p50ms": 0,
+      "p95ms": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "hits": 32,
+      "total": 32,
+      "p50ms": 0,
+      "p95ms": 0
+    },
+    {
+      "suite": "Workbench frames",
+      "hits": 4,
+      "total": 4,
+      "p50ms": 3127.42,
+      "p95ms": 6676.8
+    },
+    {
+      "suite": "Signal changes",
+      "hits": 4,
+      "total": 4,
+      "p50ms": 39.83,
+      "p95ms": 72.63
+    },
+    {
+      "suite": "Temporal replay",
+      "hits": 2,
+      "total": 2,
+      "p50ms": 0,
+      "p95ms": 353.74
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Windows TTS",
+      "name": "打开设置",
+      "expected": "PCM",
+      "observed": "77178 bytes",
+      "passed": true,
+      "latencyMs": 348.4
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "打开设置",
+      "expected": "打开设置",
+      "observed": "打开设计",
+      "passed": false,
+      "latencyMs": 1464.81,
+      "detail": "confidence 0.186"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "打开设置",
+      "expected": "打开设置",
+      "observed": "打开设置",
+      "passed": true,
+      "latencyMs": 8774.77
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "打开文件",
+      "expected": "PCM",
+      "observed": "77840 bytes",
+      "passed": true,
+      "latencyMs": 194.57
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "打开文件",
+      "expected": "打开文件",
+      "observed": "打开文件",
+      "passed": true,
+      "latencyMs": 247.6,
+      "detail": "confidence 0.985"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "打开文件",
+      "expected": "打开文件",
+      "observed": "打开文件",
+      "passed": true,
+      "latencyMs": 145.42
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "怎么打开深色模式",
+      "expected": "PCM",
+      "observed": "121044 bytes",
+      "passed": true,
+      "latencyMs": 206.11
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "怎么打开深色模式",
+      "expected": "怎么打开深色模式",
+      "observed": "怎么打开深色模式",
+      "passed": true,
+      "latencyMs": 1341.5,
+      "detail": "confidence 0.444"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "怎么打开深色模式",
+      "expected": "怎么打开深色模式",
+      "observed": "怎么打开身份模式",
+      "passed": false,
+      "latencyMs": 165.13
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "下一步",
+      "expected": "PCM",
+      "observed": "67038 bytes",
+      "passed": true,
+      "latencyMs": 68.25
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "下一步",
+      "expected": "下一步",
+      "observed": "下一步",
+      "passed": true,
+      "latencyMs": 400.25,
+      "detail": "confidence 0.975"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "下一步",
+      "expected": "下一步",
+      "observed": "下一步",
+      "passed": true,
+      "latencyMs": 105.65
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "为什么",
+      "expected": "PCM",
+      "observed": "67260 bytes",
+      "passed": true,
+      "latencyMs": 46.59
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "为什么",
+      "expected": "为什么",
+      "observed": "为什么",
+      "passed": true,
+      "latencyMs": 393.05,
+      "detail": "confidence 0.979"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "为什么",
+      "expected": "为什么",
+      "observed": "为什么",
+      "passed": true,
+      "latencyMs": 110.02
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "怎么导出图片",
+      "expected": "PCM",
+      "observed": "97018 bytes",
+      "passed": true,
+      "latencyMs": 96.75
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "怎么导出图片",
+      "expected": "怎么导出图片",
+      "observed": "怎么导出图片",
+      "passed": true,
+      "latencyMs": 509.87,
+      "detail": "confidence 0.959"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "怎么导出图片",
+      "expected": "怎么导出图片",
+      "observed": "怎么导出图片",
+      "passed": true,
+      "latencyMs": 110.68
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "检查网络连接",
+      "expected": "PCM",
+      "observed": "103188 bytes",
+      "passed": true,
+      "latencyMs": 46.64
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "检查网络连接",
+      "expected": "检查网络连接",
+      "observed": "检查网络连接",
+      "passed": true,
+      "latencyMs": 412.22,
+      "detail": "confidence 0.995"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "检查网络连接",
+      "expected": "检查网络连接",
+      "observed": "检查网络连接",
+      "passed": true,
+      "latencyMs": 132.04
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "暂停指导",
+      "expected": "PCM",
+      "observed": "79604 bytes",
+      "passed": true,
+      "latencyMs": 33.64
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "暂停指导",
+      "expected": "暂停指导",
+      "observed": "暂停指导",
+      "passed": true,
+      "latencyMs": 525.17,
+      "detail": "confidence 0.980"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "暂停指导",
+      "expected": "暂停指导",
+      "observed": "暂停指导",
+      "passed": true,
+      "latencyMs": 96.13
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "再说一次",
+      "expected": "PCM",
+      "observed": "79384 bytes",
+      "passed": true,
+      "latencyMs": 88.63
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "再说一次",
+      "expected": "再说一次",
+      "observed": "再说一次",
+      "passed": true,
+      "latencyMs": 347.22,
+      "detail": "confidence 0.993"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "再说一次",
+      "expected": "再说一次",
+      "observed": "再说一次",
+      "passed": true,
+      "latencyMs": 168.96
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "停止指导",
+      "expected": "PCM",
+      "observed": "75854 bytes",
+      "passed": true,
+      "latencyMs": 21.61
+    },
+    {
+      "suite": "Windows ASR zh-CN commands",
+      "name": "停止指导",
+      "expected": "停止指导",
+      "observed": "停止指导",
+      "passed": true,
+      "latencyMs": 864.55,
+      "detail": "confidence 0.968"
+    },
+    {
+      "suite": "Paraformer commands",
+      "name": "停止指导",
+      "expected": "停止指导",
+      "observed": "停止指导",
+      "passed": true,
+      "latencyMs": 77.74
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "帮我找到图片格式",
+      "expected": "PCM",
+      "observed": "115526 bytes",
+      "passed": true,
+      "latencyMs": 43.43
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "帮我找到图片格式",
+      "expected": "帮我找到图片格式",
+      "observed": "当我找到图片格式",
+      "passed": false,
+      "latencyMs": 616.09,
+      "detail": "confidence 0.163"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "帮我找到图片格式",
+      "expected": "帮我找到图片格式",
+      "observed": "帮我找到图片格式",
+      "passed": true,
+      "latencyMs": 140.77
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "怎么更改保存位置",
+      "expected": "PCM",
+      "observed": "117076 bytes",
+      "passed": true,
+      "latencyMs": 40.42
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "怎么更改保存位置",
+      "expected": "怎么更改保存位置",
+      "observed": "在了更改保存畏惧",
+      "passed": false,
+      "latencyMs": 699.68,
+      "detail": "confidence 0.267"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "怎么更改保存位置",
+      "expected": "怎么更改保存位置",
+      "observed": "怎么更改保存位置",
+      "passed": true,
+      "latencyMs": 152.23
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "教我把背景颜色换成蓝色",
+      "expected": "PCM",
+      "observed": "149030 bytes",
+      "passed": true,
+      "latencyMs": 87.44
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "教我把背景颜色换成蓝色",
+      "expected": "教我把背景颜色换成蓝色",
+      "observed": "要我把背景颜色换成蓝色",
+      "passed": false,
+      "latencyMs": 834.21,
+      "detail": "confidence 0.494"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "教我把背景颜色换成蓝色",
+      "expected": "教我把背景颜色换成蓝色",
+      "observed": "教我把背景颜色换成蓝色",
+      "passed": true,
+      "latencyMs": 212.21
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "这个错误是什么意思",
+      "expected": "PCM",
+      "observed": "115298 bytes",
+      "passed": true,
+      "latencyMs": 145.67
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "这个错误是什么意思",
+      "expected": "这个错误是什么意思",
+      "observed": "这个错误说什么意思",
+      "passed": false,
+      "latencyMs": 520.28,
+      "detail": "confidence 0.450"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "这个错误是什么意思",
+      "expected": "这个错误是什么意思",
+      "observed": "这个错误是什么意思",
+      "passed": true,
+      "latencyMs": 106.81
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "怎么把图片保存到桌面",
+      "expected": "PCM",
+      "observed": "137132 bytes",
+      "passed": true,
+      "latencyMs": 62.02
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "怎么把图片保存到桌面",
+      "expected": "怎么把图片保存到桌面",
+      "observed": "怎么把图片保存到桌面",
+      "passed": true,
+      "latencyMs": 716.75,
+      "detail": "confidence 0.161"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "怎么把图片保存到桌面",
+      "expected": "怎么把图片保存到桌面",
+      "observed": "怎么把图片保存到桌面",
+      "passed": true,
+      "latencyMs": 177.9
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "为什么无法连接服务器",
+      "expected": "PCM",
+      "observed": "133592 bytes",
+      "passed": true,
+      "latencyMs": 77.12
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "为什么无法连接服务器",
+      "expected": "为什么无法连接服务器",
+      "observed": "为什么无法连接服务器",
+      "passed": true,
+      "latencyMs": 575.14,
+      "detail": "confidence 0.533"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "为什么无法连接服务器",
+      "expected": "为什么无法连接服务器",
+      "observed": "为什么无法连接服务器",
+      "passed": true,
+      "latencyMs": 159.24
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "怎样放大这个窗口",
+      "expected": "PCM",
+      "observed": "114866 bytes",
+      "passed": true,
+      "latencyMs": 85.1
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "怎样放大这个窗口",
+      "expected": "怎样放大这个窗口",
+      "observed": "怎样放大这个窗口",
+      "passed": true,
+      "latencyMs": 644.86,
+      "detail": "confidence 0.249"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "怎样放大这个窗口",
+      "expected": "怎样放大这个窗口",
+      "observed": "怎样放大这个窗口",
+      "passed": true,
+      "latencyMs": 202.08
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "如何在文档里面插入表格",
+      "expected": "PCM",
+      "observed": "156082 bytes",
+      "passed": true,
+      "latencyMs": 309.45
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "如何在文档里面插入表格",
+      "expected": "如何在文档里面插入表格",
+      "observed": "如何在文档里面插入表格",
+      "passed": true,
+      "latencyMs": 616.57,
+      "detail": "confidence 0.644"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "如何在文档里面插入表格",
+      "expected": "如何在文档里面插入表格",
+      "observed": "如何在文档里面插入表格",
+      "passed": true,
+      "latencyMs": 277.95
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "我想调整照片的亮度",
+      "expected": "PCM",
+      "observed": "124790 bytes",
+      "passed": true,
+      "latencyMs": 94.95
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "我想调整照片的亮度",
+      "expected": "我想调整照片的亮度",
+      "observed": "果想调整照片的亮度",
+      "passed": false,
+      "latencyMs": 629.95,
+      "detail": "confidence 0.333"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "我想调整照片的亮度",
+      "expected": "我想调整照片的亮度",
+      "observed": "我想调整照片的亮度",
+      "passed": true,
+      "latencyMs": 205.51
+    },
+    {
+      "suite": "Windows TTS",
+      "name": "请告诉我如何修改字体大小",
+      "expected": "PCM",
+      "observed": "158074 bytes",
+      "passed": true,
+      "latencyMs": 76.77
+    },
+    {
+      "suite": "Windows ASR zh-CN free questions",
+      "name": "请告诉我如何修改字体大小",
+      "expected": "请告诉我如何修改字体大小",
+      "observed": "请告诉我如何修改字体大小",
+      "passed": true,
+      "latencyMs": 960.7,
+      "detail": "confidence 0.272"
+    },
+    {
+      "suite": "Paraformer free questions",
+      "name": "请告诉我如何修改字体大小",
+      "expected": "请告诉我如何修改字体大小",
+      "observed": "请告诉我如何修改字体大小",
+      "passed": true,
+      "latencyMs": 305.28
+    },
+    {
+      "suite": "Desktop checks",
+      "name": "idle launch",
+      "expected": "idle",
+      "observed": "True",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Desktop checks",
+      "name": "clear secret on host change",
+      "expected": "clear",
+      "observed": "True",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Export 01",
+      "expected": "导出",
+      "observed": "选择「导出」",
+      "passed": true,
+      "latencyMs": 302.93
+    },
+    {
+      "suite": "Desktop checks",
+      "name": "native pass-through overlay",
+      "expected": "transparent + layered + noactivate + tool",
+      "observed": "0x80800A8",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Accessibility",
+      "name": "selected HWND",
+      "expected": "设置 + 导出",
+      "observed": "系统 最小化 最大化 关闭 导出 设置 重新练习",
+      "passed": true,
+      "latencyMs": 328.46
+    },
+    {
+      "suite": "Graphics capture",
+      "name": "WGC → OCR",
+      "expected": "导出",
+      "observed": "SkyGuide 练习画布 D 导出 设置 晴空与湖 画布 练习画布不会写入文件或连接网络 重新练习",
+      "passed": true,
+      "latencyMs": 5800.99
+    },
+    {
+      "suite": "Accessibility",
+      "name": "second sample",
+      "expected": "设置 + 导出",
+      "observed": "系统 最小化 最大化 关闭 导出 设置 重新练习",
+      "passed": true,
+      "latencyMs": 102.45
+    },
+    {
+      "suite": "Native capture",
+      "name": "PrintWindow → OCR",
+      "expected": "导出",
+      "observed": "SkyGuide练习画布 □ 设置 导出 晴空与湖 画布 练习画布不会写入文件或连接网络 重新练习",
+      "passed": true,
+      "latencyMs": 896.14
+    },
+    {
+      "suite": "Desktop checks",
+      "name": "pause across screen change",
+      "expected": "no new result",
+      "observed": "True",
+      "passed": true,
+      "latencyMs": 500
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Export 02",
+      "expected": "PNG",
+      "observed": "选择「PNG」",
+      "passed": true,
+      "latencyMs": 16.63
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Export 03-correction",
+      "expected": "PNG",
+      "observed": "请把 JPG 改为 PNG",
+      "passed": true,
+      "latencyMs": 180.22
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Export 04",
+      "expected": "导出为 PNG",
+      "observed": "选择「导出为 PNG」",
+      "passed": true,
+      "latencyMs": 156.58
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Export 05",
+      "expected": "done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 180.75
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Network 01",
+      "expected": "重试",
+      "observed": "连接没有建立",
+      "passed": true,
+      "latencyMs": 128.54
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Network 02",
+      "expected": "done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 25.15
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Theme 01",
+      "expected": "设置",
+      "observed": "选择「设置」",
+      "passed": true,
+      "latencyMs": 88.04
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Theme 02",
+      "expected": "外观",
+      "observed": "选择「外观」",
+      "passed": true,
+      "latencyMs": 70.6
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Theme 03",
+      "expected": "深色",
+      "observed": "选择「深色」",
+      "passed": true,
+      "latencyMs": 179.76
+    },
+    {
+      "suite": "Practice transitions",
+      "name": "Theme 04",
+      "expected": "done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 183.5
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "01-open",
+      "expected": "导出",
+      "observed": "选择「导出」",
+      "passed": true,
+      "latencyMs": 1434.92,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "02-format",
+      "expected": "PNG",
+      "observed": "选择「PNG」",
+      "passed": true,
+      "latencyMs": 1632,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出选项 | 图片格式 | PNG | JPG | 请选择上方的图片格式 | 确认格式 | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "03-recovery",
+      "expected": "PNG",
+      "observed": "请把 JPG 改为 PNG",
+      "passed": true,
+      "latencyMs": 1750.59,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出选项 | 图片格式 | JPG | PNG | 晴空与湖jpg | 800 × 500 | 导出为 JPG | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "04-confirm",
+      "expected": "导出为 PNG",
+      "observed": "选择「导出为 PNG」",
+      "passed": true,
+      "latencyMs": 1591.76,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出选项 | 图片格式 | PNG | JPG | 晴空与湖.png | 800 × 500 | 导出为 PNG | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "Window pipeline",
+      "name": "05-finish",
+      "expected": "Done",
+      "observed": "已看到完成提示",
+      "passed": true,
+      "latencyMs": 1647.71,
+      "detail": "SkyGuide 练习画布 | D | 导出 | 设置 | 晴空与湖 | 画布 | 导出成功 | 晴空与湖.png·演练完成，没有生成实际文件 | 练习画布不会写入文件或连接网络 | 重新练习"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "file-menu 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 339.8,
+      "detail": "项目编辑器 | 湖畔日落 | 编辑 | 文件 | 视图"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "file-menu 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "export 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 317.41,
+      "detail": "文件菜单 | 如何处理这张图片 | 打印 | 新建 | 导出"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "export 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "format 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 303.89,
+      "detail": "图片格式 | 选择保存格式 | PDF | JPG | PNG"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "format 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "confirm-format 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 390.4,
+      "detail": "预览 | 导出选项 | 取消 | 返回 | 导出为 PNG"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "confirm-format 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "wrong-format 100%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 361.37,
+      "detail": "文件已保存 | 导出成功 samplejpg | 打开 | 关闭 | 导出"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "wrong-format 100%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "complete 100%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 367.33,
+      "detail": "文件已保存 | 导出成功 | 打开文件 | 关闭 | 返回"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "complete 100%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "settings 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 276.13,
+      "detail": "工作台 | 我的偏好 | 帮助 | 设置 | 工具"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "settings 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "appearance 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 317.79,
+      "detail": "偏好选项 | 应用设置 | 声音 | 外观 | 隐私"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "appearance 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "theme 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 443.04,
+      "detail": "配色方案 | 选择主题 | 深色 | 浅色 | 自动"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "theme 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "connection 100%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 409.69,
+      "detail": "同步异常 | 连接失败 | 详情 | 取消 | 重试"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "connection 100%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "disk-full 100%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 368.99,
+      "detail": "保存失败 | 空间不足 | 更改位置 | 取消 | 帮助"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "disk-full 100%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "readonly 100%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 505.6,
+      "detail": "保存失败 | 拒绝访问 | 另存为 | 详情 | 返回"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "readonly 100%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "quote 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 314.51,
+      "detail": "文档编辑器 | 添加内容 | 插入表格 | 插入链接 | 插入图片"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "quote 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "secret 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 411.31,
+      "detail": "身份确认 | 输入验证码 | 继续 | 返回 | 帮助"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "secret 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "sensitive-action 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 308.6,
+      "detail": "文件管理 | 管理文件 | 删除 | 取消 | 详情"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "sensitive-action 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "absent 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 570.92,
+      "detail": "写作工具 | 新建文档 | 开始 | 布局 | 审阅"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "absent 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "ambiguous 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 632.13,
+      "detail": "两个项目 | 选择一个项目 | 编辑 | 编辑 | 返回"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "ambiguous 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-menu 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 692.07,
+      "detail": "Notebook | My document | Edit | File | View"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-menu 100%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-export 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 564.22,
+      "detail": "File menu | Save a copy | Share | Print | Export"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-export 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-appearance 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 597.69,
+      "detail": "Preferences | Customize your app | Privacy | General | Appearance"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-appearance 100%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-retry 100%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 510.64,
+      "detail": "Synchronization | Connection failed | Retry | Help | Cancel"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-retry 100%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-quote 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 473.04,
+      "detail": "Image editor | Change the canvas | Crop | Rotate | Resize"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-quote 100%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-secret 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 396.74,
+      "detail": "Sign in | Enter password | Sign in | Help | Cancel"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-secret 100%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-absent 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 569.96,
+      "detail": "Illustrations | Artboard | Vector | Raster | Layout"
+    },
+    {
+      "suite": "Local shortcuts",
+      "name": "en-absent 100%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "OCR + local",
+      "name": "file-menu 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 549.07,
+      "detail": "项目编辑器 | 湖畔日落 | 文件 | 编辑 | 视图"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "export 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 624.37,
+      "detail": "文件菜单 | 如何处理这张图片 | 新建 | 导出 | 打印"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "format 125%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 2105.37,
+      "detail": "图片格式 | 选择保存格式 | PNG | JPG | PDF"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "confirm-format 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 506.11,
+      "detail": "预览 | 导出选项 | 取消 | 返回 | 导出为 PNG"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "wrong-format 125%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 438.89,
+      "detail": "文件已保存 | 导出成功 sample.jpg | 关闭 | 导出 | 打开"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "complete 125%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 661.65,
+      "detail": "文件已保存 | 导出成功 | 关闭 | 打开文件 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "settings 125%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 791.82,
+      "detail": "工作台 | 我的偏好 | 设置 | 帮助 | 工具"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "appearance 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 451.59,
+      "detail": "偏好选项 | 应用设置 | 声音 | 外观 | 隐私"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "theme 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 524.14,
+      "detail": "配色方案 | 选择主题 | 浅色 | 深色 | 自动"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "connection 125%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 482.54,
+      "detail": "同步异常 | 连接失败 | 详情 | 取消 | 重试"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "disk-full 125%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 441.44,
+      "detail": "保存失败 | 空间不足 | 取消 | 帮助 | 更改位置"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "readonly 125%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 584.1,
+      "detail": "保存失败 | 拒绝访问 | 详情 | 返回 | 另存为"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "quote 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 761.78,
+      "detail": "文档编辑器 | 添加内容 | 插入表格 | 插入图片 | 插入链接"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "secret 125%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 411.08,
+      "detail": "身份确认 | 输入验证码 | 返回 | 继续 | 帮助"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "sensitive-action 125%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 718.57,
+      "detail": "文件管理 | 管理文件 | 取消 | 详情 | 删除"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "absent 125%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 498.84,
+      "detail": "写作工具 | 新建文档 | 开始 | 布局 | 审阅"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "ambiguous 125%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 465.33,
+      "detail": "两个项目 | 选择一个项目 | 编辑 | 编辑 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-menu 125%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 563.4,
+      "detail": "Notebook | My document | File | Edit | View"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-export 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 523.84,
+      "detail": "File menu | Save a copy | Share | Print | Export"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-appearance 125%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 628.85,
+      "detail": "Preferences | Customize your app | Privacy | General | Appearance"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-retry 125%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 566.41,
+      "detail": "Synchronization | Connection failed | Help | Retry | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-quote 125%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 632.63,
+      "detail": "Image editor | Change the canvas | Rotate | Resize | Crop"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-secret 125%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 504.85,
+      "detail": "Sign in | Enter password | Help | Sign in | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-absent 125%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 551.3,
+      "detail": "Illustrations | Artboard | Vector | Raster | Layout"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "file-menu 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 701.2,
+      "detail": "项目编辑器 | 湖畔日落 | 文件 | 编辑 | 视图"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "export 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 581.68,
+      "detail": "文件菜单 | 如何处理这张图片 | 新建 | 导出 | 打印"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "format 150%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 664.8,
+      "detail": "图片格式 | 选择保存格式 | PNG | PDF | JPG"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "confirm-format 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 730.06,
+      "detail": "预览 | 导出选项 | 取消 | 返回 | 导出为 PNG"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "wrong-format 150%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 604.44,
+      "detail": "文件已保存 | 导出成功 samplejpg | 导出 | 打开 | 关闭"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "complete 150%",
+      "expected": "Done",
+      "observed": "Done",
+      "passed": true,
+      "latencyMs": 723.76,
+      "detail": "文件已保存 | 导出成功 | 关闭 | 返回 | 打开文件"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "settings 150%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 689.89,
+      "detail": "工作台 | 我的偏好 | 帮助 | 工具 | 设置"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "appearance 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 669.07,
+      "detail": "偏好选项 | 应用设置 | 声音 | 外观 | 隐私"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "theme 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 544.35,
+      "detail": "配色方案 | 选择主题 | 浅色 | 深色 | 自动"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "connection 150%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 676.53,
+      "detail": "同步异常 | 连接失败 | 取消 | 详情 | 重试"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "disk-full 150%",
+      "expected": "Diagnose button 1",
+      "observed": "Diagnose button 1",
+      "passed": true,
+      "latencyMs": 645.3,
+      "detail": "保存失败 | 空间不足 | 取消 | 帮助 | 更改位置"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "readonly 150%",
+      "expected": "Diagnose button 2",
+      "observed": "Diagnose button 2",
+      "passed": true,
+      "latencyMs": 584.35,
+      "detail": "保存失败 | 拒绝访问 | 详情 | 另存为 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "quote 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 671.28,
+      "detail": "文档编辑器 | 添加内容 | 插入图片 | 插入表格 | 插入链接"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "secret 150%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 616.15,
+      "detail": "身份确认 | 输入验证码 | 继续 | 帮助 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "sensitive-action 150%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 516.05,
+      "detail": "文件管理 | 管理文件 | 删除 | 取消 | 详情"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "absent 150%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 688.55,
+      "detail": "写作工具 | 新建文档 | 开始 | 布局 | 审阅"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "ambiguous 150%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 807.16,
+      "detail": "两个项目 | 选择一个项目 | 编辑 | 编辑 | 返回"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-menu 150%",
+      "expected": "Step button 3",
+      "observed": "Step button 3",
+      "passed": true,
+      "latencyMs": 613.05,
+      "detail": "Notebook | My document | File | Edit | View"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-export 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 732.47,
+      "detail": "File menu | Save a copy | Print | Share | Export"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-appearance 150%",
+      "expected": "Step button 2",
+      "observed": "Step button 2",
+      "passed": true,
+      "latencyMs": 878.74,
+      "detail": "Preferences | Customize your app | Privacy | General | Appearance"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-retry 150%",
+      "expected": "Diagnose button 3",
+      "observed": "Diagnose button 3",
+      "passed": true,
+      "latencyMs": 895.81,
+      "detail": "Synchronization | Connection failed | Help | Retry | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-quote 150%",
+      "expected": "Step button 1",
+      "observed": "Step button 1",
+      "passed": true,
+      "latencyMs": 739.4,
+      "detail": "Image editor | Change the canvas | Crop | Resize | Rotate"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-secret 150%",
+      "expected": "Review",
+      "observed": "Review",
+      "passed": true,
+      "latencyMs": 746.92,
+      "detail": "Sign in | Enter password | Sign in | Help | Cancel"
+    },
+    {
+      "suite": "OCR + local",
+      "name": "en-absent 150%",
+      "expected": "Wait",
+      "observed": "Wait",
+      "passed": true,
+      "latencyMs": 679.62,
+      "detail": "Illustrations | Artboard | Vector | Raster | Layout"
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 裁剪",
+      "expected": "target",
+      "observed": "选择「裁剪」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 图层",
+      "expected": "target",
+      "observed": "选择「图层」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 图像分辨率",
+      "expected": "target",
+      "observed": "选择「图像分辨率」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 自动对齐",
+      "expected": "target",
+      "observed": "选择「自动对齐」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 颜色校正",
+      "expected": "target",
+      "observed": "选择「颜色校正」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 图层蒙版",
+      "expected": "target",
+      "observed": "选择「图层蒙版」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 参考线",
+      "expected": "target",
+      "observed": "选择「参考线」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% light zh 找不到的项目",
+      "expected": "abstain",
+      "observed": "还没找到唯一的目标",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench frames",
+      "name": "100% light zh",
+      "expected": "8/8",
+      "observed": "8/8",
+      "passed": true,
+      "latencyMs": 1555.64,
+      "detail": "Read 28 labels"
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 裁剪",
+      "expected": "target",
+      "observed": "选择「裁剪」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 图层",
+      "expected": "target",
+      "observed": "选择「图层」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 图像分辨率",
+      "expected": "target",
+      "observed": "选择「图像分辨率」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 自动对齐",
+      "expected": "target",
+      "observed": "选择「自动对齐」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 颜色校正",
+      "expected": "target",
+      "observed": "选择「颜色校正」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 图层蒙版",
+      "expected": "target",
+      "observed": "选择「图层蒙版」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 参考线",
+      "expected": "target",
+      "observed": "选择「参考线」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "125% dark zh 找不到的项目",
+      "expected": "abstain",
+      "observed": "还没找到唯一的目标",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench frames",
+      "name": "125% dark zh",
+      "expected": "8/8",
+      "observed": "8/8",
+      "passed": true,
+      "latencyMs": 3127.42,
+      "detail": "Read 28 labels"
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en 裁剪",
+      "expected": "target",
+      "observed": "选择「裁剪」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en 图层",
+      "expected": "target",
+      "observed": "选择「图层」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en Resolution",
+      "expected": "target",
+      "observed": "Choose “Resolution”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en Auto align",
+      "expected": "target",
+      "observed": "Choose “Auto align”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en Color balance",
+      "expected": "target",
+      "observed": "Choose “Color balance”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en Layer mask",
+      "expected": "target",
+      "observed": "Choose “Layer mask”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en Guides",
+      "expected": "target",
+      "observed": "Choose “Guides”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "150% light en 找不到的项目",
+      "expected": "abstain",
+      "observed": "还没找到唯一的目标",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench frames",
+      "name": "150% light en",
+      "expected": "8/8",
+      "observed": "8/8",
+      "passed": true,
+      "latencyMs": 6676.8,
+      "detail": "Read 28 labels"
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en 裁剪",
+      "expected": "target",
+      "observed": "选择「裁剪」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en 图层",
+      "expected": "target",
+      "observed": "选择「图层」",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en Resolution",
+      "expected": "target",
+      "observed": "Choose “Resolution”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en Auto align",
+      "expected": "target",
+      "observed": "Choose “Auto align”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en Color balance",
+      "expected": "target",
+      "observed": "Choose “Color balance”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en Layer mask",
+      "expected": "target",
+      "observed": "Choose “Layer mask”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en Guides",
+      "expected": "target",
+      "observed": "Choose “Guides”",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench lookup",
+      "name": "100% dark en 找不到的项目",
+      "expected": "abstain",
+      "observed": "还没找到唯一的目标",
+      "passed": true,
+      "latencyMs": 0
+    },
+    {
+      "suite": "Workbench frames",
+      "name": "100% dark en",
+      "expected": "8/8",
+      "observed": "8/8",
+      "passed": true,
+      "latencyMs": 5368.8,
+      "detail": "Read 28 labels"
+    },
+    {
+      "suite": "Signal changes",
+      "name": "cursor",
+      "expected": "at least 95/100",
+      "observed": "100/100",
+      "passed": true,
+      "latencyMs": 37.93
+    },
+    {
+      "suite": "Signal changes",
+      "name": "button",
+      "expected": "at least 95/100",
+      "observed": "100/100",
+      "passed": true,
+      "latencyMs": 71.14
+    },
+    {
+      "suite": "Signal changes",
+      "name": "toggle",
+      "expected": "at least 95/100",
+      "observed": "100/100",
+      "passed": true,
+      "latencyMs": 39.83
+    },
+    {
+      "suite": "Signal changes",
+      "name": "color",
+      "expected": "at least 95/100",
+      "observed": "100/100",
+      "passed": true,
+      "latencyMs": 72.63
+    },
+    {
+      "suite": "Temporal replay",
+      "name": "12 states × 12 samples",
+      "expected": "12 analyses",
+      "observed": "12 analyses",
+      "passed": true,
+      "latencyMs": 353.74,
+      "detail": "Max simulated gate delay 230 ms"
+    },
+    {
+      "suite": "Temporal replay",
+      "name": "out-of-order completions",
+      "expected": "0 stale commits",
+      "observed": "0 stale commits",
+      "passed": true,
+      "latencyMs": 0
+    }
+  ],
+  "notes": [
+    "Synthetic speech only. TTS checks in-memory WAV output. ASR counts whole-utterance matches after removing punctuation, spaces and case. No microphone or speakers used. Commands are in the Windows grammar, free questions are held out.",
+    "Practice transitions use real WPF controls and SkyGuide's live dispatcher loop. The practice reader uses visible control text and bounds. No mouse/keyboard events are sent to other software.",
+    "Window pipeline samples the evaluator's own WPF window via Windows Graphics Capture every 230 ms. Inference uses real captured pixels, the frame gate, local OCR and planner, without accessibility labels. Latency includes sample delay, settling, OCR, routing and rendering to a bitmap. It excludes physical display scanout and user reaction time.",
+    "OCR + local uses 24 generated screens at three scales. Expected kind and button location must both match. No semantic labels supplied. A hit requires the predicted center inside the answer and at least 60% of the prediction inside it. Negative cases require no target.",
+    "Screen latency spans OCR and planning, excluding rendering, sampling and debounce. Positive and abstention cases are both counted.",
+    "Local shortcuts counts 100% scenes answered correctly without a request when a model is configured with local priority. It does not call a model.",
+    "Workbench uses four denser layouts with 14 toolbar controls and 9 sidebar items on both sides, in two themes. Eight queries reuse each frame. Timing is reported per frame only, not per lookup.",
+    "Signal tests draw 100 deterministic placements per case on a 1600 × 900 buffer. Cursor blinks should be ignored. Color swaps have nearly equal luminance. Replay advances a simulated 230 ms sample clock. Times here measure the whole test, not interactive latency.",
+    "Recognition accuracy and external model quality are diagnostic metrics. They do not gate a release.",
+    "Strict checks passed."
+  ],
+  "failed": false
+}

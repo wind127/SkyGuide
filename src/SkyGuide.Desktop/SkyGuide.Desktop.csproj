@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>SkyGuide</AssemblyName>
+    <RootNamespace>SkyGuide.Desktop</RootNamespace>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/SkyGuide.ico</ApplicationIcon>
+    <Platforms>AnyCPU</Platforms>
+    <Description>See your screen. Guide your every step.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SkyGuide.Core/SkyGuide.Core.csproj" />
+    <PackageReference Include="System.Speech" Version="10.0.16" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.28.0" />
+    <!-- Download only the managed binding and the Windows x64 runtime, not all mobile/desktop binaries. -->
+    <PackageDownload Include="org.k2fsa.sherpa.onnx" Version="[2.0.4]" />
+    <Reference Include="sherpa-onnx">
+      <HintPath>$(NuGetPackageRoot)/org.k2fsa.sherpa.onnx/2.0.4/lib/net10.0/sherpa-onnx.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="2.0.4" />
+    <InternalsVisibleTo Include="SkyGuide.Eval" />
+    <Content Include="../../.local/ocr/*.onnx" Link="models/ocr/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

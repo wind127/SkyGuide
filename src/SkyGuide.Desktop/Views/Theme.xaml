@@ -1,0 +1,201 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Ink" Color="#14263E" />
+  <SolidColorBrush x:Key="Subtle" Color="#58697F" />
+  <SolidColorBrush x:Key="Blue" Color="#1764EB" />
+  <SolidColorBrush x:Key="BlueLight" Color="#EAF2FF" />
+  <SolidColorBrush x:Key="Line" Color="#DCE4EF" />
+  <SolidColorBrush x:Key="Canvas" Color="#F6F8FC" />
+  <SolidColorBrush x:Key="Good" Color="#087861" />
+  <SolidColorBrush x:Key="Amber" Color="#A44B0A" />
+  <FontFamily x:Key="UI">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+  <Style x:Key="WindowBase" TargetType="Window">
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+    <Setter Property="FontFamily" Value="{StaticResource UI}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    <Setter Property="UseLayoutRounding" Value="True"/>
+  </Style>
+  <Style x:Key="Icon" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="FontSize" Value="16"/>
+  </Style>
+  <Style x:Key="Small" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="Foreground" Value="{StaticResource Subtle}"/>
+    <Setter Property="LineHeight" Value="21"/>
+  </Style>
+  <Style x:Key="Field" TargetType="TextBlock">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Margin" Value="0,0,0,8"/>
+  </Style>
+  <Style TargetType="Button">
+    <Setter Property="Background" Value="{StaticResource Canvas}"/>
+    <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Padding" Value="13,8"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid>
+            <Border x:Name="Frame" CornerRadius="9" Background="{TemplateBinding Background}"
+                    BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"/>
+            <Border x:Name="Shade" CornerRadius="9"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="False"/>
+            <Border x:Name="FocusRing" BorderThickness="2" CornerRadius="11" Margin="-3"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Shade" Property="Background" Value="#121764EB"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Shade" Property="Background" Value="#2200214E"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="FocusRing" Property="BorderBrush" Value="{StaticResource Blue}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.48"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{StaticResource Blue}"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Height" Value="44"/>
+    <Setter Property="FontSize" Value="15"/>
+  </Style>
+  <Style x:Key="Tool" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+    <Setter Property="Foreground" Value="{StaticResource Subtle}"/>
+  </Style>
+  <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Padding" Value="6,5"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="{StaticResource Blue}"/>
+  </Style>
+  <Style x:Key="Entry" TargetType="Control">
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="Padding" Value="11,8"/>
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="BorderBrush" Value="#C9D5E6"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Control">
+          <Border x:Name="FieldBorder" BorderThickness="1" CornerRadius="9"
+                  BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+            <ScrollViewer x:Name="PART_ContentHost" Margin="0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="FieldBorder" Property="BorderBrush" Value="{StaticResource Blue}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.55"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="TextBox" BasedOn="{StaticResource Entry}">
+    <Setter Property="MaxLength" Value="1000"/>
+    <Setter Property="CaretBrush" Value="{StaticResource Blue}"/>
+    <Setter Property="SelectionBrush" Value="{StaticResource Blue}"/>
+  </Style>
+  <Style TargetType="PasswordBox" BasedOn="{StaticResource Entry}"/>
+  <Style TargetType="ComboBox">
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="MaxDropDownHeight" Value="300"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <ToggleButton x:Name="Selector" Focusable="False" ClickMode="Press" Cursor="Hand"
+                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+              <ToggleButton.Template>
+                <ControlTemplate TargetType="ToggleButton">
+                  <Border CornerRadius="9" Background="White" BorderBrush="#C9D5E6" BorderThickness="1">
+                    <TextBlock Text="&#xE70D;" Style="{StaticResource Icon}" HorizontalAlignment="Right" Margin="0,0,13,0"
+                               Foreground="{StaticResource Subtle}" FontSize="12"/>
+                  </Border>
+                </ControlTemplate>
+              </ToggleButton.Template>
+            </ToggleButton>
+            <TextBlock IsHitTestVisible="False" VerticalAlignment="Center" Margin="12,0,35,0" TextTrimming="CharacterEllipsis"
+                       Text="{Binding SelectionBoxItem, RelativeSource={RelativeSource TemplatedParent}}"/>
+            <Border CornerRadius="9" BorderThickness="1" x:Name="FocusBorder" IsHitTestVisible="False"/>
+            <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}"
+                   Focusable="False" PopupAnimation="Fade">
+              <Border Width="{Binding ActualWidth, ElementName=Selector}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                      Background="White" CornerRadius="9" BorderBrush="{StaticResource Line}" BorderThickness="1" Margin="0,3" Padding="5">
+                <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto">
+                  <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="FocusBorder" Property="BorderBrush" Value="{StaticResource Blue}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border Padding="9,8" CornerRadius="6" Background="Transparent" x:Name="Choice">
+            <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True"><Setter TargetName="Choice" Property="Background" Value="{StaticResource BlueLight}"/></Trigger>
+            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Choice" Property="Background" Value="#DFEBFE"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+    <Setter Property="Padding" Value="5,0,0,0"/>
+    <Setter Property="Margin" Value="0,5"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <DrawingImage x:Key="PaperPlane">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#1764EB" Geometry="M 1,15 L 38,1 25,37 16,23 Z"/>
+        <GeometryDrawing Brush="#0B399E" Geometry="M 16,23 L 38,1 12,20 13,31 Z"/>
+        <GeometryDrawing Brush="#75BAFF" Geometry="M 1,15 L 38,1 12,20 Z"/>
+        <GeometryDrawing Brush="#A6D6FF" Geometry="M 13,31 L 16,23 19,27 Z"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+</ResourceDictionary>

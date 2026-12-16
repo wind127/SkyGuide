@@ -1,0 +1,39 @@
+<UserControl x:Class="SkyGuide.Desktop.Views.Landscape"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False">
+  <Viewbox Stretch="Uniform">
+    <Canvas Width="800" Height="500" ClipToBounds="True">
+      <Canvas.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Color="#638CEF" Offset="0"/>
+          <GradientStop Color="#ADDAFF" Offset="0.35"/>
+          <GradientStop Color="#FFE7CC" Offset="0.68"/>
+        </LinearGradientBrush>
+      </Canvas.Background>
+      <Ellipse Fill="#50FFF6D9" Width="148" Height="148" Canvas.Left="455" Canvas.Top="62"/>
+      <Ellipse Fill="#FFF5D6" Width="112" Height="112" Canvas.Left="473" Canvas.Top="80"/>
+      <Path Fill="#C2FFFFFF" Data="M 25,136 Q 50,124 72,126 C 90,109 124,111 132,116 C 153,93 199,93 223,122 Q 251,121 270,139 Z
+        M 580,122 C 615,105 631,110 647,109 Q 665,98 679,107 Q 703,82 744,106 Q 767,108 804,120 Z"/>
+      <Path Fill="#7795D7" Data="M 0,203 L 93,154 129,170 155,154 183,177 220,162 317,242 419,191 497,238 560,168 589,205 691,132 743,173 813,140 810,360 0,340 Z"/>
+      <Path Fill="#CCE2FF" Data="M 630,175 L 691,132 732,165 694,150 676,161 669,157 Z M 509,223 L 560,168 582,196 560,185 551,200 547,195 Z"/>
+      <Path Fill="#3464B8" Data="M -10,265 L 74,195 121,210 249,90 313,161 342,151 436,235 483,250 584,229 651,174 725,245 811,185 811,335 -10,335 Z"/>
+      <Path Fill="#2050A1" Data="M 249,90 L 220,191 254,164 289,228 356,291 471,276 342,151 313,161 Z"/>
+      <Path Fill="#F2F7FF" Data="M 144,188 L 249,90 313,161 342,151 388,195 340,175 316,201 278,159 270,175 245,147 203,193 211,160 Z"/>
+      <Path Fill="#B9D6FC" Data="M 249,90 L 313,161 342,151 316,201 278,159 270,175 245,147 234,159 Z"/>
+      <Path Fill="#1B448A" Data="M -1,201 L 62,250 126,233 261,306 343,299 429,250 474,289 574,255 630,226 697,245 812,179 814,365 -2,353 Z"/>
+      <Path Fill="#4B95D4" Data="M 0,315 L 812,315 812,525 -1,525 Z"/>
+      <Path Fill="#79C1E7" Data="M 0,316 L 800,316 800,326 532,334 601,350 368,361 480,369 600,397 121,390 84,367 274,353 112,346 199,341 Z"/>
+      <Path Fill="#FFE7B9" Data="M 494,321 L 551,321 561,324 490,324 Z M 504,333 L 571,334 566,337 488,336 Z M 464,346 L 543,345 568,348 463,348 Z M 521,359 L 604,362 567,363 479,361 Z"/>
+      <Path Fill="#103767" Data="M -2,259 L 72,305 208,327 318,342 180,352 0,395 Z M 410,389 L 510,378 667,343 731,303 810,243 810,403 Z"/>
+      <Path Fill="#102F55" Data="M 0,329 L 91,375 134,396 235,407 359,459 502,418 711,385 831,289 831,522 -1,521 Z"/>
+      <Path Fill="#0B2447" Data="M -1,401 L 154,443 333,513 700,433 810,364 815,519 0,514 Z"/>
+      <Path Fill="#FFF4D9" Data="M 355,375 L 376,375 373,378 358,378 Z M 365,372 L 365,346 353,372 Z"/>
+      <Path Stroke="#163760" StrokeThickness="3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+            Data="M 383,100 Q 393,98 404,106 Q 413,96 422,96 M 431,84 Q 439,83 445,89 Q 451,83 458,83 M 377,125 Q 384,124 391,129 Q 397,123 405,123"/>
+      <Path Fill="#091F3C" Data="M 78,254 L 45,346 61,339 32,395 54,385 21,459 71,444 71,495 84,495 84,445 132,466 104,394 124,405 91,338 109,347 Z
+         M 746,209 L 717,297 732,291 697,366 716,359 682,433 738,411 738,477 751,477 751,413 800,435 770,355 792,367 761,290 775,295 Z
+         M 653,320 L 628,383 640,379 616,436 646,425 646,460 656,460 656,422 692,435 666,376 678,384 Z"/>
+    </Canvas>
+  </Viewbox>
+</UserControl>

@@ -1,0 +1,108 @@
+{
+  "environment": {
+    "Platform": "Windows 10.0.22631.0 · .NET 10.0.16 · 12 logical processors",
+    "OCR": "zh-Hans-CN",
+    "Model": "Qwen3.5-0.8B-Q4_K_M (image + OCR)"
+  },
+  "stats": [
+    {
+      "suite": "Model Q&A",
+      "hits": 6,
+      "total": 10,
+      "p50ms": 17685.27,
+      "p95ms": 50473.99
+    }
+  ],
+  "samples": [
+    {
+      "suite": "Model Q&A",
+      "name": "图片背景需要透明，PNG 和 JPG 有什么区别？",
+      "expected": "png + 透明",
+      "observed": "Explain",
+      "passed": true,
+      "latencyMs": 16435.39,
+      "detail": "PNG 与 JPG 的区别。PNG 是位图格式，支持透明背景，适合需要透明图标的场景；JPG 是位图格式，默认无透明背景，适合需要清晰图像的场景。两者都是位图，但 PNG 的透明支持功能更强。"
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "为什么 JPG 压缩后画面可能会变模糊？",
+      "expected": "有损",
+      "observed": "Explain",
+      "passed": false,
+      "latencyMs": 16304.48,
+      "detail": "模糊原因。JPG 压缩算法在降低文件体积时，会采用近似算法对像素数据进行采样和舍入，导致图像细节丢失，从而产生模糊效果。"
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "Windows 软件里撤销上一步常用的快捷键是什么？",
+      "expected": "ctrlz",
+      "observed": "Explain",
+      "passed": true,
+      "latencyMs": 40546.36,
+      "detail": "Windows 软件撤销快捷键。在 Windows 软件中，撤销上一步通常使用 Ctrl+Z 快捷键。这是标准操作，用于将当前操作撤销到上一次操作前的状态。"
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "深色模式有什么作用？",
+      "expected": "深色",
+      "observed": "Explain",
+      "passed": true,
+      "latencyMs": 21023.35,
+      "detail": "深色模式的作用。深色模式通过降低屏幕亮度来减少蓝光对眼睛的潜在伤害，同时提升屏幕的对比度，使内容更清晰易读。它还能减少屏幕发热，延长电池寿命，并提升整体视觉体验。"
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "解释一下这个报错，重试之前应该检查什么？",
+      "expected": "网络",
+      "observed": "Explain",
+      "passed": true,
+      "latencyMs": 17685.27,
+      "detail": "同步异常。根据画面显示，当前报错为‘同步异常’且‘连接失败’，这通常意味着后端服务无法与客户端建立连接。建议先检查网络是否能正常打开其他页面，若无法打开则需恢复连接后再重试。如果仅此页面失败，请检查服务状态。"
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "为什么保存不成功？结合画面解释一下。",
+      "expected": "空间",
+      "observed": "Explain",
+      "passed": true,
+      "latencyMs": 11898.36,
+      "detail": "空间不足。保存失败是因为当前目标盘剩余空间不足，导致无法完成保存操作。建议先检查目标盘剩余空间，如果空间足够，则尝试另存到有足够空间的文件夹。"
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "What does PDF stand for?",
+      "expected": "portabledocumentformat",
+      "observed": "Explain",
+      "passed": true,
+      "latencyMs": 13487.71,
+      "detail": "PDF stands for Portable Document Format. PDF is a widely used digital format for documents that requires a specific set of characteristics and properties to be preserved when copied, printed, or transmitted. It is a standard for documents that requires a specific set of characteristics and properties to be preserved when copied, printed, or transmitted."
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "What is the difference between Crop and Resize?",
+      "expected": "crop + resize",
+      "observed": "CoachException",
+      "passed": false,
+      "latencyMs": 37302.99
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "What keyboard shortcut usually saves a file on Windows?",
+      "expected": "ctrls",
+      "observed": "TaskCanceledException",
+      "passed": false,
+      "latencyMs": 50473.99
+    },
+    {
+      "suite": "Model Q&A",
+      "name": "What does this error mean and what should I check first?",
+      "expected": "connect",
+      "observed": "TaskCanceledException",
+      "passed": false,
+      "latencyMs": 45159.15
+    }
+  ],
+  "notes": [
+    "Ten scripted follow-ups use the actual configured model. A pass requires an explanation without a pointer and all predeclared substrings. This checks key terms, not factual accuracy or tutoring quality. Full replies are included for review."
+  ]
+}
