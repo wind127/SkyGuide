@@ -45,6 +45,18 @@ internal static class StartupCheck
             ink.Arrange(new(0, 0, 400, 200));
             bitmap.Render(ink);
             if (ink.Placement == null) return 5;
+            // The release must include the vector resources and the pixel-only locator.
+            if ((await IconAtlas.GetAsync(default)).Count < 100) return 6;
+            var drawing = new DrawingVisual();
+            using (var dc = drawing.RenderOpen())
+            {
+                dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, 400, 200));
+                dc.DrawRectangle(Brushes.Black, null, new Rect(288, 78, 24, 4));
+                dc.DrawRectangle(Brushes.Black, null, new Rect(298, 68, 4, 24));
+            }
+            bitmap.Render(drawing);
+            var scene = await IconReader.ReadAsync(new("Add"), Pixels.From(bitmap), [], [], default);
+            if (scene.Icon == null || !scene.Icon.Bounds.Contains(.75, .4)) return 7;
             if (voicePath != null)
             {
                 // Also exercise native library extraction, Unicode paths and the separate speech asset.

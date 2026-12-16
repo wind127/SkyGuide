@@ -14,19 +14,22 @@ namespace SkyGuide.Eval;
 /// <summary>Static public benchmark. Predictions use pixels and the instruction only. No model, shell or UI Automation.</summary>
 internal static partial class ScreenSpotAudit
 {
-    private const string IndexHash = "96F494E0B28EEAD9187C67794B02BDE63350B9CB753ACC5FC0384FA77C7182A4";
+    internal const string IndexHash = "96F494E0B28EEAD9187C67794B02BDE63350B9CB753ACC5FC0384FA77C7182A4";
 
-    private sealed record Item(
+    internal sealed record Item(
         [property: JsonPropertyName("img_filename")] string File,
         [property: JsonPropertyName("instruction")] string Instruction,
         [property: JsonPropertyName("bbox")] int[] Bounds,
         [property: JsonPropertyName("data_source")] string Source,
-        [property: JsonPropertyName("data_type")] string Kind);
+        [property: JsonPropertyName("data_type")] string Kind,
+        [property: JsonPropertyName("sha256")] string? Digest = null,
+        [property: JsonPropertyName("instruction_cn")] string? Chinese = null,
+        [property: JsonPropertyName("app")] string? App = null);
 
     [GeneratedRegex(@"^pc_[0-9a-f-]{36}\.png$")]
     private static partial Regex ImageName();
 
-    private static bool Development(string file) => file[3] is >= '0' and <= '5';
+    internal static bool Development(string file) => file[3] is >= '0' and <= '5';
 
     public static async Task Run(Report report, string folder, string split, bool inspect)
     {
@@ -57,15 +60,18 @@ internal static partial class ScreenSpotAudit
             foreach (var (item, i) in group)
             {
                 var lesson = new Lesson(item.Instruction);
-                var scene = new Scene(CaptionButtons.Enrich(lesson, labels, frame.Bgra, frame.Width, frame.Height));
+                string? shapes = null;
+                var scene = await IconReader.ReadAsync(lesson, frame, labels, [], default,
+                    inspect ? trace => shapes = trace : null);
                 var output = (await router.TryLocalAsync(lesson, scene, false, true, default))!;
                 var predicted = output.Target?.MapTo(size);
                 int[] b = item.Bounds;
                 var expected = new Box(b[0], b[1], b[2], b[3]);
                 bool hit = predicted is { } p && expected.Contains(p.CenterX, p.CenterY);
                 string observed = predicted is { } point ? $"point ({point.CenterX:F0}, {point.CenterY:F0})" : $"abstain ({output.Kind})";
-                string? detail = inspect ? $"{item.Instruction} | {output.Title} | {string.Join(", ", labels.Select(l => l.Text))}" : null;
-                report.Record("Windows " + item.Kind, $"pc-{i:D3}", "inside annotated box", observed, hit, 0, detail);
+                string? detail = inspect ? $"{item.Instruction} | {output.Title} | {shapes} | {string.Join(", ", labels.Select(l => l.Text))}" : null;
+                report.Record("Windows " + item.Kind, $"pc-{i:D3}", "inside annotated box", observed, hit, 0, detail,
+                    predicted is { } center ? new(center.CenterX, center.CenterY) : null);
                 results.Add((item.Kind, predicted != null, hit));
             }
             report.Record("Public frame OCR", $"pc-{group.First().i:D3}", "readable labels", $"{labels.Count} labels",

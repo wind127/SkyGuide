@@ -16,9 +16,10 @@ public sealed class VisionOptions
     public string Key { get; }
     public bool SendImage { get; }
     public bool Structured { get; }
+    public bool PointOnly { get; }
     public bool IsOpenAi => Endpoint.IdnHost.Equals("api.openai.com", StringComparison.OrdinalIgnoreCase);
 
-    public VisionOptions(string endpoint, string model, string key, bool sendImage, bool structured = true)
+    public VisionOptions(string endpoint, string model, string key, bool sendImage, bool structured = true, bool pointOnly = false)
     {
         if (!Uri.TryCreate(endpoint.Trim(), UriKind.Absolute, out var uri) ||
             (uri.Scheme != Uri.UriSchemeHttps && !(uri.Scheme == Uri.UriSchemeHttp &&
@@ -30,6 +31,9 @@ public sealed class VisionOptions
         Key = key.Trim();
         SendImage = sendImage;
         Structured = structured;
+        PointOnly = pointOnly;
+        if (pointOnly && (!sendImage || uri.IdnHost != "127.0.0.1" || uri.Port <= 0))
+            throw new CoachException("图标定位模式需要 127.0.0.1 上的视觉模型，并允许附加画面。");
         if (Model.Length is < 1 or > 160 || Model.Any(char.IsControl))
             throw new CoachException("请填写模型名称。");
         if (IsOpenAi && Key.Length == 0)

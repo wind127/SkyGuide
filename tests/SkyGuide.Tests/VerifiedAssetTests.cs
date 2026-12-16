@@ -17,6 +17,52 @@ public class VerifiedAssetTests
             Task.FromResult(answer(request));
     }
 
+    [Fact]
+    public async Task DownloadsLargeAssetsInBoundedRangesFromTheResumeOffset()
+    {
+        using var partial = new MemoryStream();
+        partial.WriteByte(Model[0]);
+        int requests = 0;
+        using var http = new HttpClient(new Server(req =>
+        {
+            var range = req.Headers.Range!.Ranges.Single();
+            int from = (int)range.From!.Value, to = (int)range.To!.Value;
+            Assert.Equal(1 + requests++ * 2, from);
+            Assert.Equal(from + 1, to);
+            var response = new HttpResponseMessage(HttpStatusCode.PartialContent)
+                { Content = new ByteArrayContent(Model[from..(to + 1)]) };
+            response.Content.Headers.ContentRange = new ContentRangeHeaderValue(from, to, Model.Length);
+            return response;
+        }));
+        await File.ReceiveAsync(http, partial, new Progress<int>(), default, maxRange: 2);
+        Assert.Equal(3, requests);
+        Assert.Equal(Model, partial.ToArray());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task RetriesAreBoundedPerRangeAndKeepTheLastValidPrefix(bool wrongRange)
+    {
+        using var partial = new MemoryStream();
+        int requests = 0;
+        using var http = new HttpClient(new Server(req =>
+        {
+            int start = (int)req.Headers.Range!.Ranges.Single().From!;
+            Assert.Equal(requests / 2 * 2, start);
+            var fault = ++requests % 2 != 0;
+            if (fault && !wrongRange) return new(HttpStatusCode.ServiceUnavailable);
+            int last = Math.Min(start + 1, Model.Length - 1);
+            var result = new HttpResponseMessage(HttpStatusCode.PartialContent)
+                { Content = new ByteArrayContent(Model[start..(last + 1)]) };
+            result.Content.Headers.ContentRange = new ContentRangeHeaderValue(start, last, Model.Length + (fault ? 1 : 0));
+            return result;
+        }));
+        await File.ReceiveAsync(http, partial, new Progress<int>(), default, maxRange: 2);
+        Assert.Equal(8, requests);
+        Assert.Equal(Model, partial.ToArray());
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

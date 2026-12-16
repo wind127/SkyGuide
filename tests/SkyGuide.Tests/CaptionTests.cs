@@ -52,6 +52,20 @@ public class CaptionTests
     }
 
     [Fact]
+    public void TruncatedBarRequiresAnActualNeighborAndOnlyExposesTheVisibleDash()
+    {
+        Row(230, 15, 12, 50, false, true);
+        byte[] Crop(int width) => Enumerable.Range(0, Height)
+            .SelectMany(y => _frame.Skip(y * Width * 4).Take(width * 4)).ToArray();
+        var partial = Crop(285);
+        var match = Assert.Single(CaptionButtons.Enrich(new("帮我找最小化按钮"), [], partial, 285, Height));
+        Assert.True(match.Bounds.MapTo(new(0, 0, 285, Height)).Contains(236, 21));
+        Assert.Empty(CaptionButtons.Enrich(new("最大化"), [], partial, 285, Height));
+        Assert.Empty(CaptionButtons.Enrich(new("最小化"), [], Crop(275), 275, Height));
+        Assert.Empty(CaptionButtons.Enrich(new("最小化"), [], Crop(281), 281, Height));
+    }
+
+    [Fact]
     public void NeverInfersFromTheCornerAlone()
     {
         Assert.Empty(Read("最小化"));

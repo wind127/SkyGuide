@@ -2,7 +2,8 @@ namespace SkyGuide.Core;
 
 /// <summary>
 /// A narrow visual fallback for classic Windows title bars. Require a dash, a square and
-/// a cross on a common baseline. A cropped, nonstandard or ambiguous group gets no pointer.
+/// a cross on a common baseline. Only a fully visible minimize dash can also use a
+/// matching square cut by the right frame edge. An isolated dash is never enough.
 /// </summary>
 public static class CaptionButtons
 {
@@ -11,16 +12,13 @@ public static class CaptionButtons
     public static IReadOnlyList<Label> Enrich(Lesson lesson, IReadOnlyList<Label> labels,
         byte[] bgra, int width, int height)
     {
-        string q = GuidancePolicy.Fold(lesson.Current);
         if (width < 80 || height < 16 || (long)width * height > bgra.Length / 4 || LocalCoach.HasExplicitTarget(lesson.Current))
             return labels;
-        var symbol = q switch
+        var symbol = IconIntent.Read(lesson.Current)?.Kind switch
         {
-            "最小化" or "最小化窗口" or "最小化这个窗口" or "minimize" or "minimizewindow" or
-                "minimizethiswindow" or "minimizethewindow" or "minimisewindow" => Symbol.Minimize,
-            "最大化" or "最大化窗口" or "最大化这个窗口" or "maximize" or "maximizewindow" or
-                "maximizethiswindow" or "maximizethewindow" or "maximisewindow" => Symbol.Maximize,
-            "关闭窗口" or "关闭这个窗口" or "closewindow" or "closethiswindow" or "closethewindow" => Symbol.Close,
+            IconKind.Minimize => Symbol.Minimize,
+            IconKind.Maximize => Symbol.Maximize,
+            IconKind.Close => Symbol.Close,
             _ => (Symbol?)null
         };
         if (symbol == null) return labels;
@@ -47,7 +45,7 @@ public static class CaptionButtons
         int candidates = 0;
         Box? result = null;
         for (int y = 6; y < h - 6; y++)
-        for (int x = 3; x < w - 54; x++)
+        for (int x = 3; x < w - 27; x++)
         {
             int background = Light(x - 1, y);
             if (Math.Abs(Light(x, y) - background) < 86) continue;
@@ -67,6 +65,13 @@ public static class CaptionButtons
             if (!clear) continue;
             if (++candidates > 256) return null;
 
+            if (wanted == Symbol.Minimize && top < length * 2 && ClippedNeighbor(x, top, length, background))
+            {
+                var box = new Box(x, top, length, length).Pad(3).Intersect(new(0, 0, w, h));
+                if (result is { } previous && previous.Intersect(box).Area == 0) return null;
+                result = box;
+                continue;
+            }
             int maxDistance = Math.Min(length * 6, (w - x - length - 2) / 2);
             for (int d = length * 3; d <= maxDistance; d++)
             {
@@ -80,6 +85,23 @@ public static class CaptionButtons
             }
         }
         return result?.RelativeTo(new(0, 0, w, h));
+
+        bool ClippedNeighbor(int left, int top, int n, int background)
+        {
+            int middle = top + n / 2;
+            bool Ink(int x, int y) => Math.Abs(Light(x, y) - background) > 65;
+            int first = left + n;
+            while (first < w && !Ink(first, middle)) first++;
+            if (first - left < n * 3 || first - left > n * 6 || w - first < 3 || w - first >= n) return false;
+            // A continuous left stem with both horizontal strokes reaching the cropped edge.
+            int t = middle, b = middle;
+            while (t > top - 1 && Ink(first, t - 1)) t--;
+            while (b < top + n && Ink(first, b + 1)) b++;
+            if (b - t + 1 < n * .75 || Ink(first, t - 1) || Ink(first, b + 1)) return false;
+            for (int x = first + 1; x < w; x++)
+                if (!Ink(x, t) || !Ink(x, b) || x > first + 1 && Ink(x, middle)) return false;
+            return true;
+        }
 
         bool LooksLikeCross(int x, int y0, int n)
         {

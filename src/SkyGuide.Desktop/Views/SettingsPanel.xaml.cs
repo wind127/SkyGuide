@@ -8,6 +8,7 @@ namespace SkyGuide.Desktop.Views;
 internal sealed class Preferences
 {
     public VisionOptions? Model { get; init; }
+    public bool BuiltinVision { get; init; }
     public string? Ocr { get; init; }
     public string? SpeechCulture { get; init; }
     public bool Enhanced { get; init; }
@@ -27,13 +28,16 @@ public partial class SettingsPanel : UserControl
     public SettingsPanel()
     {
         InitializeComponent();
-        EngineChoice.ItemsSource = new[] { "本地指导 · 无需密钥", "OpenAI 视觉模型", "本机或兼容 Chat Completions 的模型" };
+        EngineChoice.ItemsSource = new[] { "本地指导 · 无需密钥", "图标增强 · 本机 GUI-Owl", "OpenAI 视觉模型",
+            "兼容 Chat Completions 的模型", "自定义本机定位服务" };
         Address.TextChanged += (_, _) => Secret.Clear();
     }
 
     internal void Open(Preferences preferences)
     {
-        EngineChoice.SelectedIndex = preferences.Model == null ? 0 : preferences.Model.IsOpenAi ? 1 : 2;
+        EngineChoice.SelectedIndex = preferences.BuiltinVision ? 1 : preferences.Model == null ? 0 :
+            preferences.Model.PointOnly ? 4 : preferences.Model.IsOpenAi ? 2 : 3;
+        ShowGrounder();
         if (preferences.Model is { } model)
         {
             Address.Text = model.Endpoint.AbsoluteUri;
@@ -63,14 +67,61 @@ public partial class SettingsPanel : UserControl
     private void SelectEngine(object sender, SelectionChangedEventArgs e)
     {
         bool local = EngineChoice.SelectedIndex == 0;
+        bool builtin = EngineChoice.SelectedIndex == 1;
+        bool point = EngineChoice.SelectedIndex == 4;
         LocalDescription.Visibility = local ? Visibility.Visible : Visibility.Collapsed;
-        RemoteOptions.Visibility = local ? Visibility.Collapsed : Visibility.Visible;
+        GrounderOptions.Visibility = builtin ? Visibility.Visible : Visibility.Collapsed;
+        RemoteOptions.Visibility = local || builtin ? Visibility.Collapsed : Visibility.Visible;
+        ChatNote.Visibility = Structured.Visibility = Images.Visibility = point ? Visibility.Collapsed : Visibility.Visible;
+        PointNote.Visibility = point ? Visibility.Visible : Visibility.Collapsed;
+        PreferLocal.Content = point ? "优先使用本地匹配，再请求定位" : "优先在本机处理常用步骤，追问再用模型";
         Secret.Clear();
-        bool openai = EngineChoice.SelectedIndex == 1;
+        bool openai = EngineChoice.SelectedIndex == 2;
         Address.IsReadOnly = openai;
         Address.Text = openai ? VisionOptions.OpenAiEndpoint : "http://127.0.0.1:8080/v1/chat/completions";
-        Model.Text = openai ? VisionOptions.OpenAiDefaultModel : "local";
+        Model.Text = openai ? VisionOptions.OpenAiDefaultModel : point ? GrounderPack.Model : "local";
         Images.IsChecked = true;
+    }
+
+    private void ShowGrounder()
+    {
+        bool ready = GrounderPack.Installed;
+        InstallGrounder.Content = ready ? "重新检查图标增强包" : "下载图标增强包（约 1.58 GB）";
+        GrounderStatus.Text = ready ? "增强包已就绪，点「应用设置」启用。" : "无需密钥，下载可暂停后续传。";
+    }
+
+    private async void GetGrounder(object sender, RoutedEventArgs e)
+    {
+        if (_download != null) { _download.Cancel(); return; }
+        var source = _download = new();
+        Install.IsEnabled = EngineChoice.IsEnabled = false;
+        try
+        {
+            InstallGrounder.Content = "正在连接… 点击取消";
+            GrounderStatus.Text = "下载完成后会校验三个文件的 SHA-256。";
+            var progress = new Progress<int>(p =>
+            {
+                if (_download == source) InstallGrounder.Content = $"已下载 {p}% · 点击取消";
+            });
+            await GrounderPack.DownloadAsync(GrounderPack.Folder, progress, source.Token);
+            ShowGrounder();
+        }
+        catch (OperationCanceledException) when (source.IsCancellationRequested)
+        {
+            InstallGrounder.Content = "继续下载图标增强包";
+            GrounderStatus.Text = "下载已暂停。已收到的数据会保留在本机。";
+        }
+        catch (Exception)
+        {
+            InstallGrounder.Content = "重试下载图标增强包";
+            GrounderStatus.Text = "下载或校验失败。请检查网络和可用空间后重试。";
+        }
+        finally
+        {
+            source.Dispose();
+            _download = null;
+            Install.IsEnabled = EngineChoice.IsEnabled = true;
+        }
     }
 
     private void ShowPack()
@@ -83,6 +134,7 @@ public partial class SettingsPanel : UserControl
     {
         if (_download != null) { _download.Cancel(); return; }
         var source = _download = new();
+        InstallGrounder.IsEnabled = EngineChoice.IsEnabled = false;
         try
         {
             Install.Content = "正在连接… 点击取消";
@@ -107,6 +159,7 @@ public partial class SettingsPanel : UserControl
         {
             source.Dispose();
             _download = null;
+            InstallGrounder.IsEnabled = EngineChoice.IsEnabled = true;
             ShowPack();
         }
     }
@@ -123,18 +176,22 @@ public partial class SettingsPanel : UserControl
     private void Apply(object sender, RoutedEventArgs e)
     {
         if (_download != null) { Notice?.Invoke("请等待下载完成，或点击下载进度取消。"); return; }
+        bool builtin = EngineChoice.SelectedIndex == 1;
+        bool point = EngineChoice.SelectedIndex == 4;
+        if (builtin && !GrounderPack.Installed) { Notice?.Invoke("请先下载图标增强包，或选择本地指导。"); return; }
         try
         {
             var preferences = new Preferences
             {
-                Model = EngineChoice.SelectedIndex == 0 ? null : new VisionOptions(Address.Text, Model.Text, Secret.Password,
-                    Images.IsChecked == true, Structured.IsChecked == true),
+                Model = EngineChoice.SelectedIndex <= 1 ? null : new VisionOptions(Address.Text, Model.Text, Secret.Password,
+                    point || Images.IsChecked == true, !point && Structured.IsChecked == true, point),
+                BuiltinVision = builtin,
                 Ocr = OcrChoice.SelectedIndex <= 0 ? null : OcrChoice.SelectedItem as string,
                 SpeechCulture = VoiceChoice.SelectedIndex <= 0 ? null : VoiceChoice.SelectedItem as string,
                 Enhanced = VoiceChoice.SelectedItem as string == Pack,
                 ReadAloud = ReadAloud.IsChecked == true,
                 AutoAsk = AutoAsk.IsChecked == true,
-                PreferLocal = PreferLocal.IsChecked == true
+                PreferLocal = builtin || PreferLocal.IsChecked == true
             };
             Secret.Clear();
             Closed?.Invoke(preferences);

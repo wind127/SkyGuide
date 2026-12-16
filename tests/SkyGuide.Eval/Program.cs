@@ -49,6 +49,10 @@ internal static class Program
         if (suite is "pipeline" or "all") await PipelineAudit.Run(report);
         if (suite is "screen" or "all") await ScreenAudit.Run(report, Option("--model-url"), Option("--model-name"), args.Contains("--ocr-only"), Option("--ocr-path"));
         if (suite == "ocr-study") await OcrStudy.Run(report);
+        if (suite == "icons")
+            await PointAudit.Run(report, Option("--input"), Option("--split") ?? "dev", Option("--model-url"),
+                Option("--model-name"), args.Contains("--hybrid-only"), args.Contains("--resume"), args.Contains("--inspect"),
+                Option("--provider"), Option("--model-folder") ?? ".local/grounders", Option("--resolution") ?? "standard");
         if (suite == "screenspot")
         {
             if (args.Contains("--model-url")) throw new ArgumentException("The public benchmark is local-only.");
@@ -59,6 +63,10 @@ internal static class Program
         if (suite == "cache-study") await CacheStudy.Run(report);
         if (suite == "questions") await QuestionAudit.Run(report, Option("--model-url"), Option("--model-name"), args.Contains("--ocr-only"));
         if (suite == "showcase") await Showcase.Run(report);
+        if (suite == "web-demo") await WebDemo.Run(report);
+        if (suite is "icon-lab" or "all") await IconLab.Run(report);
+        if (suite is "pack-check" or "pack-ranges")
+            await GrounderAudit.Run(report, Option("--model-folder") ?? ".local/grounders", suite == "pack-ranges");
         if (suite is "temporal" or "all") TemporalAudit.Run(report);
         if (args.Contains("--strict")) report.Enforce(suite);
         report.Save();

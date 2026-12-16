@@ -23,7 +23,7 @@ internal sealed class WindowStream : IDisposable
     private SizeInt32 _size;
     private Pixels? _last;
     private volatile bool _closed;
-    private readonly Stopwatch _initial = Stopwatch.StartNew();
+    private readonly Stopwatch _initial = new();
 
     public WindowStream(nint handle)
     {
@@ -38,6 +38,9 @@ internal sealed class WindowStream : IDisposable
             _session = _pool.CreateCaptureSession(item);
             _session.IsCursorCaptureEnabled = false;
             _session.StartCapture();
+            // Device and frame-pool creation can be slow on a cold GPU. Count only time
+            // when the session can actually deliver frames towards the fallback deadline.
+            _initial.Restart();
         }
         catch
         {

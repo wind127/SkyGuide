@@ -6,8 +6,9 @@ using System.Text.Json.Serialization;
 
 namespace SkyGuide.Eval;
 
+internal sealed record Pixel(double X, double Y);
 internal sealed record Sample(string Suite, string Name, string Expected, string Observed, bool Passed,
-    double LatencyMs, string? Detail = null);
+    double LatencyMs, string? Detail = null, Pixel? Center = null);
 
 internal sealed class Report(string folder)
 {
@@ -17,9 +18,10 @@ internal sealed class Report(string folder)
     public List<string> Notes { get; } = [];
     public bool Failed { get; set; }
 
-    public void Record(string suite, string name, string expected, string observed, bool pass, double elapsed, string? detail = null)
+    public void Record(string suite, string name, string expected, string observed, bool pass, double elapsed,
+        string? detail = null, Pixel? center = null)
     {
-        var row = new Sample(suite, name, expected, observed, pass, Math.Round(elapsed, 2), detail);
+        var row = new Sample(suite, name, expected, observed, pass, Math.Round(elapsed, 2), detail, center);
         Samples.Add(row);
         Console.WriteLine($"{(pass ? " OK " : "MISS")} {suite} / {name}  {observed}  {elapsed:F0} ms");
     }
@@ -56,11 +58,21 @@ internal sealed class Report(string folder)
         {
             Require("Desktop checks", 4);
             Require("Practice transitions", 11);
+            Require("Practice icons", 1);
             Require("Accessibility", 2);
             Require("Graphics capture", 1);
             Require("Native capture", 1);
         }
         if (suite == "showcase") Require("Showcase", 5);
+        if (suite == "web-demo") Require("Web walkthrough", 11);
+        if (suite is "icon-lab" or "all")
+        {
+            Require("Toolbar", 432, .80);
+            Require("Absent", 432, .99);
+            Require("Duplicate", 432, .99);
+        }
+        if (suite == "pack-check") Require("Pack lifecycle", 4);
+        if (suite == "pack-ranges") Require("Pack lifecycle", 3);
         if (suite == "cache-study")
         {
             Require("Region reuse", 12);

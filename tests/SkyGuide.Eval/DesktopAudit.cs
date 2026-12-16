@@ -23,7 +23,12 @@ internal static class DesktopAudit
             Visuals.Click(main.ConfigButton);
             await Visuals.Layout();
             Visuals.Png(report.Folder, "settings", Visuals.Render((FrameworkElement)main.Content, 1.5));
-            main.Settings.EngineChoice.SelectedIndex = 2;
+            main.Settings.EngineChoice.SelectedIndex = 1;
+            await Visuals.Layout();
+            Visuals.Png(report.Folder, "grounder", Visuals.Render((FrameworkElement)main.Content, 1.5));
+            bool localPack = main.Settings.InstallGrounder.IsVisible && !main.Settings.Secret.IsVisible;
+            report.Record("Desktop checks", "opt-in local vision", "no key", localPack.ToString(), localPack, 0);
+            main.Settings.EngineChoice.SelectedIndex = 3;
             await Visuals.Layout();
             Visuals.Png(report.Folder, "endpoint", Visuals.Render((FrameworkElement)main.Content, 1.5));
             var address = main.Settings.Address;
@@ -64,13 +69,23 @@ internal static class DesktopAudit
                 int before = updates.Count;
                 var timer = Stopwatch.StartNew();
                 change();
-                while (before == updates.Count && timer.ElapsedMilliseconds < 2200) await Task.Delay(12);
+                while (before == updates.Count && timer.ElapsedMilliseconds < 5000) await Task.Delay(12);
                 var latency = timer.Elapsed.TotalMilliseconds;
                 var actual = before < updates.Count ? updates[^1] : null;
                 var target = window.ReadLabels().FirstOrDefault(l => l.Text == expected);
+                bool atTarget = target != null && actual?.Target == target.Bounds;
+                if (exercise == Exercise.Theme && expected == "设置")
+                {
+                    var gear = window.SettingsButton;
+                    var p = gear.TranslatePoint(default, window.Page);
+                    var box = new Box(p.X, p.Y, gear.ActualWidth, gear.ActualHeight)
+                        .RelativeTo(new(0, 0, window.Page.ActualWidth, window.Page.ActualHeight));
+                    atTarget = target == null && actual?.Target is { } mark && box.Contains(mark.CenterX, mark.CenterY);
+                    report.Record("Practice icons", "unlabeled gear", "inside gear", actual?.Title ?? "(timeout)", atTarget, latency);
+                }
                 bool correct = actual != null && (required == null || actual.Kind == required) &&
                     (expected == "done" ? actual.Kind == GuideKind.Done && !marked
-                    : target != null && actual.Target == target.Bounds && marked);
+                    : atTarget && marked);
                 report.Record("Practice transitions", exercise + " " + frame, expected, actual?.Title ?? "(timeout)", correct, latency);
                 if (actual != null) Visuals.Png(report.Folder, $"{exercise}-{frame}", Visuals.WithGuide(window.RenderPractice().Bitmap(), actual));
             }

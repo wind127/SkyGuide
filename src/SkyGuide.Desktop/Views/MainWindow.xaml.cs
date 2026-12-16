@@ -141,6 +141,16 @@ public partial class MainWindow : Window
     private void UpdateDisclosure()
     {
         var model = _options.Model;
+        if (_options.BuiltinVision || model?.PointOnly == true)
+        {
+            string source = _options.BuiltinVision ? "本机 GUI-Owl" : model!.Endpoint.Authority;
+            EngineSummary.Text = $"图标增强 · {source}";
+            Consent.Visibility = Visibility.Visible;
+            Consent.IsChecked = false;
+            ConsentText.Text = (Scope.SelectedIndex == 1 ? "允许观察整个所选显示器，包括通知和其他窗口。" : "") +
+                $"同意将画面和当前问题交给{source}定位，最多 30 次。";
+            return;
+        }
         string data = model?.SendImage == true ? "画面、文字和对话" : "识别文字和对话";
         EngineSummary.Text = model == null ? "本地指导 · 画面仅在本机处理" : $"{model.Endpoint.Host} · {(model.SendImage ? "视觉模式" : "仅文字")}";
         Consent.Visibility = model != null || Scope.SelectedIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
@@ -329,7 +339,8 @@ public partial class MainWindow : Window
     private void UpdateNote()
     {
         if (_lesson == null) return;
-        string mode = _lesson.ModelEnabled ? $"{_options.Model!.Endpoint.Host} · 剩余 {_lesson.Remaining} 次" : "本机处理";
+        string mode = _lesson.ModelEnabled
+            ? $"{_options.Model?.Endpoint.Host ?? "本机 GUI-Owl"} · 剩余 {_lesson.Remaining} 次" : "本机处理";
         if (!ShowInTaskbar)
         {
             SessionNote.Text = mode;

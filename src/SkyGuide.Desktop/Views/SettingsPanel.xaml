@@ -6,8 +6,17 @@
     <TextBlock Style="{StaticResource Small}" Text="设置仅本次打开有效。密钥不会写入文件。"/>
     <TextBlock Text="指导方式" Style="{StaticResource Field}" Margin="0,17,0,7"/>
     <ComboBox x:Name="EngineChoice" AutomationProperties.Name="指导方式" SelectionChanged="SelectEngine"/>
-    <TextBlock x:Name="LocalDescription" Text="本地识别屏幕文字，查找控件、完成常用流程和排查常见错误。开放式问答请选用模型。"
+    <TextBlock x:Name="LocalDescription" Text="离线查找控件、文字和常见图标。可试「播放下一首」或「帮我找齿轮图标」。陌生图标可选图标增强。"
                Style="{StaticResource Small}" Margin="0,7,0,0"/>
+    <StackPanel x:Name="GrounderOptions" Visibility="Collapsed">
+      <TextBlock Text="先用本地文字、控件名和图标形状匹配。找不到时，在本机运行 GUI-Owl 视觉模型，给出一个可能的位置。"
+                 Style="{StaticResource Small}" Margin="0,8,0,6"/>
+      <Button x:Name="InstallGrounder" HorizontalAlignment="Left" Style="{StaticResource Link}"
+              Click="GetGrounder" Padding="0,6" Content="下载图标增强包（约 1.58 GB）"/>
+      <TextBlock x:Name="GrounderStatus" Style="{StaticResource Small}"/>
+      <TextBlock Text="从 Hugging Face 和 GitHub 下载模型及 llama.cpp CPU 运行库。校验后，仅在需要时启动。推理可能要几十秒，暂停后释放内存。开放式问答请用通用视觉模型。"
+                 Style="{StaticResource Small}" Margin="0,5,0,0"/>
+    </StackPanel>
     <StackPanel x:Name="RemoteOptions" Visibility="Collapsed">
       <TextBlock Text="Chat Completions 完整地址" Style="{StaticResource Field}" Margin="0,12,0,5"/>
       <TextBox x:Name="Address" FontSize="13" AutomationProperties.Name="接口地址"/>
@@ -18,7 +27,8 @@
       <CheckBox x:Name="Images" Content="向模型附加画面，支持图标定位" Margin="0,12,0,5"/>
       <CheckBox x:Name="PreferLocal" Content="优先在本机处理常用步骤，追问再用模型" IsChecked="True"/>
       <CheckBox x:Name="Structured" Content="严格 JSON 格式（服务不支持时可关闭）" IsChecked="True"/>
-      <TextBlock Style="{StaticResource Small}" Text="每轮会发送目标、问题、近期对话和识别到的文字。第三方服务可能记录数据或收费。请勿分享隐私。"/>
+      <TextBlock x:Name="ChatNote" Style="{StaticResource Small}" Text="每轮会发送目标、问题、近期对话和识别到的文字。第三方服务可能记录数据或收费。请勿分享隐私。"/>
+      <TextBlock x:Name="PointNote" Style="{StaticResource Small}" Visibility="Collapsed" Text="仅连接 127.0.0.1 的定位服务。发送当前问题及画面，接收 0 到 1000 的 point_2d 坐标。请自行核实服务的数据处理方式。"/>
     </StackPanel>
     <Border Height="1" Background="{StaticResource Line}" Margin="0,16,0,13"/>
     <Grid>

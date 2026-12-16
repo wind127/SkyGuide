@@ -28,6 +28,13 @@ public sealed partial class LocalCoach : ICoach
     {
         cancellation.ThrowIfCancellationRequested();
         if (IsSensitive(lesson, scene)) return Task.FromResult(Private(lesson.English));
+        if (scene.AmbiguousIcon)
+        {
+            var clarify = lesson.English
+                ? new Guide(GuideKind.Wait, "Several controls match", "Show one toolbar or describe which control you mean.")
+                : new Guide(GuideKind.Wait, "找到了多个相似控件", "请只显示目标工具栏，或补充图标旁边的文字。");
+            return Task.FromResult(Check(clarify, lesson, scene));
+        }
         return Task.FromResult(Check(Plan(lesson, new Screen(scene)), lesson, scene));
     }
 
@@ -41,12 +48,23 @@ public sealed partial class LocalCoach : ICoach
             new(kind, Say($"选择「{label.Text}」", $"Choose “{label.Text}”"), Say(zh, english), label.Bounds);
         Guide Done(string zh, string english) => new(GuideKind.Done, Say("已看到完成提示", "Completion detected"), Say(zh, english));
 
-        if (Wants("再说一次", "重复", "repeat") && lesson.Previous is { } last)
+        if (Wants("再说一次", "重复", "repeat") && IconIntent.Read(lesson.Current) == null && lesson.Previous is { } last)
             return last with { Target = null };
         if (lesson.Question.Length > 0 && q is "下一步" or "继续" or "重复观察" or "nextstep" or "continue")
             return Plan(lesson with { Question = "" }, screen);
         if (OfflineTutor.Explain(lesson) is { } explanation) return explanation;
-        if (!screen.Any)
+        if (screen.Icon is { } icon && icon.Intent == IconIntent.Read(lesson.Current))
+        {
+            var name = icon.Intent.Name(en);
+            return new(GuideKind.Step, Say($"找到「{name}」", $"Look for “{name}”"),
+                icon.Accessible
+                    ? Say("窗口提供了这个控件的名称，请核对后操作。", "This control's accessible name matches your request.")
+                    : icon.Text
+                    ? Say("这里的文字与目标相符。请先核对控件名称。", "The text looks relevant. Check the control name first.")
+                    : Say("图标轮廓相符。可以先悬停，核对工具提示。", "The shape matches. Hover over it to confirm the tooltip first."),
+                icon.Bounds);
+        }
+        if (!screen.Any && screen.Icon == null)
             return new(GuideKind.Wait, Say("画面里还没有可读文字", "No readable text yet"),
                 Say("放大窗口或检查 Windows 语言包。图标和复杂问题可使用视觉模型。", "Enlarge the window, check the Windows OCR pack or try a vision model."));
 
@@ -149,6 +167,9 @@ public sealed partial class LocalCoach : ICoach
                 return Point(theme, "颜色模式通常放在外观或主题页面。", "Color modes are usually grouped here.");
             if (screen.Find("设置", "首选项", "Settings", "Preferences") is { } settings)
                 return Point(settings, "先打开设置，再找外观或主题。", "Open settings, then look for Appearance or Theme.");
+            if (screen.Icon is { Intent.Kind: IconKind.Settings } gear)
+                return Point(new(gear.Intent.Name(en), gear.Bounds), "先打开齿轮图标，再找外观或主题。",
+                    "Open the settings gear, then look for Appearance or Theme.");
         }
 
         if (en && screen.EnglishMatch(lesson.Current) is { } named)
@@ -175,6 +196,7 @@ public sealed partial class LocalCoach : ICoach
             .Where(l => l.Bounds.IsUnit && l.Text.Length is > 0 and <= 240)
             .Select(l => (l, Fold(l.Text))).Where(p => p.Item2.Length > 0).ToArray();
         public bool Any => _items.Length != 0;
+        public IconMatch? Icon { get; } = scene.Icon;
         public IEnumerable<string> Brief => _items.Where(p => p.Key.Length < 24).Select(p => p.Item.Text).Distinct();
         public bool Has(params string[] parts) => _items.Any(p => parts.Any(p.Key.Contains));
         public Label? EnglishMatch(string request) => EnglishLabels.Match(request, _items.Select(p => p.Item));

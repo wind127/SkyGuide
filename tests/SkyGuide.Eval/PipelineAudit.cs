@@ -41,7 +41,8 @@ internal static class PipelineAudit
                     var frame = await stream.ReadAsync(safety.Token);
                     if (frame == null || gate.Observe(frame.Signal, clock.Elapsed) != FrameDecision.Analyze) continue;
                     var labels = await Task.Run(() => reader.ReadAsync(frame, safety.Token), safety.Token);
-                    var step = (await router.TryLocalAsync(lesson, new(labels), false, true, safety.Token))!;
+                    var scene = await IconReader.ReadAsync(lesson, frame, labels, [], safety.Token);
+                    var step = (await router.TryLocalAsync(lesson, scene, false, true, safety.Token))!;
                     var annotated = Visuals.WithGuide(frame.Bitmap(), step);
                     double elapsed = time.Elapsed.TotalMilliseconds;
 

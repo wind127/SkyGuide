@@ -23,7 +23,15 @@ internal sealed class LiveLesson : IDisposable
     private readonly PracticeWindow? _practice;
     private readonly VisionOptions? _model;
     private readonly LocalReader? _reader;
-    private readonly VisionCoach? _coach;
+    private static readonly HttpClient Loopback = new(new HttpClientHandler
+    {
+        UseProxy = false, AllowAutoRedirect = false, UseCookies = false
+    }) { Timeout = TimeSpan.FromSeconds(150) };
+
+    private readonly ICoach? _coach;
+    private readonly bool _builtin;
+    private bool PointOnly => _builtin || _model?.PointOnly == true;
+    private LocalGrounder? _worker;
     private readonly CoachRouter _router = new();
     private readonly bool _preferLocal;
     private readonly DispatcherTimer _timer;
@@ -44,7 +52,7 @@ internal sealed class LiveLesson : IDisposable
     public int Remaining => _session.Remaining;
     public string Goal => _session.Goal;
     public string Name => _surface.Name;
-    public bool ModelEnabled => _model != null;
+    public bool ModelEnabled => _model != null || _builtin;
     public bool Display => _surface.Kind == SurfaceKind.Display;
     public Guide? Current => _session.Current;
     public event Action<string>? Status;
@@ -61,13 +69,14 @@ internal sealed class LiveLesson : IDisposable
         if (practice == null)
         {
             _model = options.Model;
+            _builtin = options.BuiltinVision;
             _reader = new(options.Ocr);
         }
         else practice.Updated += PracticeChanged;
-        _coach = _model == null ? null : new VisionCoach(Http, _model);
+        _coach = _model == null ? null : _model.PointOnly ? new PointCoach(Loopback, _model) : new VisionCoach(Http, _model);
         _preferLocal = options.PreferLocal;
         _gate = MakeGate();
-        _session.Start(goal, _model != null);
+        _session.Start(goal, ModelEnabled);
         _timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(230) };
         _timer.Tick += Tick;
     }
@@ -103,6 +112,7 @@ internal sealed class LiveLesson : IDisposable
     private void PracticeChanged()
     {
         _practiceChanged = true;
+        _session.Invalidate();
         ClearMark();
     }
 
@@ -128,6 +138,8 @@ internal sealed class LiveLesson : IDisposable
         if (State != SessionState.Running) return;
         _timer.Stop();
         _session.Pause();
+        _worker?.Dispose();
+        _worker = null;
         _capture?.Cancel();
         _capture?.Dispose();
         _capture = null;
@@ -238,7 +250,7 @@ internal sealed class LiveLesson : IDisposable
                 if (!_practiceChanged) return;
                 _practiceChanged = false;
                 var scene = new Scene(_practice.ReadLabels());
-                _ = Analyze(null, scene);
+                _ = Analyze(_practice.RenderPractice(), scene);
                 return;
             }
 
@@ -276,9 +288,9 @@ internal sealed class LiveLesson : IDisposable
             Pause("本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。");
             return;
         }
-        Status?.Invoke(_model == null ? "正在识别" : "正在分析");
+        Status?.Invoke(ModelEnabled ? "正在分析" : "正在识别");
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(observation.Cancellation);
-        timeout.CancelAfter(TimeSpan.FromSeconds(50));
+        timeout.CancelAfter(TimeSpan.FromSeconds(PointOnly ? 255 : 50));
         var ct = timeout.Token;
         try
         {
@@ -287,36 +299,41 @@ internal sealed class LiveLesson : IDisposable
                 var controls = _surface.Kind == SurfaceKind.Window && _model == null
                     ? ControlReader.ReadAsync(_surface, _area, ct) : null;
                 var labels = await Task.Run(() => _reader!.ReadAsync(pixels!, ct), ct);
+                IReadOnlyList<Label> accessible = [];
                 if (controls != null)
                 {
                     try
                     {
-                        var ready = await controls.WaitAsync(TimeSpan.FromMilliseconds(180), ct);
-                        labels = ControlReader.Merge(labels, ready);
+                        accessible = await controls.WaitAsync(TimeSpan.FromMilliseconds(180), ct);
+                        labels = ControlReader.Merge(labels, accessible);
                     }
                     catch (TimeoutException) { /* OCR is already available. */ }
                 }
-                if (_model == null)
-                    labels = CaptionButtons.Enrich(observation.Lesson, labels, pixels!.Bgra, pixels.Width, pixels.Height);
+                scene = await IconReader.ReadAsync(observation.Lesson, pixels!, labels, accessible, ct);
                 ct.ThrowIfCancellationRequested();
-                scene = new(labels);
             }
+            else if (_practice != null && pixels != null)
+                scene = await IconReader.ReadAsync(observation.Lesson, pixels, scene.Labels, [], ct);
             if (!_session.IsCurrent(observation) || !Ready()) return;
-            var guidance = await _router.TryLocalAsync(observation.Lesson, scene, _model != null, _preferLocal, ct);
+            var guidance = PointOnly
+                ? await _router.BeforePointAsync(observation.Lesson, scene, _preferLocal, ct)
+                : await _router.TryLocalAsync(observation.Lesson, scene, ModelEnabled, _preferLocal, ct);
             if (guidance == null)
             {
                 TimeSpan wait = _lastModelCall + TimeSpan.FromMilliseconds(2800) - _clock.Elapsed;
                 if (wait > TimeSpan.Zero) await Task.Delay(wait, ct);
-                if (_model!.SendImage) scene = scene with { Jpeg = await Task.Run(pixels!.Jpeg, ct) };
+                if (_builtin || _model!.SendImage) scene = scene with { Jpeg = await Task.Run(pixels!.Jpeg, ct) };
                 if (!_session.IsCurrent(observation) || !Ready()) return;
                 if (!_session.ReserveModelCall(observation))
                 {
-                    Pause("本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。");
+                    Pause(PointOnly ? "已达到 30 次本机定位上限。请确认后继续。" :
+                        "本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。");
                     return;
                 }
-                Status?.Invoke("正在询问模型");
+                Status?.Invoke(PointOnly ? "本机定位中，可随时暂停" : "正在询问模型");
                 _lastModelCall = _clock.Elapsed;
-                guidance = await _coach!.AdviseAsync(observation.Lesson, scene, ct);
+                ICoach coach = _builtin ? _worker ??= new LocalGrounder() : _coach!;
+                guidance = await coach.AdviseAsync(observation.Lesson, scene, ct);
             }
             if (!_session.IsCurrent(observation) || !Ready()) return;
             if (!_session.TryCommit(observation, guidance)) return;
@@ -348,6 +365,8 @@ internal sealed class LiveLesson : IDisposable
         _session.Dispose();
         _capture?.Cancel();
         _capture?.Dispose();
+        _worker?.Dispose();
+        _worker = null;
         _capture = null;
         CloseStream();
         ClearMark();

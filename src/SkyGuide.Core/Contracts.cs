@@ -11,7 +11,8 @@ public sealed record Guide(GuideKind Kind, string Title, string Detail, Box? Tar
 public sealed record Label(string Text, Box Bounds);
 
 /// <summary>Only a single authorized surface. Neither pixels nor the list of labels enters history.</summary>
-public sealed record Scene(IReadOnlyList<Label> Labels, byte[]? Jpeg = null);
+public sealed record Scene(IReadOnlyList<Label> Labels, byte[]? Jpeg = null, IconMatch? Icon = null,
+    bool AmbiguousIcon = false);
 
 public sealed record Turn(string Question, string Answer);
 

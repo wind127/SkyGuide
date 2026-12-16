@@ -4,6 +4,12 @@ namespace SkyGuide.Desktop;
 
 public partial class App : Application
 {
+    protected override void OnExit(ExitEventArgs e)
+    {
+        Platform.LocalGrounder.FinishShutdown();
+        base.OnExit(e);
+    }
+
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);

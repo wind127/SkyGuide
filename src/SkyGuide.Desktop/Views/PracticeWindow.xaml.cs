@@ -26,6 +26,18 @@ public partial class PracticeWindow : Window
     {
         _exercise = exercise;
         InitializeComponent();
+        if (exercise == Exercise.Theme)
+        {
+            SettingsButton.Width = 42;
+            SettingsButton.Padding = new(4);
+            SettingsButton.Content = new TextBlock
+            {
+                FontFamily = new FontFamily("Segoe MDL2 Assets"), Text = "\uE713",
+                FontSize = 19, FontWeight = FontWeights.Normal
+            };
+            SettingsButton.ToolTip = "设置";
+            System.Windows.Automation.AutomationProperties.SetName(SettingsButton, "设置");
+        }
         Reset(this, new());
     }
 
@@ -121,6 +133,7 @@ public partial class PracticeWindow : Window
             if (node is FrameworkElement e)
             {
                 if (e.Visibility != Visibility.Visible || !e.IsEnabled) return;
+                if (e is Button { Content: not string }) return; // Symbol-only button. Find it from pixels.
                 string? text = e switch { Button button => button.Content as string, TextBlock t => t.Text, _ => null };
                 if (text != null && !string.IsNullOrWhiteSpace(text))
                 {
