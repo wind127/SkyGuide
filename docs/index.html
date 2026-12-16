@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071831">
+  <meta name="description" content="SkyGuide 是开源的 Windows 屏幕导师。说出目标，它在软件里标出下一步，画面变化后继续带路。下载便携版，或在浏览器里试一次。">
+  <meta property="og:title" content="SkyGuide · 下一步点哪里？让 AI 指给你看。">
+  <meta property="og:description" content="看得见你的窗口，也等得及你亲手操作。Windows 开源屏幕导师。">
+  <meta property="og:image" content="https://wind127.github.io/SkyGuide/assets/skyguide.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wind127.github.io/SkyGuide/">
+  <meta property="og:image:alt" content="SkyGuide 用箭头标出画布的设置齿轮，带你切换深色模式。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://wind127.github.io/SkyGuide/">
+  <title>SkyGuide · 会在屏幕上指路的 AI 导师</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/demo/steps.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plane" viewBox="0 0 42 42">
+      <path fill="#9bd9ff" d="M1 16 41 2 15 23Z"/><path fill="#3486ff" d="M15 23 41 2 26 40Z"/>
+      <path fill="#164dcb" d="m15 23 1 11 5-5 20-27Z"/><path fill="#d5edff" d="m15 23 26-21-24 23-1 9Z"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect fill="none" stroke="currentColor" stroke-width="1.8" x="8" y="8" width="12" height="13" rx="2.5"/>
+      <path d="M15 5V4a1 1 0 0 0-1-1H5c-1 0-2 1-2 2v10c0 1 1 2 2 2h.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="m5 19 14-14M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="win" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2 2h9.15v9.15H2zm10.85 0H22v9.15h-9.15zM2 12.85h9.15V22H2zm10.85 0H22V22h-9.15z"/>
+    </symbol>
+  </svg>
+  <main>
+    <div class="sky" id="top">
+      <header class="wrap nav">
+        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#plane"/></svg>SkyGuide</a>
+        <nav aria-label="主导航">
+          <a href="#demo">动手试试</a><a href="#who">适用场景</a><a href="#install">安装</a>
+          <a href="https://github.com/wind127/SkyGuide/blob/main/docs/EVALUATION.md">实测</a>
+          <a class="external" href="https://github.com/wind127/SkyGuide">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </nav>
+      </header>
+      <div class="wrap stage">
+        <svg class="trail" aria-hidden="true" viewBox="0 0 318 150">
+          <path d="M1 146C100 134 205 72 149 53C109 39 89 123 204 75L270 38" fill="none" stroke="#86beff" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 10"/>
+          <use href="#plane" x="252" y="3" width="62" height="62" transform="rotate(9 283 34)"/>
+        </svg>
+        <section class="pitch">
+          <p class="overline"><span></span>开源 · Windows 屏幕导师</p>
+          <h1>下一步点哪里？<br><em>让 AI 指给你看。</em></h1>
+          <p class="intro">说出你想做的事，SkyGuide 在软件里圈出按钮。<br class="wide">等你亲手点完，箭头就跟着界面走。</p>
+          <div class="actions">
+            <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip" class="button download"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
+            <button type="button" class="button secondary" data-copy><svg aria-hidden="true"><use href="#copy"/></svg><span>复制部署提示词</span></button>
+          </div>
+          <p class="fineprint">Windows 10 / 11 x64　·　解压即用　·　无需密钥</p>
+        </section>
+        <section class="studio" id="demo" aria-label="交互式练习回放">
+          <div class="choices" role="group" aria-label="选择一个练习">
+            <button type="button" data-demo="theme" aria-pressed="true">找图标</button>
+            <button type="button" data-demo="export" aria-pressed="false">导出 PNG</button>
+            <button type="button" data-demo="network" aria-pressed="false">排查报错</button>
+          </div>
+          <div class="device">
+            <div class="voicebar">
+              <svg class="wave" viewBox="0 0 32 28" aria-hidden="true"><path d="M2 12v4m5-9v14m5-18v22M17 9v10m5-14v18m5-13v8m4-6v4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/></svg>
+              <span class="goal" id="goal">把画布切换成深色模式</span>
+              <span class="demo-tag">交互演示</span>
+            </div>
+            <div class="screen" id="screen">
+              <img src="assets/demo/theme.png" id="frame" alt="练习画布中，蓝色箭头指出右上角的设置齿轮。" width="1424" height="965" fetchpriority="high">
+              <div id="targets"></div>
+              <button type="button" class="restart" id="reset" aria-label="重新练习"></button>
+            </div>
+          </div>
+          <div class="below">
+            <p id="instruction" aria-live="polite">试着点蓝框里的齿轮，跟着箭头走。</p>
+            <button class="advance" type="button" id="next">下一步 <span>→</span></button>
+          </div>
+          <noscript><p>打开 JavaScript 即可点击练习。下载和使用桌面版不受影响。</p></noscript>
+        </section>
+      </div>
+      <div class="wrap skynote">
+        <span lang="en">See your screen. Guide your every step.</span>
+        <span>演示来自桌面版练习回放，无需共享屏幕或麦克风。</span>
+      </div>
+    </div>
+
+    <section class="wrap section" id="who">
+      <p class="kicker">谁会用到它</p>
+      <h2>学软件，不用来回切教程。</h2>
+      <div class="stories">
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="10" width="53" height="39" rx="7"/><path d="M5 21h53M14 16h1m5 0h1m5 0h1"/><path class="light" d="m30 31 24 10-10 4-5 11Z"/></svg>
+          <h3>刚学一个新软件</h3>
+          <p>教程里的菜单改版了，按钮也换了位置。说一句「撤销在哪里」，让它在你眼前的界面上找。</p>
+          <button type="button" data-try="theme">试试找齿轮 <span>↗</span></button>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="light" x="22" y="5" width="20" height="33" rx="10"/><path d="M13 27a19 19 0 0 0 38 0M32 47v11M22 58h20M7 16v5m6-9v12m38-12v12m6-8v5"/></svg>
+          <h3>正在带新人或教家人</h3>
+          <p>「再往右一点」说了几次还是找不到。让对方亲手跟着箭头练，选错格式也能看到怎么改。</p>
+          <button type="button" data-try="export">故意选一次 JPG <span>↗</span></button>
+        </article>
+        <article>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path class="light" d="M27 10q5-8 10 0l22 38q4 8-5 8H10q-9 0-5-8Z"/><path d="M32 23v14m0 8v1"/></svg>
+          <h3>工作时突然遇到报错</h3>
+          <p>文件存不下、同步中断，不确定该从哪里查起。先看提示里的排查建议，再自己决定是否重试。</p>
+          <button type="button" data-try="network">看看连接失败怎么处理 <span>↗</span></button>
+        </article>
+      </div>
+    </section>
+    <div class="tint">
+      <section class="wrap section control">
+        <div>
+          <p class="kicker">屏幕和鼠标，由你掌握</p>
+          <h2>只在你选的范围里看。<br>每一步都由你来点。</h2>
+          <a href="https://github.com/wind127/SkyGuide/blob/main/SECURITY.md">查看隐私说明 <span>↗</span></a>
+        </div>
+        <div class="facts">
+          <div><h3>先在本机找</h3><p>默认用本地 OCR、控件名称和图标形状。需要识别陌生图标时，可以在设置里加装本机视觉模型，CPU 推理会更慢。</p></div>
+          <div><h3>随时可以停</h3><p>按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd> 暂停。界面变化时收起旧标记。箭头允许鼠标穿过，助手不会替你操作。</p></div>
+          <div><h3>也可以开口问</h3><p>按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>空格</kbd> 说一句话。开放式教学可另接视觉模型，授权后才会发给所选服务，可能产生费用。</p></div>
+        </div>
+      </section>
+    </div>
+    <section class="wrap section install" id="install">
+      <div>
+        <p class="kicker">开始使用</p>
+        <h2>下载，解压，打开。</h2>
+        <p>完整解压 <strong>SkyGuide-win-x64.zip</strong>，双击 <strong>SkyGuide.exe</strong>。<br>第一次打开，可以先试「切换深色模式」。</p>
+        <a class="button download" href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
+        <p class="notes">Windows 10 2004 及以上，x64。社区构建未签名。<br><a href="https://github.com/wind127/SkyGuide/releases/latest">核对 SHA-256</a>　<a href="https://github.com/wind127/SkyGuide/blob/main/docs/USER_GUIDE.md">使用手册</a></p>
+      </div>
+      <div class="prompt">
+        <h3>让 AI 帮你安装</h3>
+        <p>把下面这句话交给能在这台电脑上执行任务的 AI 助手。</p>
+        <div id="prompt" tabindex="0" role="textbox" aria-readonly="true" aria-label="一键部署提示词">从 https://github.com/wind127/SkyGuide 下载最新版，校验 SHA-256 后解压启动。</div>
+        <button class="button" type="button" data-copy><svg aria-hidden="true"><use href="#copy"/></svg><span>复制部署提示词</span></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#plane"/></svg>SkyGuide</a>
+      <div>
+        <a href="https://github.com/wind127/SkyGuide">源代码</a>
+        <a href="https://github.com/wind127/SkyGuide/blob/main/docs/EVALUATION.md">完整评测</a>
+        <a href="https://github.com/wind127/SkyGuide/issues">反馈问题</a>
+        <a lang="en" href="https://github.com/wind127/SkyGuide/blob/main/README.en.md">English</a>
+      </div>
+      <small>独立开源项目 · MIT License</small>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" id="notice"></div>
+</body>
+</html>

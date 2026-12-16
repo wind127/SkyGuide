@@ -1,11 +1,12 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [string]$Output = (Join-Path $PSScriptRoot '../artifacts/release'),
+    [string]$Output,
     [string]$VoicePath
 )
 $ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+if (-not $Output) { $Output = Join-Path $PSScriptRoot '../artifacts/release' }
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $Output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
 if ($VoicePath) { $VoicePath = (Resolve-Path -LiteralPath $VoicePath).Path }
 
@@ -44,11 +45,11 @@ try {
     Copy-Item -LiteralPath 'docs/USER_GUIDE.md' -Destination (Join-Path $stage 'docs')
     Copy-Item -LiteralPath 'docs/assets/start.png','docs/assets/practice.gif' -Destination (Join-Path $stage 'docs/assets')
     [IO.Compression.ZipFile]::CreateFromDirectory($stage, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)
-    [IO.Compression.ZipFile]::ExtractToDirectory($archive, $test)
-    Invoke-SkyGuideCheck $test
     $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
     $sums = Join-Path $build 'SHA256SUMS'
     [IO.File]::WriteAllText($sums, "$digest  SkyGuide-win-x64.zip" + [char]10, [Text.Encoding]::ASCII)
+    $null = & (Join-Path $PSScriptRoot 'Install.ps1') -Archive $archive -ChecksumFile $sums -Destination $test -NoStart
+    Invoke-SkyGuideCheck $test
     Copy-Item -LiteralPath $archive,$sums -Destination $Output -Force
     Write-Output "Verified ZIP: $(Join-Path $Output 'SkyGuide-win-x64.zip')"
     Write-Output "SHA256: $digest"

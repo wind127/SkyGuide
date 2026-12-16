@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#5f9dfb"/><stop offset="1" stop-color="#183765"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="1" y2=".1">
+      <stop stop-color="#102c5b"/><stop offset=".6" stop-color="#194989"/><stop offset="1" stop-color="#0b2851"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#9dd4ff" stop-opacity=".7"/><stop offset=".4" stop-color="#438df7" stop-opacity=".46"/><stop offset="1" stop-color="#3f72e2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="1060" cy="369" rx="890" ry="369" fill="url(#light)"/>
+  <path fill="url(#far)" opacity=".78" d="M0 364 86 325 132 329 233 281 272 298 292 294 346 320 364 319 434 340 610 288 692 299 887 217 989 254 1126 244 1266 142 1415 216 1491 158 1519 160 1600 94V520H0Z"/>
+  <path fill="#bcddff" opacity=".7" d="m189 302 44-21 39 17-28-5-11-7-9 8-6-1ZM806 252l81-35 102 37-52-9-21 3-16-14-10-2-3-11-32 26 5-10ZM1428 207l63-49 28 2 81-66v29l-46 20-34 30-10-6-18 7-4-10-33 33Z"/>
+  <path fill="#2855a1" d="M0 250 69 286 132 304 231 322 340 357 479 309 547 313 694 277 734 283 818 263 857 264 1027 334 1308 234 1421 257 1497 214 1555 211 1600 175V520H0Z"/>
+  <path fill="url(#near)" d="m0 312 46-18 49 26 108 10 114 41 133-4 120-25 92-1 98-25 119-45 91 29 72 8 76-36 88-23 66 9 154 48 61-4 113-44V520H0Z"/>
+  <path fill="#102f5e" d="m0 301 119 48 79 2 107 48 122-23 63 4 149-28 83 14 116-22 78-27 50-6 129 5 53 26 272-15 96-35 84 1V520H0Z"/>
+  <path fill="#0a2144" d="m0 324 82 28 82 14 134 47 123-12 88-3 83-19 102 6 57 16 70-6 90-28 55-5 71 11 91 1 197-24 166-42 109-4V520H0Z"/>
+  <path fill="#071831" d="m0 364 73 17 234 53 86-3 73 7 132-10 138-27 71 12 124-22 119 29 101-19 80-7 88-36 281-42V520H0Z"/>
+  <g fill="#071831" opacity=".95">
+    <path id="pine" d="m0 395 10-39h-6l13-35h-5l10-31h-3l10-40 11 40h-5l12 31h-6l13 35h-6l10 39Z"/>
+    <use href="#pine" transform="translate(32 164) scale(.62)"/><use href="#pine" transform="translate(65 202) scale(.5)"/>
+    <use href="#pine" transform="translate(1560 2) scale(.98)"/><use href="#pine" transform="translate(1530 91) scale(.74)"/>
+    <use href="#pine" transform="translate(1506 123) scale(.64)"/><use href="#pine" transform="translate(1472 198) scale(.43)"/>
+  </g>
+</svg>

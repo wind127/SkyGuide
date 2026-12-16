@@ -1,83 +1,76 @@
-<p align="center"><img src="docs/assets/logo.png" width="88" height="88" alt="SkyGuide 折纸飞机"></p>
-
-<h1 align="center">SkyGuide</h1>
-
-<p align="center"><strong>See your screen. Guide your every step.</strong></p>
+<p align="center">
+  <a href="https://wind127.github.io/SkyGuide/"><img src="docs/assets/skyguide.png" width="100%" alt="SkyGuide · 下一步点哪里？让 AI 指给你看。画面里，蓝色箭头标出了切换深色模式要用的设置齿轮。"></a>
+</p>
 
 <p align="center">
-  <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><strong>下载 Windows x64 便携版</strong></a> ·
-  <a href="https://github.com/wind127/SkyGuide/releases">发布记录</a> ·
-  <a href="docs/USER_GUIDE.md">使用手册</a> ·
-  <a href="docs/EVALUATION.md">评测报告</a> ·
+  <a href="https://wind127.github.io/SkyGuide/#demo"><strong>在线试一遍</strong></a>　·　
+  <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><strong>下载 Windows 版</strong></a>　·　
+  <a href="#install">一键部署</a>　·　
+  <a href="docs/EVALUATION.md">实测表现</a>　·　
   <a href="README.en.md">English</a>
 </p>
 
-SkyGuide 是一款开源的 Windows 屏幕导师。选好一个窗口，说出想做的事。它把箭头、高亮框和解释画在软件上，等你亲自操作后，再看下一步。你也可以随时问它为什么，或者让它一起排查报错。
+# SkyGuide 让软件教程跟着你的屏幕走
 
-![SkyGuide 根据画布变化逐步指导导出图片。误选 JPG 后，橙色箭头提示改回 PNG。](docs/assets/practice.gif)
+**「教程说点设置，可我这里根本没有这两个字。」** 把要学的窗口选给 SkyGuide，说出目标。它会在当前画面上标出齿轮，等你点开，再指出下一步。你握着鼠标，随时可以问「为什么」。
 
-*上图由内置练习的真实界面生成。练习读取可见控件，真实软件使用窗口采集和文字识别。*
+*See your screen. Guide your every step.*
 
-## 先试一分钟
+<a id="install"></a>
 
-1. [下载 ZIP](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip)，完整解压并打开 `SkyGuide.exe`。无需管理员权限、单独安装 .NET 或提供 API 密钥。
-2. 点 **跟着箭头导出一张插画**，再点画布上的「导出」。试着选错一次 JPG，看提示如何纠正。练习不会创建图片文件。
-3. 结束练习，选择要学习的窗口。输入 `帮我找到「设置」` 或 `文件 → 导出 → PNG`，点「开始指导」，再切回软件。
-4. 按 **Ctrl + Alt + 空格** 说一句话。按 **Ctrl + Alt + G** 暂停或继续。控制面板也提供相同操作。
+## 下载，解压，打开
 
-支持 Windows 10 版本 2004 及以上的 x64 系统，已在 Windows 11 上实测。界面为简体中文，支持中英文目标。社区构建未签名，可在 [发布页](https://github.com/wind127/SkyGuide/releases/latest) 核对 `SHA256SUMS`。
+[**下载 SkyGuide-win-x64.zip**](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip) → 全部解压 → 双击 **`SkyGuide.exe`**。第一次打开就能练习，**无需管理员权限、.NET 安装或 API 密钥**。
 
-## 如何选择指导方式
+### 一键部署提示词
 
-| 你想做的事 | 适用方式 |
-| --- | --- |
-| 熟悉一个工具、寻找有文字的按钮、跟着菜单练习 | **本地指导**。随包提供 PP-OCRv4，结合 Windows 辅助功能控件名称、位置和步骤规则。另有导出、排查连接、切换深色模式三项练习 |
-| 追问快捷键、格式区别、保存失败的原因 | 可以先试本地讲解和常见错误诊断。用麦克风或键盘追问，打开朗读或连续对话 |
-| 学习复杂工作流、识别无文字图标、围绕画面自由问答 | 在齿轮里接入支持图像的 OpenAI API 或兼容 Chat Completions 的本机或远程模型。可选仅发送识别文字和对话 |
-| 提高普通话识别能力 | 在设置中按需下载约 82 MB 的 Paraformer 语音包。识别在本机完成。按轮次对话，可打断朗读 |
+把这一句交给能在 Windows 上执行任务的 AI 助手。
 
-**用户始终掌握操作权。** 标注层允许鼠标穿透，不替你点击、打字、提交或运行命令。界面改变时会撤掉旧箭头，过期的模型响应不会覆盖新结果。没有可靠目标时可以只给出文字说明。
-
-**默认本地处理。** 启动时不采集屏幕或打开麦克风。选择显示器、向模型发送内容都需要明确授权。每批最多发送 30 个模型请求，服务商可能收费或留存数据。敏感信息识别有遗漏风险，观察前请移开私人内容。详见 [隐私与安全](SECURITY.md)。
-
-## 实测能做到什么
-
-| 测试 | 结果 |
-| --- | --- |
-| 真实 Windows 窗口采集 → OCR → 规划 → 标注渲染 | 自建画布的 5 个状态全部通过，含选错格式后的纠正 |
-| 中英文合成界面，24 个场景 × 3 种缩放 | 72/72，要求指导类型与位置同时正确 |
-| 公开 ScreenSpot-v2 Windows 留出集，纯像素离线定位 | 文字 34/53，图标 3/37。90 条任务中指对 37 条、指错 9 条、未指示 44 条 |
-| 中文合成语音，20 句整句匹配 | Windows 语音识别 14/20，增强包 19/20 |
-
-**当前最明显的局限是陌生图标。** 公开测试只给离线引擎截图和英文指令。真实窗口还可利用辅助功能名称，但实际效果因软件而异。单窗口采集可能看不到独立菜单和弹窗。连续语音采用轮流说话的方式。合成语音成绩不能代表真实麦克风环境。
-
-[查看评测、失败样例和复现命令](docs/EVALUATION.md) · [了解采集和标注原理](docs/ARCHITECTURE.md)
-
-## 从源码运行
-
-需要 Windows x64、.NET 10 SDK 和 PowerShell。OCR 脚本下载带固定校验值的模型，跳过它时可使用已安装的 Windows OCR 语言包。
-
-```powershell
-git clone https://github.com/wind127/SkyGuide.git
-Set-Location SkyGuide
-.\tools\Get-Ocr.ps1
-.\tools\Verify.ps1
-dotnet run --project src/SkyGuide.Desktop -c Release --no-build
+```text
+从 https://github.com/wind127/SkyGuide 下载最新版，校验 SHA-256 后解压启动。
 ```
 
-```powershell
-# 在可用的 Windows 桌面上运行完整评测
-.\tools\Verify.ps1 -Full
+[网页一键复制](https://wind127.github.io/SkyGuide/#install) · [校验值与发布记录](https://github.com/wind127/SkyGuide/releases/latest) · [安装、更新与卸载](INSTALL.md)
 
-# 输出经过解压自检的便携版和 SHA-256 清单
-.\tools\Publish.ps1
-```
+适用 Windows 10 版本 2004 及以上或 Windows 11，x64。社区构建未签名。界面为简体中文，支持中英文提问。
 
-- [核心逻辑](src/SkyGuide.Core) 包括步骤规划、坐标、会话、变化检测和模型协议。
-- [桌面应用](src/SkyGuide.Desktop) 提供 WPF 控制器、捕获、OCR、语音、透明标注与练习。
-- [测试与评测](tests) 分开测量软件行为、识别准确度、定位和模型质量。
-- [开发计划](docs/PLAN.md) · [贡献指南](CONTRIBUTING.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+## 什么时候用得上
 
-## 项目与许可
+| 你遇到的事 | SkyGuide 怎么帮忙 | 在浏览器里试 |
+| --- | --- | --- |
+| **刚学一款软件**，教程截图过时，满屏图标认不出 | 说「设置在哪」，看箭头找到齿轮。打开后跟着提示切换主题 | [找图标](https://wind127.github.io/SkyGuide/?demo=theme#demo) |
+| **带新人或教家人**，说了三遍「往右一点」还是选错了 | 让对方亲手操作。误选 JPG 时，提示会指回 PNG | [故意选错一次](https://wind127.github.io/SkyGuide/?demo=export#demo) |
+| **工作突然被报错打断**，不知道该先查什么 | 根据可见报错解释可能原因，提示先检查连接，由你决定是否重试 | [处理连接失败](https://wind127.github.io/SkyGuide/?demo=network#demo) |
 
-SkyGuide 的设计灵感来自 [OpenAI Skydive](https://openai.com/index/meet-skydive/)。本项目由社区独立实现，与 OpenAI 无隶属关系。原创代码和界面插画采用 [MIT 许可证](LICENSE)，第三方运行库和模型遵循各自许可。
+[![内置导出练习的五个真实状态。选择 JPG 后出现橙色纠错箭头，改选 PNG 后再确认。](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
+
+*上图来自桌面版内置练习。网页回放同一套练习画面，不采集你的屏幕。练习里的导出不会写入文件。*
+
+## 在自己的软件里开始
+
+1. 打开要学的软件，在 SkyGuide 选择它的窗口。输入 `撤销在哪里`、`帮我找到「插入表格」` 或 `文件 → 导出 → PNG`。
+2. 点 **开始指导**，切回软件。箭头允许鼠标穿过。你操作后，SkyGuide 会撤掉过期提示，等界面稳定再继续。
+3. 按 **Ctrl + Alt + 空格** 说一句话，按 **Ctrl + Alt + G** 暂停或继续。也能打字、让助手朗读，或用轮流说话的连续对话。
+
+| 指导方式 | 可解决的问题 | 需要准备 |
+| --- | --- | --- |
+| 默认本地指导 | 找文字、常见图标、跟菜单走、解释常见报错 | ZIP 已带 OCR，配合控件名称和图标轮廓 |
+| 本机图标增强 | 本地没有匹配时，用 GUI-Owl 看图找一个可能的位置 | 设置 → 图标增强 → 下载约 1.58 GB。CPU 推理可能需数十秒 |
+| 开放式问答 | 围绕业务软件询问原理、步骤和故障原因 | 另接支持视觉的 OpenAI API 或兼容服务，可能收费 |
+| 普通话语音增强 | 改善中文语音转写 | 可选约 82 MB 的本地语音包 |
+
+**每一步由你来点。** SkyGuide 不代为点击、键入、提交或执行命令。默认留在本机。只有你选择并授权外部服务后才会向它发送所选内容。敏感信息检查会有遗漏，使用前请隐藏私人内容。模型箭头可能指错，先悬停看工具提示。
+
+[图文使用手册](docs/USER_GUIDE.md) · [隐私与安全](SECURITY.md) · [提交反馈](https://github.com/wind127/SkyGuide/issues)
+
+## 真实软件里能指对多少
+
+[查看图标对照实验](docs/ICON_STUDY.md) · [所有评测、失败项和复现命令](docs/EVALUATION.md)
+
+评测分开记录指对、指错和未指示。真实截图测试只提供像素和指令，实际窗口还可以提供辅助功能名称。专业软件的密集工具栏、同形按钮和独立弹窗仍有难度。
+
+## 开发与许可
+
+[源码运行与测试](CONTRIBUTING.md) · [架构](docs/ARCHITECTURE.md) · [开发计划](docs/PLAN.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+灵感来自 [OpenAI Skydive](https://openai.com/index/meet-skydive/)。SkyGuide 由社区独立开发，与 OpenAI 无隶属关系。原创代码和界面插画采用 [MIT 许可证](LICENSE)，第三方依赖与模型遵循各自许可。

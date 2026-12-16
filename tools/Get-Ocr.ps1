@@ -1,7 +1,8 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([string]$Destination = (Join-Path $PSScriptRoot '../.local/ocr'))
+param([string]$Destination)
 $ErrorActionPreference = 'Stop'
+if (-not $Destination) { $Destination = Join-Path $PSScriptRoot '../.local/ocr' }
 $root = 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv4'
 $models = @{
     det = 'D2A7720D45A54257208B1E13E36A8479894CB74155A5EFE29462512D42F49DA9'
