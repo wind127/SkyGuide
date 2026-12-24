@@ -3,11 +3,19 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a>　·　
-  <a href="https://wind127.github.io/SkyGuide/#demo"><strong>在线试一遍</strong></a>　·　
-  <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><strong>下载 Windows 版</strong></a>　·　
-  <a href="#install">一键部署</a>　·　
+  <a href="README.md">English</a> ·
+  <strong>简体中文</strong> ·
+  <a href="https://wind127.github.io/SkyGuide/#demo"><strong>在线试一遍</strong></a> ·
+  <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><strong>下载 Windows 版</strong></a> ·
+  <a href="#install">一键部署</a> ·
   <a href="docs/EVALUATION.md">实测表现</a>
+</p>
+
+<p align="center">
+  <a href="#在自己的软件里开始"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="本地优先"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square" alt="Windows x64"></a>
+  <a href="https://github.com/wind127/SkyGuide/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.0-2b7a4b?style=flat-square" alt="Release v0.2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT 许可证"></a>
 </p>
 
 # SkyGuide 让软件教程跟着你的屏幕走
