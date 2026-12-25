@@ -8,12 +8,12 @@
   <WindowChrome.WindowChrome>
     <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" CornerRadius="12" GlassFrameThickness="0"/>
   </WindowChrome.WindowChrome>
-  <Border BorderThickness="1" BorderBrush="#CFDAE9" Background="White">
+  <Border BorderThickness="1" BorderBrush="#CDD9EA" Background="White">
     <DockPanel>
-      <Grid DockPanel.Dock="Top" Height="55" Background="White" MouseLeftButtonDown="MoveWindow">
+      <Grid DockPanel.Dock="Top" Height="54" Background="White" MouseLeftButtonDown="MoveWindow">
         <StackPanel Orientation="Horizontal" Margin="20,0">
-          <Image Width="24" Height="24" Source="{StaticResource PaperPlane}"/>
-          <TextBlock FontSize="18" Margin="9,0,0,2" FontWeight="Bold" Text="SkyGuide" VerticalAlignment="Center"/>
+          <Image Width="23" Height="23" Source="{StaticResource PaperPlane}"/>
+          <TextBlock FontSize="17.5" Margin="9,0,0,1" FontWeight="Bold" Text="SkyGuide" VerticalAlignment="Center"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
           <Button x:Name="SpeakToggle" Style="{StaticResource Tool}" Content="&#xE74F;" Click="ToggleReadAloud"
@@ -28,7 +28,8 @@
                   AutomationProperties.Name="关闭" ToolTip="关闭"/>
         </StackPanel>
       </Grid>
-      <Border DockPanel.Dock="Bottom" x:Name="NoticeBar" Background="#FFF5E9" CornerRadius="8"
+      <Border DockPanel.Dock="Bottom" x:Name="NoticeBar" Background="{StaticResource AmberSurface}"
+              BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="9"
               Padding="12,9" Margin="16,0,16,14" Visibility="Collapsed">
         <TextBlock x:Name="Notice" Style="{StaticResource Small}" Foreground="{StaticResource Amber}"
                    AutomationProperties.LiveSetting="Polite"/>
@@ -51,7 +52,7 @@
                   <Path Fill="#5292EB" Data="M 246,130 L 319,89 340,101 400,63 400,130 Z"/>
                   <Path Fill="#2672DE" Data="M 288,130 L 362,94 380,97 410,79 410,130 Z"/>
                   <Path Stroke="#619AE4" StrokeThickness="1.6" StrokeDashArray="3 3"
-                        Data="M 200,101 Q 309,77 285,49 C 263,24 234,85 319,36"/>
+                        Data="M 228,104 Q 312,80 289,51 C 268,26 240,86 320,37"/>
                   <Image Source="{StaticResource PaperPlane}" Width="42" Height="42" Canvas.Left="307" Canvas.Top="12">
                     <Image.RenderTransform><RotateTransform Angle="10" CenterX="21" CenterY="21"/></Image.RenderTransform>
                   </Image>
@@ -59,7 +60,7 @@
               </Viewbox>
               <StackPanel Margin="22,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="今天想学什么？" FontSize="25" FontWeight="Bold"/>
-                <TextBlock Margin="0,6,0,0" Foreground="#365478" FontSize="13" Text="See your screen. Guide your every step."/>
+                <TextBlock Margin="0,6,0,0" Foreground="#2D4C70" FontSize="13" Text="See your screen. Guide your every step."/>
               </StackPanel>
             </Grid>
             <StackPanel Margin="22,18,22,20">
@@ -103,12 +104,16 @@
               <Button Style="{StaticResource Primary}" Click="Begin" Content="开始指导" Margin="0,11,0,0"/>
               <Border Height="1" Background="{StaticResource Line}" Margin="0,20,0,17"/>
               <TextBlock Style="{StaticResource Field}" Text="先试一次"/>
-              <Button Click="StartPractice" Tag="Export" Padding="12,12" Background="{StaticResource Canvas}"
+              <Button Click="StartPractice" Tag="Export" Padding="12,11" Background="{StaticResource Canvas}"
                       HorizontalContentAlignment="Stretch" ToolTip="只观察练习窗口，不联网">
                 <DockPanel>
                   <TextBlock DockPanel.Dock="Right" Style="{StaticResource Icon}" Text="&#xE76C;" FontSize="12" Foreground="{StaticResource Subtle}"/>
-                  <Border Background="#D9EAFF" CornerRadius="6" Width="64" Height="40" Margin="0,0,12,0">
-                    <views:Landscape/>
+                  <Border Background="#D9EAFF" BorderBrush="#C4D8F2" BorderThickness="1" CornerRadius="6" Width="64" Height="40" Margin="0,0,12,0">
+                    <views:Landscape>
+                      <views:Landscape.Clip>
+                        <RectangleGeometry Rect="0,0,62,38" RadiusX="5" RadiusY="5"/>
+                      </views:Landscape.Clip>
+                    </views:Landscape>
                   </Border>
                   <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="跟着箭头导出一张插画" FontWeight="SemiBold"/>
@@ -123,12 +128,14 @@
             </StackPanel>
           </StackPanel>
           <views:SettingsPanel x:Name="Settings" Visibility="Collapsed" Margin="22,0,22,22"/>
-          <StackPanel x:Name="Coaching" Visibility="Collapsed" Margin="18,0,18,14">
-            <DockPanel Margin="0,0,0,8">
-              <Button x:Name="StopButton" DockPanel.Dock="Right" Click="End" Content="结束" Padding="10,6"
-                      Foreground="#B12D36" Background="#FFF1F1" ToolTip="停止观察，清除本次记录"/>
+          <StackPanel x:Name="Coaching" Visibility="Collapsed" Margin="18,0,18,16">
+            <Border Height="1" Background="{StaticResource Line}" Margin="-18,0,-18,12"/>
+            <DockPanel Margin="0,0,0,10">
+              <Button x:Name="StopButton" DockPanel.Dock="Right" Click="End" Content="结束" Padding="11,6"
+                      Foreground="{StaticResource Danger}" Background="{StaticResource DangerSurface}"
+                      BorderBrush="{StaticResource DangerBorder}" BorderThickness="1" ToolTip="停止观察，清除本次记录"/>
               <Button x:Name="PauseButton" DockPanel.Dock="Right" Click="TogglePause" Content="暂停"
-                      Padding="10,6" Margin="0,0,6,0" ToolTip="暂停或继续  Ctrl + Alt + G"/>
+                      Padding="11,6" Margin="0,0,6,0" ToolTip="暂停或继续  Ctrl + Alt + G"/>
               <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{StaticResource Good}" Margin="2,0,8,0"/>
               <TextBlock x:Name="Status" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="13"
                          TextTrimming="CharacterEllipsis" Margin="0,0,8,0" AutomationProperties.LiveSetting="Polite"/>
@@ -138,7 +145,8 @@
               <TextBlock x:Name="ActiveGoal" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Subtle}" FontSize="13" Margin="0,0,0,14"/>
               <TextBlock x:Name="LastQuestion" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Ink}"
                          Visibility="Collapsed" FontSize="13" Margin="0,-8,0,12"/>
-              <Border x:Name="HintBackground" Background="{StaticResource BlueLight}" CornerRadius="12" Padding="16,14,16,15">
+              <Border x:Name="HintBackground" Background="{StaticResource BlueLight}" BorderBrush="{StaticResource BlueBorder}"
+                      BorderThickness="1" CornerRadius="12" Padding="16,14,16,15">
                 <StackPanel>
                   <TextBlock x:Name="HintType" FontWeight="SemiBold" Foreground="{StaticResource Blue}" FontSize="12"/>
                   <TextBlock x:Name="Headline" FontSize="20" Margin="0,6,0,5" FontWeight="SemiBold" TextWrapping="Wrap"

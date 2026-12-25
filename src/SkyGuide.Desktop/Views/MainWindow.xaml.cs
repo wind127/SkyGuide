@@ -382,8 +382,8 @@ public partial class MainWindow : Window
         };
         bool alert = guide.Kind is GuideKind.Diagnose or GuideKind.Review;
         HintType.Foreground = (Brush)FindResource(alert ? "Amber" : guide.Kind == GuideKind.Done ? "Good" : "Blue");
-        HintBackground.Background = alert ? new SolidColorBrush(Color.FromRgb(255, 245, 234))
-            : guide.Kind == GuideKind.Done ? new SolidColorBrush(Color.FromRgb(229, 247, 241)) : (Brush)FindResource("BlueLight");
+        HintBackground.Background = (Brush)FindResource(alert ? "AmberSurface" : guide.Kind == GuideKind.Done ? "GoodSurface" : "BlueLight");
+        HintBackground.BorderBrush = (Brush)FindResource(alert ? "AmberBorder" : guide.Kind == GuideKind.Done ? "GoodBorder" : "BlueBorder");
         Headline.Text = guide.Title;
         Detail.Text = guide.Detail;
     }
