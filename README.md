@@ -1,6 +1,4 @@
-<p align="center">
-  <a href="https://wind127.github.io/SkyGuide/"><img src="docs/assets/skyguide.png" width="100%" alt="SkyGuide: See your screen, guide your every step. A blue pointer highlights the Settings gear icon for switching to dark mode."></a>
-</p>
+# SkyGuide
 
 <p align="center">
   <strong>English</strong> ·
@@ -11,43 +9,34 @@
   <a href="docs/EVALUATION.md">Benchmarks</a>
 </p>
 
-<p align="center">
-  <a href="#what-runs-on-your-pc"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square" alt="Windows x64"></a>
-  <a href="https://github.com/wind127/SkyGuide/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.0-2b7a4b?style=flat-square" alt="Release v0.2.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
-</p>
+**Teaching someone to export a PNG? Let them pick JPG first.** This Windows tutor notices the wrong choice and points back to PNG. The learner controls the mouse at every step.
 
-# SkyGuide
+[![The built-in export lesson across five states. Choosing JPG triggers an orange correction arrow back to PNG.](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
 
-**See your screen. Guide your every step.**
-
-The tutorial says “open Settings,” and your toolbar has a dozen unlabeled icons. Select the window you want to learn, tell SkyGuide your goal, and it points to the gear on your live screen, waits for your click, then shows the next step. You stay in control of the mouse and can ask “why” or ask about a visible error at any time.
+*Captured from the desktop app's built-in practice canvas. The browser walkthrough replays those frames without viewing your screen or creating files.*
 
 <a id="install"></a>
 
 ## Get started
 
-[Download the portable ZIP](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip), extract **all** files and open **`SkyGuide.exe`**. No admin rights, separate .NET installation or API key required. Windows 10 version 2004 or later (including Windows 11), x64. The UI is in Simplified Chinese and accepts both English and Chinese requests.
-
-### One-line setup prompt
-
 Give this to a Windows-capable coding assistant:
 
 ```text
-Download the latest Windows release from https://github.com/wind127/SkyGuide, verify its SHA-256, extract and launch it.
+Download the Windows ZIP from https://github.com/wind127/SkyGuide, verify SHA-256, extract it and check that the practice screen opens.
 ```
 
-<details>
-<summary>Copy the same instruction in Chinese from the <a href="https://wind127.github.io/SkyGuide/#install">project website</a></summary>
+[Download the portable ZIP](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip), extract **all** files and open **`SkyGuide.exe`**. No admin rights, separate .NET installation or API key required. Windows 10 version 2004 or later (including Windows 11), x64. The UI is in Simplified Chinese and accepts both English and Chinese requests.
 
-```text
-从 https://github.com/wind127/SkyGuide 下载最新版，校验 SHA-256 后解压启动。
-```
-
-</details>
+In the export lesson, choose JPG. An orange arrow should point back to PNG. [Try the same lesson in a browser](https://wind127.github.io/SkyGuide/?demo=export#demo).
 
 Community builds are unsigned. Verify [SHA256SUMS](https://github.com/wind127/SkyGuide/releases/latest) before opening the app. [Installation, update and uninstall](INSTALL.md)
+
+<p align="center">
+  <a href="#what-runs-on-your-pc"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square" alt="Windows x64"></a>
+  <a href="https://github.com/wind127/SkyGuide/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.1-2b7a4b?style=flat-square" alt="Release v0.2.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
+</p>
 
 ## When it helps
 
@@ -56,10 +45,6 @@ Community builds are unsigned. Verify [SHA256SUMS](https://github.com/wind127/Sk
 | **Learning an unfamiliar app** with outdated screenshots and unlabeled icons | Ask “Where is Settings?” and follow the arrow to the gear, then switch to dark mode | [Find the icon](https://wind127.github.io/SkyGuide/?demo=theme#demo) |
 | **Coaching a teammate or family member** who keeps picking the wrong option | Let them click directly. Picking JPG by mistake moves the arrow to switch back to PNG | [Try a wrong choice](https://wind127.github.io/SkyGuide/?demo=export#demo) |
 | **Blocked by an unexpected error** and unsure what to inspect first | Explains visible errors, points out connection checks and leaves the retry decision to you | [Handle a connection error](https://wind127.github.io/SkyGuide/?demo=network#demo) |
-
-[![The built-in export lesson across five states. Choosing JPG triggers an orange correction arrow back to PNG.](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
-
-*Captured from the desktop app's built-in practice canvas. The browser walkthrough replays those frames without viewing your screen or creating files.*
 
 ## Try a task in your own app
 

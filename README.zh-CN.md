@@ -1,6 +1,4 @@
-<p align="center">
-  <a href="https://wind127.github.io/SkyGuide/"><img src="docs/assets/skyguide.png" width="100%" alt="SkyGuide · 下一步点哪里？让 AI 指给你看。画面里，蓝色箭头标出了切换深色模式要用的设置齿轮。"></a>
-</p>
+# SkyGuide 让软件教程跟着你的屏幕走
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -11,36 +9,36 @@
   <a href="docs/EVALUATION.md">实测表现</a>
 </p>
 
-<p align="center">
-  <a href="#在自己的软件里开始"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="本地优先"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square" alt="Windows x64"></a>
-  <a href="https://github.com/wind127/SkyGuide/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.0-2b7a4b?style=flat-square" alt="Release v0.2.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT 许可证"></a>
-</p>
+**教人导出 PNG 时，对方点成了 JPG？** SkyGuide 会在 Windows 界面上用箭头指出该改哪一项。学习者自己操作，点完一步，再看下一步。
 
-# SkyGuide 让软件教程跟着你的屏幕走
+[![内置导出练习的五个真实状态。选择 JPG 后出现橙色纠错箭头，改选 PNG 后再确认。](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
 
-**「教程说点设置，可我这里根本没有这两个字。」** 把要学的窗口选给 SkyGuide，说出目标。它会在当前画面上标出齿轮，等你点开，再指出下一步。你握着鼠标，随时可以问「为什么」。
-
-*See your screen. Guide your every step.*
+*上图来自桌面版内置练习。网页回放同一套练习画面，不采集你的屏幕。练习里的导出不会写入文件。*
 
 <a id="install"></a>
 
 ## 下载，解压，打开
 
-[**下载 SkyGuide-win-x64.zip**](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip) → 全部解压 → 双击 **`SkyGuide.exe`**。第一次打开就能练习，**无需管理员权限、.NET 安装或 API 密钥**。
-
-### 一键部署提示词
-
 把这一句交给能在 Windows 上执行任务的 AI 助手。
 
 ```text
-从 https://github.com/wind127/SkyGuide 下载最新版，校验 SHA-256 后解压启动。
+从 https://github.com/wind127/SkyGuide 下载 Windows 版，校验 SHA-256 后解压启动，确认能打开练习界面。
 ```
+
+[**下载 SkyGuide-win-x64.zip**](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip) → 全部解压 → 双击 **`SkyGuide.exe`**。第一次打开就能练习，**无需管理员权限、.NET 安装或 API 密钥**。
+
+在导出练习里选 JPG，看到橙色箭头指回 PNG 即可。[也可以直接在浏览器里试](https://wind127.github.io/SkyGuide/?demo=export#demo)。
 
 [网页一键复制](https://wind127.github.io/SkyGuide/#install) · [校验值与发布记录](https://github.com/wind127/SkyGuide/releases/latest) · [安装、更新与卸载](INSTALL.md)
 
 适用 Windows 10 版本 2004 及以上或 Windows 11，x64。社区构建未签名。界面为简体中文，支持中英文提问。
+
+<p align="center">
+  <a href="#在自己的软件里开始"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="本地优先"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/platform-Windows%20x64-3265bc?style=flat-square" alt="Windows x64"></a>
+  <a href="https://github.com/wind127/SkyGuide/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.1-2b7a4b?style=flat-square" alt="Release v0.2.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT 许可证"></a>
+</p>
 
 ## 什么时候用得上
 
@@ -49,10 +47,6 @@
 | **刚学一款软件**，教程截图过时，满屏图标认不出 | 说「设置在哪」，看箭头找到齿轮。打开后跟着提示切换主题 | [找图标](https://wind127.github.io/SkyGuide/?demo=theme#demo) |
 | **带新人或教家人**，说了三遍「往右一点」还是选错了 | 让对方亲手操作。误选 JPG 时，提示会指回 PNG | [故意选错一次](https://wind127.github.io/SkyGuide/?demo=export#demo) |
 | **工作突然被报错打断**，不知道该先查什么 | 根据可见报错解释可能原因，提示先检查连接，由你决定是否重试 | [处理连接失败](https://wind127.github.io/SkyGuide/?demo=network#demo) |
-
-[![内置导出练习的五个真实状态。选择 JPG 后出现橙色纠错箭头，改选 PNG 后再确认。](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
-
-*上图来自桌面版内置练习。网页回放同一套练习画面，不采集你的屏幕。练习里的导出不会写入文件。*
 
 ## 在自己的软件里开始
 
