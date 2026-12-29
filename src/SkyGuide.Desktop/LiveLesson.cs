@@ -104,7 +104,7 @@ internal sealed class LiveLesson : IDisposable
     {
         if (State != SessionState.Running) return;
         ResetFrame();
-        Status?.Invoke("正在重新观察");
+        Status?.Invoke(PanelLanguage.Pick("正在重新观察", "Checking again"));
         Tick(null, EventArgs.Empty);
     }
 
@@ -183,7 +183,7 @@ internal sealed class LiveLesson : IDisposable
             }
             catch (UnauthorizedAccessException)
             {
-                throw new CoachException("系统不允许采集这个窗口。请检查应用与系统的屏幕捕获权限。");
+                throw new CoachException(PanelLanguage.Pick("系统不允许采集这个窗口。请检查应用与系统的屏幕捕获权限。", "Check the app and Windows screen capture permissions."));
             }
             catch (Exception ex) when (!ct.IsCancellationRequested && ex is TimeoutException or NotSupportedException
                 or System.Runtime.InteropServices.COMException or InvalidOperationException)
@@ -199,13 +199,13 @@ internal sealed class LiveLesson : IDisposable
     {
         if (_reading || _capture == null || State != SessionState.Running) return;
         _reading = true;
-        var token = _capture.Token;
+        CancellationToken captureCancellation = _capture.Token;
         var epoch = _epoch;
         try
         {
             if (!_surface.TryGetArea(out var next))
             {
-                Pause("观察对象不可见、已最小化或已关闭。请恢复窗口后继续，或结束并重新选择。");
+                Pause(PanelLanguage.Pick("观察对象不可见、已最小化或已关闭。请恢复窗口后继续，或结束并重新选择。", "Restore the window before resuming, or stop and select another source."));
                 return;
             }
             if (!Ready())
@@ -217,7 +217,7 @@ internal sealed class LiveLesson : IDisposable
                     _area = default;
                     FocusLost?.Invoke();
                 }
-                Status?.Invoke("请切回所选窗口");
+                Status?.Invoke(PanelLanguage.Pick("请切回所选窗口", "Return to the selected window"));
                 return;
             }
 
@@ -225,8 +225,8 @@ internal sealed class LiveLesson : IDisposable
             if (_practice != null) next = _practice.ContentArea();
             else
             {
-                pixels = await ObserveWindow(next, token);
-                if (token.IsCancellationRequested || epoch != _epoch) return;
+                pixels = await ObserveWindow(next, captureCancellation);
+                if (captureCancellation.IsCancellationRequested || epoch != _epoch) return;
                 if (!Ready())
                 {
                     CloseStream();
@@ -262,21 +262,21 @@ internal sealed class LiveLesson : IDisposable
                 case FrameDecision.Changed:
                     if (_session.InvalidateFrame())
                     {
-                        Pause("画面连续变化，已中断三次模型请求。请等画面稳定后再继续。");
+                        Pause(PanelLanguage.Pick("画面连续变化，已中断三次模型请求。请等画面稳定后再继续。", "Three requests were interrupted. Wait for a stable view before resuming."));
                         return;
                     }
                     ClearMark();
-                    Status?.Invoke("画面变化中");
+                    Status?.Invoke(PanelLanguage.Pick("画面变化中", "View changing"));
                     break;
                 case FrameDecision.Analyze:
                     _ = Analyze(pixels, null);
                     break;
             }
         }
-        catch (Exception) when (token.IsCancellationRequested || epoch != _epoch) { }
+        catch (Exception) when (captureCancellation.IsCancellationRequested || epoch != _epoch) { }
         catch (Exception ex)
         {
-            Pause(ex is CoachException ? ex.Message : "画面暂时不可用，请检查所选窗口和系统权限。");
+            Pause(ex is CoachException ? ex.Message : PanelLanguage.Pick("画面暂时不可用，请检查所选窗口和系统权限。", "Check the selected window and capture permissions."));
         }
         finally { _reading = false; }
     }
@@ -286,10 +286,10 @@ internal sealed class LiveLesson : IDisposable
         var observation = _session.BeginObservation();
         if (observation == null)
         {
-            Pause("本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。");
+            Pause(PanelLanguage.Pick("本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。", "Limit reached. Resuming authorizes up to 30 more analyses and may incur charges."));
             return;
         }
-        Status?.Invoke(ModelEnabled ? "正在分析" : "正在识别");
+        Status?.Invoke(ModelEnabled ? PanelLanguage.Pick("正在分析", "Analyzing") : PanelLanguage.Pick("正在识别", "Reading screen"));
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(observation.Cancellation);
         timeout.CancelAfter(TimeSpan.FromSeconds(PointOnly ? 255 : 50));
         var ct = timeout.Token;
@@ -327,11 +327,11 @@ internal sealed class LiveLesson : IDisposable
                 if (!_session.IsCurrent(observation) || !Ready()) return;
                 if (!_session.ReserveModelCall(observation))
                 {
-                    Pause(PointOnly ? "已达到 30 次本机定位上限。请确认后继续。" :
-                        "本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。");
+                    Pause(PointOnly ? PanelLanguage.Pick("已达到 30 次本机定位上限。请确认后继续。", "30 local searches completed. Confirm to continue.") :
+                        PanelLanguage.Pick("本次模型分析额度已用完。继续将再授权最多 30 次分析，可能产生费用。", "Limit reached. Resuming authorizes up to 30 more analyses and may incur charges."));
                     return;
                 }
-                Status?.Invoke(PointOnly ? "本机定位中，可随时暂停" : "正在询问模型");
+                Status?.Invoke(PointOnly ? PanelLanguage.Pick("本机定位中，可随时暂停", "Searching locally. Pause at any time.") : PanelLanguage.Pick("正在询问模型", "Waiting for model"));
                 _lastModelCall = _clock.Elapsed;
                 ICoach coach = _builtin ? _worker ??= new LocalGrounder(model: _workerFiles) : _coach!;
                 guidance = await coach.AdviseAsync(observation.Lesson, scene, ct);
@@ -339,7 +339,7 @@ internal sealed class LiveLesson : IDisposable
             if (!_session.IsCurrent(observation) || !Ready()) return;
             if (!_session.TryCommit(observation, guidance)) return;
             _visible = guidance;
-            Status?.Invoke(_practice == null ? "正在观察" : "本地练习中");
+            Status?.Invoke(_practice == null ? PanelLanguage.Pick("正在观察", "Watching") : PanelLanguage.Pick("本地练习中", "Practice"));
             Redraw();
             Result?.Invoke(guidance);
         }
@@ -349,9 +349,9 @@ internal sealed class LiveLesson : IDisposable
             Pause(ex switch
             {
                 CoachException => ex.Message,
-                OperationCanceledException => "分析超时，请稍后重试或改用本地指导。",
-                HttpRequestException => "模型服务无法连接。请检查网络、地址与服务是否已启动。",
-                _ => "分析没有完成，请检查识别语言和所选窗口。"
+                OperationCanceledException => PanelLanguage.Pick("分析超时，请稍后重试或改用本地指导。", "Request timed out. Retry or use local guidance."),
+                HttpRequestException => PanelLanguage.Pick("模型服务无法连接。请检查网络、地址与服务是否已启动。", "Check your network, model address and service."),
+                _ => PanelLanguage.Pick("分析没有完成，请检查识别语言和所选窗口。", "Check the recognition language and selected window.")
             });
         }
     }

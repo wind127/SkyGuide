@@ -19,7 +19,7 @@
 
 ## Quick start
 
-**Windows 10 (version 2004+) or Windows 11, x64.** The interface is in Simplified Chinese and accepts English and Chinese requests. The built-in lesson needs no admin rights, separate .NET installation, screen sharing or API key. Paste this into a coding assistant on Windows.
+**Windows 10 (version 2004+) or Windows 11, x64.** The v0.2.1 ZIP uses Simplified Chinese. Current source builds use the Windows display language for the main panel (Chinese or English). Set `$env:SKYGUIDE_LANGUAGE = "en"` or `"zh-CN"` in PowerShell before launching to override it. Choose **Window** or **Display**, check the destination and data types before consenting, then use **Start guidance**, **Pause**, **Resume** and **Stop**. Settings and the practice canvas still use Chinese. Both languages work for requests. The built-in lesson needs no admin rights, separate .NET installation, screen sharing or API key. Paste this into a coding assistant on Windows.
 
 ```text
 Follow the Quick start at https://github.com/wind127/SkyGuide on Windows, verify the unsigned ZIP against SHA256SUMS from the same release, stop on any mismatch, then extract it into a new folder, open SkyGuide.exe and verify that the built-in export lesson opens without sharing my screen.

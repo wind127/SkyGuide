@@ -31,7 +31,7 @@ public partial class MainWindow : Window
         _speech.Heard += Heard;
         _speech.Failure += message => { StopDialogue(); ShowNotice(message); };
         _speech.FinishedSpeaking += WaitForNextQuestion;
-        Scope.ItemsSource = new[] { "窗口", "显示器" };
+        Scope.ItemsSource = new[] { PanelLanguage.Pick("窗口", "Window"), PanelLanguage.Pick("显示器", "Display") };
         Scope.SelectedIndex = 0;
         Sources.SelectionChanged += (_, _) =>
         {
@@ -48,7 +48,7 @@ public partial class MainWindow : Window
             if (WindowState == WindowState.Minimized)
             {
                 StopDialogue();
-                _lesson?.Pause("助手最小化时已暂停观察。");
+                _lesson?.Pause(PanelLanguage.Pick("助手最小化时已暂停观察。", "Paused while minimized."));
             }
         };
         LocationChanged += (_, _) => _lesson?.Redraw();
@@ -98,7 +98,7 @@ public partial class MainWindow : Window
     private void ChangeScope(object sender, RoutedEventArgs e)
     {
         Sources.ItemsSource = null;
-        PickHint.Text = Scope.SelectedIndex == 0 ? "选择一个已打开的窗口" : "请选择显示器";
+        PickHint.Text = Scope.SelectedIndex == 0 ? PanelLanguage.Pick("选择一个已打开的窗口", "Choose a window") : PanelLanguage.Pick("请选择显示器", "Choose a display");
         UpdateDisclosure();
     }
 
@@ -114,7 +114,7 @@ public partial class MainWindow : Window
         var available = Scope.SelectedIndex == 0 ? Surface.Windows() : Surface.Displays();
         Sources.ItemsSource = available;
         Sources.SelectedItem = available.Find(x => x == before);
-        ShowNotice(available.Count > 0 ? "" : "没有找到可用的观察对象，请打开要学习的软件后刷新。");
+        ShowNotice(available.Count > 0 ? "" : PanelLanguage.Pick("没有找到可用的观察对象，请打开要学习的软件后刷新。", "Open the app you want to learn, then refresh."));
     }
 
     private void ShowSettings(object sender, RoutedEventArgs e)
@@ -144,19 +144,21 @@ public partial class MainWindow : Window
         if (_options.Worker != null || model?.PointOnly == true)
         {
             string source = _options.Worker != null ? _options.WorkerName : model!.Endpoint.Authority;
-            EngineSummary.Text = $"图标增强 · {source}";
+            EngineSummary.Text = PanelLanguage.Pick($"图标增强 · {source}", $"Icon search · {source}");
             Consent.Visibility = Visibility.Visible;
             Consent.IsChecked = false;
-            ConsentText.Text = (Scope.SelectedIndex == 1 ? "允许观察整个所选显示器，包括通知和其他窗口。" : "") +
-                $"同意将画面和当前问题交给{source}定位，最多 30 次。";
+            ConsentText.Text = (Scope.SelectedIndex == 1 ? PanelLanguage.Pick("允许观察整个所选显示器，包括通知和其他窗口。", "Allow observation of the entire selected display, including notifications and other windows. ") : "") +
+                PanelLanguage.Pick($"同意将画面和当前问题交给{source}定位，最多 30 次。",
+                    $"I agree to share the screen image and current question with {source} for up to 30 searches.");
             return;
         }
-        string data = model?.SendImage == true ? "画面、文字和对话" : "识别文字和对话";
-        EngineSummary.Text = model == null ? "本地指导 · 画面仅在本机处理" : $"{model.Endpoint.Host} · {(model.SendImage ? "视觉模式" : "仅文字")}";
+        string data = model?.SendImage == true ? PanelLanguage.Pick("画面、文字和对话", "images, text and conversation") : PanelLanguage.Pick("识别文字和对话", "recognized text and conversation");
+        EngineSummary.Text = model == null ? PanelLanguage.Pick("本地指导 · 画面仅在本机处理", "Local · Images stay on this device") : $"{model.Endpoint.Host} · {(model.SendImage ? PanelLanguage.Pick("视觉模式", "Images") : PanelLanguage.Pick("仅文字", "Text only"))}";
         Consent.Visibility = model != null || Scope.SelectedIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
         Consent.IsChecked = false;
-        ConsentText.Text = (Scope.SelectedIndex == 1 ? "我允许观察整个所选显示器，包括通知和其他窗口。" : "") +
-            (model != null ? $"我同意向 {model.Endpoint.Authority} 发送{data}，本次最多 30 次分析，可能产生费用。" : "");
+        ConsentText.Text = (Scope.SelectedIndex == 1 ? PanelLanguage.Pick("我允许观察整个所选显示器，包括通知和其他窗口。", "Allow observation of the entire selected display, including notifications and other windows. ") : "") +
+            (model != null ? PanelLanguage.Pick($"我同意向 {model.Endpoint.Authority} 发送{data}，本次最多 30 次分析，可能产生费用。",
+                $"I agree to send {data} to {model.Endpoint.Authority} for up to 30 analyses. Charges may apply.") : "");
     }
 
     private void KeepInView() => Dispatcher.InvokeAsync(() =>
@@ -175,19 +177,19 @@ public partial class MainWindow : Window
 
     private void Begin(object sender, RoutedEventArgs e)
     {
-        if (Sources.SelectedItem is not Surface surface) { ShowNotice("请先选择要观察的窗口或显示器。"); return; }
-        if (string.IsNullOrWhiteSpace(Goal.Text)) { ShowNotice("请说出或输入一个目标。"); Goal.Focus(); return; }
+        if (Sources.SelectedItem is not Surface surface) { ShowNotice(PanelLanguage.Pick("请先选择要观察的窗口或显示器。", "Choose a window or display first.")); return; }
+        if (string.IsNullOrWhiteSpace(Goal.Text)) { ShowNotice(PanelLanguage.Pick("请说出或输入一个目标。", "Say or type a goal first.")); Goal.Focus(); return; }
         if (Consent.Visibility == Visibility.Visible && Consent.IsChecked != true)
         {
-            ShowNotice("请先核对观察范围与数据去向。");
+            ShowNotice(PanelLanguage.Pick("请先核对观察范围与数据去向。", "Review the observation scope and where your data goes, then confirm."));
             return;
         }
         if (surface.Kind == SurfaceKind.Display && !_excluded)
         {
-            ShowNotice("系统无法从画面中排除助手面板，请选择单个窗口。");
+            ShowNotice(PanelLanguage.Pick("系统无法从画面中排除助手面板，请选择单个窗口。", "Windows cannot hide this panel from capture. Choose a single window."));
             return;
         }
-        if (!surface.TryGetArea(out _)) { ShowNotice("所选对象已不可用，请刷新列表。"); return; }
+        if (!surface.TryGetArea(out _)) { ShowNotice(PanelLanguage.Pick("所选对象已不可用，请刷新列表。", "Source unavailable. Refresh the list.")); return; }
         StartSession(surface, Goal.Text.Trim());
     }
 
@@ -230,7 +232,7 @@ public partial class MainWindow : Window
         try { _lesson = new(surface, _practice, _options, goal); }
         catch (Exception)
         {
-            ShowNotice("无法启动文字识别，请检查 Windows OCR 语言包或先体验本地练习。");
+            ShowNotice(PanelLanguage.Pick("无法启动文字识别，请检查 Windows OCR 语言包或先体验本地练习。", "Check Windows OCR language packs or try a local lesson."));
             return;
         }
         Setup.Visibility = ConfigButton.Visibility = Visibility.Collapsed;
@@ -238,11 +240,11 @@ public partial class MainWindow : Window
         FoldButton.Content = "\uE70E";
         Topmost = true;
         _lastRead = "";
-        ActiveGoal.Text = "目标　" + goal;
+        ActiveGoal.Text = PanelLanguage.Pick("目标　", "Goal · ") + goal;
         ActiveGoal.ToolTip = goal;
         ScopeName.Text = surface.Name;
         Question.Clear();
-        SetHint(new(GuideKind.Wait, "准备观察", "请保持所选画面可见。你可以随时暂停。"));
+        SetHint(new(GuideKind.Wait, PanelLanguage.Pick("准备观察", "Getting ready"), PanelLanguage.Pick("请保持所选画面可见。你可以随时暂停。", "Keep the source visible. You can pause at any time.")));
         if (_practice == null)
         {
             var work = SystemParameters.WorkArea;
@@ -260,7 +262,7 @@ public partial class MainWindow : Window
             if (_dialogue.Active || _speech.Listening || _speech.Speaking)
             {
                 StopDialogue();
-                ShowNotice("已停止语音，请切回所选窗口。");
+                ShowNotice(PanelLanguage.Pick("已停止语音，请切回所选窗口。", "Speech stopped. Return to the selected window."));
             }
         };
         _lesson.Result += OnResult;
@@ -278,9 +280,9 @@ public partial class MainWindow : Window
         _lesson.Paused += reason =>
         {
             StopDialogue();
-            Status.Text = "已暂停观察";
+            Status.Text = PanelLanguage.Pick("已暂停观察", "Paused");
             Dot.Fill = (Brush)FindResource("Amber");
-            PauseButton.Content = _lesson?.Remaining == 0 ? "再授权 30 次" : "继续";
+            PauseButton.Content = _lesson?.Remaining == 0 ? PanelLanguage.Pick("再授权 30 次", "Allow 30 more") : PanelLanguage.Pick("继续", "Resume");
             GuideBody.Visibility = Visibility.Visible;
             FoldButton.Content = "\uE70E";
             GuideBody.IsEnabled = false;
@@ -319,19 +321,19 @@ public partial class MainWindow : Window
             }
         }
         _overlay.Present(area, guide, panel, _lesson.Display);
-        if (_lesson.Display && !_overlay.Excluded) ShowNotice("系统无法排除标注，已改用面板文字提示。");
+        if (_lesson.Display && !_overlay.Excluded) ShowNotice(PanelLanguage.Pick("系统无法排除标注，已改用面板文字提示。", "Annotations cannot be hidden. Follow the text in this panel."));
     }
 
     private void PrepareLive()
     {
-        Status.Text = "正在观察";
+        Status.Text = PanelLanguage.Pick("正在观察", "Watching");
         Dot.Fill = (Brush)FindResource("Good");
-        PauseButton.Content = "暂停";
+        PauseButton.Content = PanelLanguage.Pick("暂停", "Pause");
         GuideBody.IsEnabled = true;
         WhyButton.IsEnabled = ReadOnce.IsEnabled = false;
         SpeakToggle.Foreground = (Brush)FindResource(_options.ReadAloud ? "Blue" : "Subtle");
         SpeakToggle.Content = _options.ReadAloud ? "\uE767" : "\uE74F";
-        SpeakToggle.ToolTip = _options.ReadAloud ? "关闭语音播报" : "开启语音播报";
+        SpeakToggle.ToolTip = _options.ReadAloud ? PanelLanguage.Pick("关闭语音播报", "Disable speech") : PanelLanguage.Pick("开启语音播报", "Enable speech");
         ShowNotice("");
         UpdateNote();
     }
@@ -340,7 +342,7 @@ public partial class MainWindow : Window
     {
         if (_lesson == null) return;
         string mode = _lesson.ModelEnabled
-            ? $"{_options.Model?.Endpoint.Host ?? _options.WorkerName} · 剩余 {_lesson.Remaining} 次" : "本机处理";
+            ? $"{_options.Model?.Endpoint.Host ?? _options.WorkerName} · {PanelLanguage.Pick($"剩余 {_lesson.Remaining} 次", $"{_lesson.Remaining} left")}" : PanelLanguage.Pick("本机处理", "On device");
         if (!ShowInTaskbar)
         {
             SessionNote.Text = mode;
@@ -348,11 +350,11 @@ public partial class MainWindow : Window
         }
         if (_dialogue.Active)
         {
-            SessionNote.Text = mode + "　连续对话已开启 · 点击结束对话可关闭麦克风";
+            SessionNote.Text = mode + PanelLanguage.Pick("　连续对话已开启 · 点击结束对话可关闭麦克风", " · Hands-free on. End chat to turn off the microphone.");
             return;
         }
-        SessionNote.Text = mode + (_pauseKey ? "　Ctrl + Alt + G 暂停" : "　暂停快捷键不可用")
-                                + (_micKey ? "" : "　语音快捷键不可用");
+        SessionNote.Text = mode + (_pauseKey ? PanelLanguage.Pick("　Ctrl + Alt + G 暂停", " · Pause with Ctrl + Alt + G") : PanelLanguage.Pick("　暂停快捷键不可用", " · Pause shortcut unavailable"))
+                                + (_micKey ? "" : PanelLanguage.Pick("　语音快捷键不可用", " · Voice shortcut unavailable"));
     }
 
     private void OnResult(Guide guide)
@@ -373,12 +375,12 @@ public partial class MainWindow : Window
         HintBackground.Opacity = 1;
         HintType.Text = guide.Kind switch
         {
-            GuideKind.Step => "下一步",
-            GuideKind.Diagnose => "故障排查",
-            GuideKind.Done => "完成",
-            GuideKind.Review => "请你确认",
-            GuideKind.Explain => "解答",
-            _ => "观察提示"
+            GuideKind.Step => PanelLanguage.Pick("下一步", "Next step"),
+            GuideKind.Diagnose => PanelLanguage.Pick("故障排查", "Troubleshooting"),
+            GuideKind.Done => PanelLanguage.Pick("完成", "Done"),
+            GuideKind.Review => PanelLanguage.Pick("请你确认", "Please confirm"),
+            GuideKind.Explain => PanelLanguage.Pick("解答", "Answer"),
+            _ => PanelLanguage.Pick("观察提示", "Observation")
         };
         bool alert = guide.Kind is GuideKind.Diagnose or GuideKind.Review;
         HintType.Foreground = (Brush)FindResource(alert ? "Amber" : guide.Kind == GuideKind.Done ? "Good" : "Blue");
@@ -396,7 +398,7 @@ public partial class MainWindow : Window
         {
             if (_lesson.Remaining == 0 && sender != PauseButton)
             {
-                ShowNotice("继续分析需要再次授权，请使用面板上的授权按钮。");
+                ShowNotice(PanelLanguage.Pick("继续分析需要再次授权，请使用面板上的授权按钮。", "Use the permission button to allow more analyses."));
                 return;
             }
             if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
@@ -411,7 +413,7 @@ public partial class MainWindow : Window
         if (fold && (_dialogue.Active || _speech.Listening)) { StopDialogue(); ShowNotice(""); }
         GuideBody.Visibility = fold ? Visibility.Collapsed : Visibility.Visible;
         FoldButton.Content = fold ? "\uE70D" : "\uE70E";
-        FoldButton.ToolTip = fold ? "展开指导" : "折叠指导";
+        FoldButton.ToolTip = fold ? PanelLanguage.Pick("展开指导", "Expand guidance") : PanelLanguage.Pick("折叠指导", "Collapse guidance");
         KeepInView();
     }
 
@@ -446,7 +448,7 @@ public partial class MainWindow : Window
         _dialogue.Submitted();
         _speech.Stop();
         ShowNotice("");
-        LastQuestion.Text = "你问　" + text;
+        LastQuestion.Text = PanelLanguage.Pick("你问　", "You asked · ") + text;
         LastQuestion.ToolTip = text;
         LastQuestion.Visibility = Visibility.Visible;
         _lastRead = "";
@@ -459,7 +461,7 @@ public partial class MainWindow : Window
         _options.ReadAloud = !_options.ReadAloud;
         SpeakToggle.Content = _options.ReadAloud ? "\uE767" : "\uE74F";
         SpeakToggle.Foreground = (Brush)FindResource(_options.ReadAloud ? "Blue" : "Subtle");
-        SpeakToggle.ToolTip = _options.ReadAloud ? "关闭语音播报" : "开启语音播报";
+        SpeakToggle.ToolTip = _options.ReadAloud ? PanelLanguage.Pick("关闭语音播报", "Disable speech") : PanelLanguage.Pick("开启语音播报", "Enable speech");
         if (!_options.ReadAloud) _speech.Stop();
         else if (_lesson?.State == SessionState.Running && _lesson.Current is { } current) _speech.Say(current.Spoken);
     }
@@ -474,10 +476,10 @@ public partial class MainWindow : Window
     {
         if (_dialogue.Active) { StopDialogue(); ShowNotice(""); return; }
         if (_lesson?.State != SessionState.Running) return;
-        if (!_options.AutoAsk) { ShowNotice("连续对话需要先在设置中开启语音自动提问。"); return; }
+        if (!_options.AutoAsk) { ShowNotice(PanelLanguage.Pick("连续对话需要先在设置中开启语音自动提问。", "Enable automatic voice questions in Settings first.")); return; }
         _speech.Stop();
         _dialogue.Start();
-        DialogButton.Content = "结束对话";
+        DialogButton.Content = PanelLanguage.Pick("结束对话", "End chat");
         DialogButton.Foreground = (Brush)FindResource("Amber");
         UpdateNote();
         ToggleMic(sender, e);
@@ -496,7 +498,7 @@ public partial class MainWindow : Window
     {
         _dialogue.Stop();
         _speech.Stop();
-        DialogButton.Content = "连续对话";
+        DialogButton.Content = PanelLanguage.Pick("连续对话", "Hands-free");
         DialogButton.Foreground = (Brush)FindResource("Blue");
         UpdateNote();
     }
@@ -506,7 +508,7 @@ public partial class MainWindow : Window
         if (_speech.Listening) { StopDialogue(); ShowNotice(""); return; }
         if (_dialogue.Active && _dialogue.Phase != VoicePhase.Listening) _dialogue.Start();
         if (_lesson != null && GuideBody.Visibility == Visibility.Collapsed) ToggleFold(sender, e);
-        ShowNotice("正在听… 再按麦克风可以取消。");
+        ShowNotice(PanelLanguage.Pick("正在听… 再按麦克风可以取消。", "Listening. Press the microphone again to cancel."));
         _speech.Listen(_options.SpeechCulture, _options.Enhanced);
     }
 
@@ -515,16 +517,16 @@ public partial class MainWindow : Window
         bool listening = _speech.Listening;
         GoalMic.Content = AskMic.Content = listening ? "\uE71A" : "\uE720";
         GoalMic.Foreground = AskMic.Foreground = (Brush)FindResource(listening ? "Blue" : "Subtle");
-        ReadOnce.Content = _speech.Speaking ? "停止朗读" : "朗读";
+        ReadOnce.Content = _speech.Speaking ? PanelLanguage.Pick("停止朗读", "Stop reading") : PanelLanguage.Pick("朗读", "Read");
         if (_lesson?.State == SessionState.Running)
-            Status.Text = listening ? "正在听…" : _practice == null ? "正在观察" : "本地练习中";
+            Status.Text = listening ? PanelLanguage.Pick("正在听…", "Listening…") : _practice == null ? PanelLanguage.Pick("正在观察", "Watching") : PanelLanguage.Pick("本地练习中", "Practice");
     }
 
     private void Heard(string text, float confidence)
     {
         bool unsure = confidence < .45f;
         if (unsure) StopDialogue();
-        ShowNotice(unsure ? "识别把握较低，请核对文字。" : "");
+        ShowNotice(unsure ? PanelLanguage.Pick("识别把握较低，请核对文字。", "Check the transcription before continuing.") : "");
         if (_lesson == null) { Goal.Text = text; Goal.CaretIndex = text.Length; return; }
         if (_lesson.State != SessionState.Running) return;
         switch (GuidancePolicy.Fold(text))

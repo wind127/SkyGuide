@@ -17,15 +17,15 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
           <Button x:Name="SpeakToggle" Style="{StaticResource Tool}" Content="&#xE74F;" Click="ToggleReadAloud"
-                  AutomationProperties.Name="语音播报" ToolTip="开启语音播报" Visibility="Collapsed"/>
+                  AutomationProperties.Name="{views:PanelText '语音播报', 'Read aloud'}" ToolTip="{views:PanelText '开启语音播报', 'Enable speech'}" Visibility="Collapsed"/>
           <Button x:Name="FoldButton" Style="{StaticResource Tool}" Content="&#xE70E;" Click="ToggleFold"
-                  AutomationProperties.Name="折叠指导" ToolTip="折叠指导" Visibility="Collapsed"/>
+                  AutomationProperties.Name="{views:PanelText '折叠指导', 'Collapse guidance'}" ToolTip="{views:PanelText '折叠指导', 'Collapse guidance'}" Visibility="Collapsed"/>
           <Button x:Name="ConfigButton" Style="{StaticResource Tool}" Content="&#xE713;" Click="ShowSettings"
-                  AutomationProperties.Name="设置" ToolTip="模型与语音设置"/>
+                  AutomationProperties.Name="{views:PanelText '设置', 'Settings'}" ToolTip="{views:PanelText '模型与语音设置', 'Model and speech settings'}"/>
           <Button Style="{StaticResource Tool}" Content="&#xE921;" Click="MinimizeApp" FontSize="12"
-                  AutomationProperties.Name="最小化" ToolTip="最小化并暂停"/>
+                  AutomationProperties.Name="{views:PanelText '最小化', 'Minimize'}" ToolTip="{views:PanelText '最小化并暂停', 'Minimize and pause'}"/>
           <Button Style="{StaticResource Tool}" Content="&#xE8BB;" Click="CloseApp" FontSize="13"
-                  AutomationProperties.Name="关闭" ToolTip="关闭"/>
+                  AutomationProperties.Name="{views:PanelText '关闭', 'Close'}" ToolTip="{views:PanelText '关闭', 'Close'}"/>
         </StackPanel>
       </Grid>
       <Border DockPanel.Dock="Bottom" x:Name="NoticeBar" Background="{StaticResource AmberSurface}"
@@ -59,53 +59,53 @@
                 </Canvas>
               </Viewbox>
               <StackPanel Margin="22,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="今天想学什么？" FontSize="25" FontWeight="Bold"/>
+                <TextBlock Text="{views:PanelText '今天想学什么？', 'What would you like to do?'}" FontSize="25" FontWeight="Bold"/>
                 <TextBlock Margin="0,6,0,0" Foreground="#2D4C70" FontSize="13" Text="See your screen. Guide your every step."/>
               </StackPanel>
             </Grid>
             <StackPanel Margin="22,18,22,20">
               <DockPanel Margin="0,0,0,8">
-                <TextBlock Style="{StaticResource Field}" Margin="0" Text="观察范围"/>
+                <TextBlock Style="{StaticResource Field}" Margin="0" Text="{views:PanelText '观察范围', 'What to watch'}"/>
                 <Button x:Name="Refresh" HorizontalAlignment="Right" Click="RefreshSources" Style="{StaticResource Link}"
-                        ToolTip="重新查找已打开的窗口" Content="刷新列表"/>
+                        ToolTip="{views:PanelText '重新查找已打开的窗口', 'Find open windows again'}" Content="{views:PanelText '刷新列表', 'Refresh'}"/>
               </DockPanel>
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="110"/>
                   <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <ComboBox x:Name="Scope" Margin="0,0,8,0" SelectionChanged="ChangeScope" AutomationProperties.Name="范围类型"/>
+                <ComboBox x:Name="Scope" Margin="0,0,8,0" SelectionChanged="ChangeScope" AutomationProperties.Name="{views:PanelText '范围类型', 'Source type'}"/>
                 <Grid Grid.Column="1">
-                  <ComboBox x:Name="Sources" AutomationProperties.Name="观察对象" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
-                  <TextBlock x:Name="PickHint" Text="选择一个已打开的窗口" Foreground="{StaticResource Subtle}" IsHitTestVisible="False"
+                  <ComboBox x:Name="Sources" AutomationProperties.Name="{views:PanelText '观察对象', 'Source'}" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
+                  <TextBlock x:Name="PickHint" Text="{views:PanelText '选择一个已打开的窗口', 'Choose a window'}" Foreground="{StaticResource Subtle}" IsHitTestVisible="False"
                              VerticalAlignment="Center" Margin="12,0,35,0" TextTrimming="CharacterEllipsis"/>
                 </Grid>
               </Grid>
-              <TextBlock Style="{StaticResource Field}" Margin="0,18,0,8" Text="你的目标"/>
+              <TextBlock Style="{StaticResource Field}" Margin="0,18,0,8" Text="{views:PanelText '你的目标', 'Your goal'}"/>
               <Grid>
-                <TextBox x:Name="Goal" AutomationProperties.Name="输入想学的操作" Padding="11,10,45,10"
+                <TextBox x:Name="Goal" AutomationProperties.Name="{views:PanelText '输入想学的操作', 'Enter your goal'}" Padding="11,10,45,10"
                          TextWrapping="Wrap" MinHeight="48" MaxHeight="98" VerticalScrollBarVisibility="Auto" KeyDown="GoalKey"/>
-                <TextBlock Text="例如，帮我找到「设置」" IsHitTestVisible="False" VerticalAlignment="Center"
+                <TextBlock Text="{views:PanelText '例如，帮我找到「设置」', 'Try: Find the Settings button'}" IsHitTestVisible="False" VerticalAlignment="Center"
                            Margin="12,0,45,0" Foreground="#75869C" x:Name="GoalHint"/>
                 <Button x:Name="GoalMic" Style="{StaticResource Tool}" Content="&#xE720;" FontSize="17"
-                        AutomationProperties.Name="说出目标" Click="ToggleMic" HorizontalAlignment="Right" Margin="0,0,7,0" ToolTip="说出你的目标"/>
+                        AutomationProperties.Name="{views:PanelText '说出目标', 'Speak your goal'}" Click="ToggleMic" HorizontalAlignment="Right" Margin="0,0,7,0" ToolTip="{views:PanelText '说出你的目标', 'Speak your goal'}"/>
               </Grid>
               <Button x:Name="EngineButton" Click="ShowSettings" HorizontalAlignment="Left" Padding="0,6,6,6"
                       Style="{StaticResource Link}" Margin="0,7,0,0" Foreground="{StaticResource Subtle}">
                 <StackPanel Orientation="Horizontal">
                   <TextBlock Style="{StaticResource Icon}" FontSize="14" Text="&#xE72E;"/>
-                  <TextBlock x:Name="EngineSummary" Text="本地指导 · 画面仅在本机处理" Margin="7,0" MaxWidth="295" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="EngineSummary" Text="{views:PanelText '本地指导 · 画面仅在本机处理', 'Local · Images stay on this device'}" Margin="7,0" MaxWidth="295" TextTrimming="CharacterEllipsis"/>
                   <TextBlock Style="{StaticResource Icon}" FontSize="10" Text="&#xE76C;"/>
                 </StackPanel>
               </Button>
               <CheckBox x:Name="Consent" Visibility="Collapsed">
-                <TextBlock x:Name="ConsentText" Style="{StaticResource Small}" Foreground="{StaticResource Amber}"/>
+                <TextBlock x:Name="ConsentText" TextWrapping="Wrap" Style="{StaticResource Small}" Foreground="{StaticResource Amber}"/>
               </CheckBox>
-              <Button Style="{StaticResource Primary}" Click="Begin" Content="开始指导" Margin="0,11,0,0"/>
+              <Button Style="{StaticResource Primary}" Click="Begin" Content="{views:PanelText '开始指导', 'Start guidance'}" Margin="0,11,0,0"/>
               <Border Height="1" Background="{StaticResource Line}" Margin="0,20,0,17"/>
-              <TextBlock Style="{StaticResource Field}" Text="先试一次"/>
+              <TextBlock Style="{StaticResource Field}" Text="{views:PanelText '先试一次', 'Try a lesson'}"/>
               <Button Click="StartPractice" Tag="Export" Padding="12,11" Background="{StaticResource Canvas}"
-                      HorizontalContentAlignment="Stretch" ToolTip="只观察练习窗口，不联网">
+                      HorizontalContentAlignment="Stretch" ToolTip="{views:PanelText '只观察练习窗口，不联网', 'Only the practice window is observed. Works offline.'}">
                 <DockPanel>
                   <TextBlock DockPanel.Dock="Right" Style="{StaticResource Icon}" Text="&#xE76C;" FontSize="12" Foreground="{StaticResource Subtle}"/>
                   <Border Background="#D9EAFF" BorderBrush="#C4D8F2" BorderThickness="1" CornerRadius="6" Width="64" Height="40" Margin="0,0,12,0">
@@ -116,14 +116,14 @@
                     </views:Landscape>
                   </Border>
                   <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="跟着箭头导出一张插画" FontWeight="SemiBold"/>
-                    <TextBlock Style="{StaticResource Small}" Text="本地练习，无需分享桌面" FontWeight="Normal"/>
+                    <TextBlock Text="{views:PanelText '跟着箭头导出一张插画', 'Export an illustration'}" FontWeight="SemiBold"/>
+                    <TextBlock Style="{StaticResource Small}" Text="{views:PanelText '本地练习，无需分享桌面', 'Practice without sharing your screen'}" FontWeight="Normal"/>
                   </StackPanel>
                 </DockPanel>
               </Button>
               <UniformGrid Rows="1" Columns="2" Margin="0,8,0,0">
-                <Button Click="StartPractice" Tag="Network" Margin="0,0,4,0" Content="排查连接失败" FontSize="13"/>
-                <Button Click="StartPractice" Tag="Theme" Margin="4,0,0,0" Content="切换深色模式" FontSize="13"/>
+                <Button Click="StartPractice" Tag="Network" Margin="0,0,4,0" Content="{views:PanelText '排查连接失败', 'Fix a connection'}" FontSize="13"/>
+                <Button Click="StartPractice" Tag="Theme" Margin="4,0,0,0" Content="{views:PanelText '切换深色模式', 'Use dark mode'}" FontSize="13"/>
               </UniformGrid>
             </StackPanel>
           </StackPanel>
@@ -131,11 +131,11 @@
           <StackPanel x:Name="Coaching" Visibility="Collapsed" Margin="18,0,18,16">
             <Border Height="1" Background="{StaticResource Line}" Margin="-18,0,-18,12"/>
             <DockPanel Margin="0,0,0,10">
-              <Button x:Name="StopButton" DockPanel.Dock="Right" Click="End" Content="结束" Padding="11,6"
+              <Button x:Name="StopButton" DockPanel.Dock="Right" Click="End" Content="{views:PanelText '结束', 'Stop'}" Padding="11,6"
                       Foreground="{StaticResource Danger}" Background="{StaticResource DangerSurface}"
-                      BorderBrush="{StaticResource DangerBorder}" BorderThickness="1" ToolTip="停止观察，清除本次记录"/>
-              <Button x:Name="PauseButton" DockPanel.Dock="Right" Click="TogglePause" Content="暂停"
-                      Padding="11,6" Margin="0,0,6,0" ToolTip="暂停或继续  Ctrl + Alt + G"/>
+                      BorderBrush="{StaticResource DangerBorder}" BorderThickness="1" ToolTip="{views:PanelText '停止观察，清除本次记录', 'Stop watching and clear this session'}"/>
+              <Button x:Name="PauseButton" DockPanel.Dock="Right" Click="TogglePause" Content="{views:PanelText '暂停', 'Pause'}"
+                      Padding="11,6" Margin="0,0,6,0" ToolTip="{views:PanelText '暂停或继续  Ctrl + Alt + G', 'Pause or resume  Ctrl + Alt + G'}"/>
               <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{StaticResource Good}" Margin="2,0,8,0"/>
               <TextBlock x:Name="Status" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="13"
                          TextTrimming="CharacterEllipsis" Margin="0,0,8,0" AutomationProperties.LiveSetting="Polite"/>
@@ -155,21 +155,21 @@
                 </StackPanel>
               </Border>
               <DockPanel Margin="0,7,0,11">
-                <Button x:Name="RefreshGuide" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="重新观察" Click="Recheck"/>
-                <Button x:Name="WhyButton" DockPanel.Dock="Left" HorizontalAlignment="Left" Style="{StaticResource Link}" Content="为什么？" Click="Why"/>
+                <Button x:Name="RefreshGuide" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{views:PanelText '重新观察', 'Check again'}" Click="Recheck"/>
+                <Button x:Name="WhyButton" DockPanel.Dock="Left" HorizontalAlignment="Left" Style="{StaticResource Link}" Content="{views:PanelText '为什么？', 'Why?'}" Click="Why"/>
                 <Button x:Name="DialogButton" DockPanel.Dock="Right" Style="{StaticResource Link}" Margin="0,0,4,0"
-                        Content="连续对话" ToolTip="朗读回答后自动听下一句，静默、离开或暂停时结束" Click="ToggleDialogue"/>
-                <Button x:Name="ReadOnce" Style="{StaticResource Link}" HorizontalAlignment="Left" Content="朗读" Click="SpeakOnce"/>
+                        Content="{views:PanelText '连续对话', 'Hands-free'}" ToolTip="{views:PanelText '朗读回答后自动听下一句，静默、离开或暂停时结束', 'Listen after each answer. Silence, leaving or pausing ends the conversation.'}" Click="ToggleDialogue"/>
+                <Button x:Name="ReadOnce" Style="{StaticResource Link}" HorizontalAlignment="Left" Content="{views:PanelText '朗读', 'Read'}" Click="SpeakOnce"/>
               </DockPanel>
               <Grid>
                 <TextBox x:Name="Question" MinHeight="48" MaxHeight="96" TextWrapping="Wrap" Padding="10,10,85,10"
-                         KeyDown="QuestionKey" AutomationProperties.Name="追问" VerticalScrollBarVisibility="Auto"/>
-                <TextBlock x:Name="QuestionHint" Text="在这里追问…" Margin="12,0,85,0" Foreground="#75869C" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                         KeyDown="QuestionKey" AutomationProperties.Name="{views:PanelText '追问', 'Follow-up question'}" VerticalScrollBarVisibility="Auto"/>
+                <TextBlock x:Name="QuestionHint" Text="{views:PanelText '在这里追问…', 'Ask a follow-up…'}" Margin="12,0,85,0" Foreground="#75869C" VerticalAlignment="Center" IsHitTestVisible="False"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,7,0">
                   <Button x:Name="AskMic" Content="&#xE720;" Click="ToggleMic" Style="{StaticResource Tool}" FontSize="17"
-                          ToolTip="语音提问  Ctrl + Alt + Space" AutomationProperties.Name="语音提问"/>
+                          ToolTip="{views:PanelText '语音提问  Ctrl + Alt + Space', 'Voice question  Ctrl + Alt + Space'}" AutomationProperties.Name="{views:PanelText '语音提问', 'Voice question'}"/>
                   <Button x:Name="SendButton" Content="&#xE74A;" Click="Ask" Style="{StaticResource Tool}" Margin="4,0,0,0"
-                          Background="{StaticResource Blue}" Foreground="White" ToolTip="提问  Enter" AutomationProperties.Name="提问"/>
+                          Background="{StaticResource Blue}" Foreground="White" ToolTip="{views:PanelText '提问  Enter', 'Ask  Enter'}" AutomationProperties.Name="{views:PanelText '提问', 'Ask'}"/>
                 </StackPanel>
               </Grid>
               <TextBlock x:Name="SessionNote" Style="{StaticResource Small}" FontSize="12" Margin="0,8,0,0"/>

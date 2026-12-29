@@ -14,7 +14,7 @@ The GIF shows the built-in practice canvas. The browser walkthrough uses frames 
 
 ## Get started
 
-[Download the portable ZIP](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip), extract **all** files and open **`SkyGuide.exe`**. No admin rights, separate .NET installation or API key required. Windows 10 version 2004 or later, including Windows 11, x64. The UI is in Simplified Chinese and accepts English and Chinese requests.
+[Download the portable ZIP](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip), extract **all** files and open **`SkyGuide.exe`**. No admin rights, separate .NET installation or API key required. Windows 10 version 2004 or later, including Windows 11, x64. The v0.2.1 ZIP uses Simplified Chinese. Current source builds use the Windows display language for the main panel (Chinese or English). Set `$env:SKYGUIDE_LANGUAGE = "en"` or `"zh-CN"` in PowerShell before launching to override it. Choose **Window** or **Display**, check the destination and data types before consenting, then use **Start guidance**, **Pause**, **Resume** and **Stop**. Settings and the practice canvas still use Chinese. Both languages work for requests.
 
 Give a Windows-capable coding assistant this one-line deployment prompt.
 
