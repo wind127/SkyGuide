@@ -8,7 +8,7 @@
   <a href="docs/EVALUATION.md">Benchmarks</a>
 </p>
 
-**Teaching someone to export a PNG?** If they pick JPG, this Windows tutor points them back to PNG while they keep control of the mouse.
+**Teaching someone to export a PNG?** If they pick JPG, this Windows screen tutor points an arrow at the setting to change. The learner keeps control of the mouse and follows the next step on screen.
 
 [![The built-in export lesson across five states. Choosing JPG triggers an orange correction arrow back to PNG.](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
 

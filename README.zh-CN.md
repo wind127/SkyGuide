@@ -8,7 +8,7 @@
   <a href="docs/EVALUATION.md">实测表现</a>
 </p>
 
-**教人导出 PNG 时，对方点成了 JPG？** SkyGuide 会在 Windows 界面上用箭头指出该改哪一项。学习者自己操作，点完一步，再看下一步。
+**教人导出 PNG 时，对方点成了 JPG？** SkyGuide 在 Windows 电脑屏幕上用箭头指出该改的设置。学员自己操作鼠标，跟着引导一步步完成导出练习。
 
 [![内置导出练习的五个真实状态。选择 JPG 后出现橙色纠错箭头，改选 PNG 后再确认。](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
 
