@@ -102,8 +102,17 @@ async function test() {
       await page.goto(url + '?demo=' + name + '#demo');
       await state(name === 'toString' ? 'theme' : name);
     }
-    assert(fs.readFileSync(path.join(root, '..', 'README.md'), 'utf8').includes(prompt),
-      'The README and site should present the same one-line install prompt.');
+    function installPrompt(file) {
+      const text = fs.readFileSync(path.join(root, '..', file), 'utf8');
+      const block = text.match(/^```text\r?\n([^\r\n]+)\r?\n```\r?$/m);
+      assert(block, file + ' needs a one-line install prompt in a text block');
+      return block[1];
+    }
+    assert.equal(installPrompt('README.zh-CN.md'), prompt, 'The Chinese README and site should match.');
+    assert.match(prompt, /同一版本的 SHA256SUMS.*不一致就停止.*无需共享屏幕.*导出练习/);
+    const english = installPrompt('README.md');
+    assert(english.includes('https://github.com/wind127/SkyGuide'));
+    assert.match(english, /SHA256SUMS from the same release.*stop on any mismatch.*export lesson.*without sharing my screen/i);
     assert.deepEqual(errors, []);
     console.log('Keyboard navigation, prompt copy, fallback, local assets OK');
   } finally { await browser.close(); }

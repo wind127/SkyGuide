@@ -22,7 +22,7 @@
 **适用 Windows 10 版本 2004 及以上或 Windows 11，x64。** v0.2.1 下载包界面为简体中文。当前源码版主面板随 Windows 显示语言选择中文或英文，启动前可在 PowerShell 设置 `$env:SKYGUIDE_LANGUAGE = "en"` 或 `"zh-CN"`。选择窗口或显示器，核对接收方与数据类型后再授权，随后可开始、暂停、继续或结束指导。设置和练习画布仍为中文。支持中英文提问。内置练习无需管理员权限、单独安装 .NET、共享屏幕或提供 API 密钥。把下面这句话复制给 Windows 上的编程助手。
 
 ```text
-请在 Windows 上按 https://github.com/wind127/SkyGuide 的快速开始下载未签名的 ZIP，用同一版本的 SHA256SUMS 校验，不一致就停止，通过后解压到新目录并启动 SkyGuide.exe，确认无需共享屏幕就能打开内置导出练习。
+请在 Windows 上按 https://github.com/wind127/SkyGuide 的快速开始下载未签名的 ZIP，用同一版本的 SHA256SUMS 核对 SHA-256，不一致就停止，通过后解压到新目录并启动 SkyGuide.exe，确认无需共享屏幕就能打开内置导出练习。
 ```
 
 **1. 下载同一版本的两个文件。** 社区构建未签名。把 [v0.2.1](https://github.com/wind127/SkyGuide/releases/tag/v0.2.1) 的 [SkyGuide-win-x64.zip](https://github.com/wind127/SkyGuide/releases/download/v0.2.1/SkyGuide-win-x64.zip) 和 [SHA256SUMS](https://github.com/wind127/SkyGuide/releases/download/v0.2.1/SHA256SUMS) 保存到同一个空文件夹。

@@ -133,15 +133,15 @@
     <section class="wrap section install" id="install">
       <div>
         <p class="kicker">开始使用</p>
-        <h2>下载，解压，打开。</h2>
-        <p>完整解压 <strong>SkyGuide-win-x64.zip</strong>，双击 <strong>SkyGuide.exe</strong>。<br>第一次打开，可以先试「切换深色模式」。</p>
+        <h2>下载，校验，打开。</h2>
+        <p>用同一版本的 <strong>SHA256SUMS</strong> 核对 <strong>SkyGuide-win-x64.zip</strong>。校验通过后解压到新目录，双击 <strong>SkyGuide.exe</strong>，试试「跟着箭头导出一张插画」。</p>
         <a class="button download" href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><svg aria-hidden="true"><use href="#win"/></svg>下载 Windows 版</a>
         <p class="notes">Windows 10 2004 及以上，x64。社区构建未签名。<br><a href="https://github.com/wind127/SkyGuide/releases/latest">核对 SHA-256</a>　<a href="https://github.com/wind127/SkyGuide/blob/main/docs/USER_GUIDE.md">使用手册</a></p>
       </div>
       <div class="prompt">
         <h3>让 AI 帮你安装</h3>
         <p>把下面这句话交给能在这台电脑上执行任务的 AI 助手。</p>
-        <div id="prompt" tabindex="0" role="textbox" aria-readonly="true" aria-label="一键部署提示词">从 https://github.com/wind127/SkyGuide 下载最新版，校验 SHA-256 后解压启动。</div>
+        <div id="prompt" tabindex="0" role="textbox" aria-readonly="true" aria-label="一键部署提示词">请在 Windows 上按 https://github.com/wind127/SkyGuide 的快速开始下载未签名的 ZIP，用同一版本的 SHA256SUMS 核对 SHA-256，不一致就停止，通过后解压到新目录并启动 SkyGuide.exe，确认无需共享屏幕就能打开内置导出练习。</div>
         <button class="button" type="button" data-copy><svg aria-hidden="true"><use href="#copy"/></svg><span>复制部署提示词</span></button>
       </div>
     </section>
