@@ -41,8 +41,10 @@ public static class PanelPlacement
     {
         if (!panel.IsValid || !target.IsValid || !workArea.IsValid || panel.Intersect(target.Pad(10)).Area == 0)
             return panel;
-        var safe = workArea.Pad(-18);
-        if (safe.Width < panel.Width || safe.Height < panel.Height) return panel;
+        if (workArea.Width < panel.Width || workArea.Height < panel.Height) return panel;
+        // A narrow work area may fit the panel but not the preferred margins.
+        var inset = Math.Min(18, Math.Min(workArea.Width - panel.Width, workArea.Height - panel.Height) / 2);
+        var safe = workArea.Pad(-inset);
         Box[] choices =
         [
             panel with { X = safe.X, Y = safe.Y },

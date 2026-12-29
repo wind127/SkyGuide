@@ -17,6 +17,17 @@ public class GeometryTests
         Assert.Equal(panel, PanelPlacement.MoveAside(panel, target, new(-500, 30, 440, 300)));
     }
 
+    [Fact]
+    public void NarrowWorkAreaStillAllowsVerticalEscape()
+    {
+        var area = new Box(-480, 0, 480, 960);
+        var panel = new Box(-470, 10, 462, 400);
+        var target = new Box(-200, 100, 40, 60);
+        var moved = PanelPlacement.MoveAside(panel, target, area);
+        Assert.True(moved.RelativeTo(area).IsUnit);
+        Assert.Equal(0, moved.Intersect(target).Area);
+    }
+
     [Theory]
     [InlineData(-1920, -200, 1.25)]
     [InlineData(1920, 0, 1)]
