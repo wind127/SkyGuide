@@ -4,32 +4,45 @@
   <strong>English</strong> ·
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="https://wind127.github.io/SkyGuide/#demo"><strong>Try it in your browser</strong></a> ·
-  <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><strong>Download for Windows</strong></a> ·
-  <a href="#install">One-line setup</a> ·
+  <a href="#install"><strong>Download and verify for Windows</strong></a> ·
   <a href="docs/EVALUATION.md">Benchmarks</a>
 </p>
 
-**Teaching someone to export a PNG? Let them pick JPG first.** This Windows tutor notices the wrong choice and points back to PNG. The learner controls the mouse at every step.
+**Teaching someone to export a PNG?** If they pick JPG, this Windows tutor points them back to PNG while they keep control of the mouse.
 
 [![The built-in export lesson across five states. Choosing JPG triggers an orange correction arrow back to PNG.](docs/assets/practice.gif)](https://wind127.github.io/SkyGuide/?demo=export#demo)
 
 *Captured from the desktop app's built-in practice canvas. The browser walkthrough replays those frames without viewing your screen or creating files.*
 
 <a id="install"></a>
+<a id="get-started"></a>
 
-## Get started
+## Quick start
 
-Give this to a Windows-capable coding assistant:
+**Windows 10 (version 2004+) or Windows 11, x64.** The interface is in Simplified Chinese and accepts English and Chinese requests. The built-in lesson needs no admin rights, separate .NET installation, screen sharing or API key. Paste this into a coding assistant on Windows.
 
 ```text
-Download the Windows ZIP from https://github.com/wind127/SkyGuide, verify SHA-256, extract it and check that the practice screen opens.
+Follow the Quick start at https://github.com/wind127/SkyGuide on Windows, verify the unsigned ZIP against SHA256SUMS from the same release, stop on any mismatch, then extract it into a new folder, open SkyGuide.exe and verify that the built-in export lesson opens without sharing my screen.
 ```
 
-[Download the portable ZIP](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip), extract **all** files and open **`SkyGuide.exe`**. No admin rights, separate .NET installation or API key required. Windows 10 version 2004 or later (including Windows 11), x64. The UI is in Simplified Chinese and accepts both English and Chinese requests.
+**1. Download both files.** Community builds are unsigned. Save [SkyGuide-win-x64.zip](https://github.com/wind127/SkyGuide/releases/download/v0.2.1/SkyGuide-win-x64.zip) and [SHA256SUMS](https://github.com/wind127/SkyGuide/releases/download/v0.2.1/SHA256SUMS) from [v0.2.1](https://github.com/wind127/SkyGuide/releases/tag/v0.2.1) in the same empty folder.
 
-In the export lesson, choose JPG. An orange arrow should point back to PNG. [Try the same lesson in a browser](https://wind127.github.io/SkyGuide/?demo=export#demo).
+**2. Verify before extracting.** Open PowerShell in that folder and run the whole block. Stop if you see an error or the result is missing.
 
-Community builds are unsigned. Verify [SHA256SUMS](https://github.com/wind127/SkyGuide/releases/latest) before opening the app. [Installation, update and uninstall](INSTALL.md)
+```powershell
+& {
+    $zip = 'SkyGuide-win-x64.zip'
+    $line = (Get-Content -LiteralPath .\SHA256SUMS -Raw -ErrorAction Stop).Trim()
+    if ($line -notmatch '^([0-9a-f]{64})\s+\*?SkyGuide-win-x64\.zip$') { throw 'Check SHA256SUMS' }
+    $expected = $Matches[1]
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash -ne $expected) { throw 'SHA-256 mismatch' }
+    'SHA-256 OK'
+}
+```
+
+**3. Only after `SHA-256 OK`**, extract all files to a new folder and open **`SkyGuide.exe`**. Choose **跟着箭头导出一张插画** (practice export) → **导出** (export) → **JPG**. Look for **请把 JPG 改为 PNG** (change JPG to PNG) and an orange arrow. Choose **PNG** → **导出为 PNG** to finish the exercise.
+
+[Browser walkthrough](https://wind127.github.io/SkyGuide/?demo=export#demo) · [Latest release](https://github.com/wind127/SkyGuide/releases/latest) · [Installation, update and uninstall](INSTALL.md)
 
 <p align="center">
   <a href="#what-runs-on-your-pc"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first"></a>

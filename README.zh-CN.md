@@ -4,8 +4,7 @@
   <a href="README.md">English</a> ·
   <strong>简体中文</strong> ·
   <a href="https://wind127.github.io/SkyGuide/#demo"><strong>在线试一遍</strong></a> ·
-  <a href="https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip"><strong>下载 Windows 版</strong></a> ·
-  <a href="#install">一键部署</a> ·
+  <a href="#install"><strong>下载并校验 Windows 版</strong></a> ·
   <a href="docs/EVALUATION.md">实测表现</a>
 </p>
 
@@ -16,22 +15,34 @@
 *上图来自桌面版内置练习。网页回放同一套练习画面，不采集你的屏幕。练习里的导出不会写入文件。*
 
 <a id="install"></a>
+<a id="下载解压打开"></a>
 
-## 下载，解压，打开
+## 快速开始
 
-把这一句交给能在 Windows 上执行任务的 AI 助手。
+**适用 Windows 10 版本 2004 及以上或 Windows 11，x64。** 界面为简体中文，支持中英文提问。内置练习无需管理员权限、单独安装 .NET、共享屏幕或提供 API 密钥。把下面这句话复制给 Windows 上的编程助手。
 
 ```text
-从 https://github.com/wind127/SkyGuide 下载 Windows 版，校验 SHA-256 后解压启动，确认能打开练习界面。
+请在 Windows 上按 https://github.com/wind127/SkyGuide 的快速开始下载未签名的 ZIP，用同一版本的 SHA256SUMS 校验，不一致就停止，通过后解压到新目录并启动 SkyGuide.exe，确认无需共享屏幕就能打开内置导出练习。
 ```
 
-[**下载 SkyGuide-win-x64.zip**](https://github.com/wind127/SkyGuide/releases/latest/download/SkyGuide-win-x64.zip) → 全部解压 → 双击 **`SkyGuide.exe`**。第一次打开就能练习，**无需管理员权限、.NET 安装或 API 密钥**。
+**1. 下载同一版本的两个文件。** 社区构建未签名。把 [v0.2.1](https://github.com/wind127/SkyGuide/releases/tag/v0.2.1) 的 [SkyGuide-win-x64.zip](https://github.com/wind127/SkyGuide/releases/download/v0.2.1/SkyGuide-win-x64.zip) 和 [SHA256SUMS](https://github.com/wind127/SkyGuide/releases/download/v0.2.1/SHA256SUMS) 保存到同一个空文件夹。
 
-在导出练习里选 JPG，看到橙色箭头指回 PNG 即可。[也可以直接在浏览器里试](https://wind127.github.io/SkyGuide/?demo=export#demo)。
+**2. 解压前先校验。** 在该文件夹打开 PowerShell，完整运行下方命令。出现报错或没有校验结果时，请停止操作。
 
-[网页一键复制](https://wind127.github.io/SkyGuide/#install) · [校验值与发布记录](https://github.com/wind127/SkyGuide/releases/latest) · [安装、更新与卸载](INSTALL.md)
+```powershell
+& {
+    $zip = 'SkyGuide-win-x64.zip'
+    $line = (Get-Content -LiteralPath .\SHA256SUMS -Raw -ErrorAction Stop).Trim()
+    if ($line -notmatch '^([0-9a-f]{64})\s+\*?SkyGuide-win-x64\.zip$') { throw 'Check SHA256SUMS' }
+    $expected = $Matches[1]
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash -ne $expected) { throw 'SHA-256 mismatch' }
+    'SHA-256 OK'
+}
+```
 
-适用 Windows 10 版本 2004 及以上或 Windows 11，x64。社区构建未签名。界面为简体中文，支持中英文提问。
+**3. 看到 `SHA-256 OK` 后**，全部解压到新文件夹，双击 **`SkyGuide.exe`**。依次选择 **跟着箭头导出一张插画** → **导出** → **JPG**。看到“请把 JPG 改为 PNG”和橙色箭头后，改选 **PNG** → **导出为 PNG**，即可完成练习。
+
+[在线试一遍](https://wind127.github.io/SkyGuide/?demo=export#demo) · [最新版本](https://github.com/wind127/SkyGuide/releases/latest) · [安装、更新与卸载](INSTALL.md)
 
 <p align="center">
   <a href="#在自己的软件里开始"><img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="本地优先"></a>
